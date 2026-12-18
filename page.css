@@ -8,6 +8,8 @@
   --rule:1px solid #17171735;
   --art:url(assets/family-1086.webp);
 }
+html {scrollbar-width:none}
+html::-webkit-scrollbar {display:none}
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 [hidden] {display:none!important}
 h2,h3,p,dl,dd,figure,blockquote,ol {margin:0}
@@ -320,7 +322,13 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   --tilt:2deg;
   --overhang:calc(18.75rem * sin(var(--tilt)) + 21.25rem * (cos(var(--tilt)) - 1));
   padding:15.625rem var(--edge) calc(15.625rem + var(--overhang));
-  color:white;background:linear-gradient(#2a5da2,var(--blue)) fixed;font-weight:400;
+  color:white;background:#2a5da2;font-weight:400;
+  clip-path:inset(0);
+}
+/* Clip the viewport gradient to Steps without attaching the background to scroll. */
+.steps::before {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#2a5da2,var(--blue));
 }
 .steps h2 {text-align:center;line-height:4.9375rem;letter-spacing:-.02em;margin-bottom:6.25rem}
 .steps__stage {display:grid;align-items:center;min-height:42.5rem}
