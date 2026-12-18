@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>НЦСД — Независимый центр списания долгов</title>
+  <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <link rel="stylesheet" href="./page.css?v=38">
+  <style>
+    h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
+      font-weight: 500;
+    }
+    .pressure .controls, .reviews .controls {
+      --stroke: #3b3b3b;
+      position: relative;
+      gap: 0;
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px var(--stroke);
+    }
+    .reviews .controls { --stroke: #dedede; }
+    .controls::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 1.25rem;
+      width: 1px;
+      height: 1.5rem;
+      background: var(--stroke);
+      pointer-events: none;
+    }
+    .controls button {
+      width: 3.8125rem;
+      padding-right: .3125rem;
+      border: 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .controls button:disabled { opacity: 1; }
+    .header::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgb(23 23 23 / 40%);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .header:has(.service-menu [aria-expanded="true"])::before {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .header__right {position: relative}
+    .service-menu {display: flex; height: 4rem; margin-block: -.5rem}
+    .nav button {transition: color .2s ease}
+    .nav button:is(:hover, :focus-visible, [aria-expanded="true"]) {color: var(--blue)}
+    .service-menu .nav__caret {
+      background: currentColor;
+      mask: url(assets/arrow-menu.svg) center/contain no-repeat;
+      transition: transform .25s var(--ease);
+    }
+    .service-menu [aria-expanded="true"] .nav__caret {transform: rotate(-90deg)}
+    .service-menu__panel {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .25rem;
+      padding-top: .25rem;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .2s ease, visibility .2s;
+    }
+    .service-menu [aria-expanded="true"] + .service-menu__panel {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity .2s ease;
+    }
+    .nav:has([aria-expanded="true"]) [aria-expanded="false"] + .service-menu__panel {
+      transition: none;
+    }
+    .service-menu__panel a {
+      position: relative;
+      overflow: hidden;
+      height: 7.5rem;
+      padding: 1rem;
+      background: white;
+      color: var(--ink);
+      border-radius: var(--radius);
+      font-size: 1.125rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .service-menu__panel a:is(:hover,:focus-visible) {
+      background-color: var(--blue);
+      color: white;
+    }
+    .service-menu__panel a:is(:hover,:focus-visible) .nav__track {
+      transform: translateY(calc(-100% - var(--roll-gap)));
+    }
+    .service-menu__panel a::before,
+    .service-menu__panel a::after {
+      content: "";
+      position: absolute;
+      bottom: 1rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: currentColor;
+      mask: url(assets/arrow-dark.svg) center/contain no-repeat;
+      transition: transform .3s var(--ease);
+    }
+    .service-menu__panel a::before {left: 1rem; transform: translateX(-4rem)}
+    .service-menu__panel a::after {right: 1rem}
+    .service-menu__panel a:is(:hover,:focus-visible)::before {transform: translateX(0)}
+    .service-menu__panel a:is(:hover,:focus-visible)::after {transform: translateX(4rem)}
+  </style>
+  <script src="./page.js?v=32" defer></script>
+  <script src="./service-menu.js?v=2" defer></script>
+  <script src="./script.js?v=2" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand" aria-label="НЦСД — Независимый центр списания долгов">
+      <div class="brand__name"><span class="brand__icon"><img src="./assets/logo.svg" width="32" height="32" alt=""></span><span>НЦСД</span></div>
+      <span class="brand__divider"><img src="./assets/divider.svg" alt=""></span>
+      <span class="brand__caption">Независимый центр<br>списания долгов</span>
+    </div>
+    <div class="header__right">
+      <nav class="nav" aria-label="Главное меню">
+        <div class="service-menu">
+          <button type="button" aria-controls="service-menu" aria-expanded="false"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Услуги</span><span class="nav__copy nav__duplicate" aria-hidden="true">Услуги</span></span></span><span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="service-menu__panel" id="service-menu">
+            <a href="#service1"><span>Банкротство<br>физических лиц</span></a>
+            <a href="#service2"><span>Помощь<br>в выкупе долга</span></a>
+            <a href="#service3"><span>Реструктуризация<br>долгов</span></a>
+            <a href="#service4"><span>Внесудебное<br>банкротство</span></a>
+            <a href="#service5"><span>Восстановление<br>кредитной истории</span></a>
+            <a href="#service6"><span>Возврат<br>страховки</span></a>
+            <a href="#online"><span>Онлайн-<br>банкротство</span></a>
+          </div>
+        </div>
+        <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Отзывы</span><span class="nav__copy nav__duplicate" aria-hidden="true">Отзывы</span></span></span></button>
+        <div class="service-menu">
+          <button type="button" aria-controls="company-menu" aria-expanded="false"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">О компании</span><span class="nav__copy nav__duplicate" aria-hidden="true">О компании</span></span></span><span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="service-menu__panel" id="company-menu">
+            <a href="#about">Компания и команда</a>
+            <a role="link" aria-disabled="true" tabindex="0">Благотворительность</a>
+            <a role="link" aria-disabled="true" tabindex="0">Вакансии</a>
+          </div>
+        </div>
+        <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Блог</span><span class="nav__copy nav__duplicate" aria-hidden="true">Блог</span></span></span></button>
+        <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Для партнеров</span><span class="nav__copy nav__duplicate" aria-hidden="true">Для партнеров</span></span></span></button>
+        <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Контакты</span><span class="nav__copy nav__duplicate" aria-hidden="true">Контакты</span></span></span></button>
+      </nav>
+      <button class="cta cta--dark cta--compact" type="button"><span class="cta__label">Связаться с нами</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
+    </div>
+  </header>
+  <main>
+  <div class="hero" id="top">
+    <div class="hero__scene" aria-hidden="true">
+      <img class="hero__family" src="./assets/family-960.webp" srcset="./assets/family-480.webp 480w, ./assets/family-960.webp 960w, ./assets/family-1086.webp 1086w" sizes="50vw" width="1086" height="1448" alt="" fetchpriority="high">
+      <img class="signature signature--future" src="./assets/future.svg" alt="">
+      <img class="signature signature--debt-free" src="./assets/debt-free.svg" alt="">
+      <div class="hero__shutters">
+        <span class="hero__shutter" style="--band-index: 0"></span>
+        <span class="hero__shutter" style="--band-index: 1"></span>
+        <span class="hero__shutter" style="--band-index: 2"></span>
+        <span class="hero__shutter" style="--band-index: 3"></span>
+        <span class="hero__shutter" style="--band-index: 4"></span>
+        <span class="hero__shutter" style="--band-index: 5"></span>
+        <span class="hero__shutter" style="--band-index: 6"></span>
+        <span class="hero__shutter" style="--band-index: 7"></span>
+        <span class="hero__shutter" style="--band-index: 8"></span>
+        <span class="hero__shutter" style="--band-index: 9"></span>
+        <span class="hero__shutter" style="--band-index: 10"></span>
+      </div>
+    </div>
+    <section class="intro" aria-labelledby="hero-title">
+      <h1 id="hero-title" aria-label="Поможем разобраться с долгами и начать жизнь с чистого листа">
+        <span class="line" aria-hidden="true"><span>Поможем разобраться</span></span>
+        <span class="line" aria-hidden="true"><span>с долгами и начать</span></span>
+        <span class="line" aria-hidden="true"><span>жизнь с чистого листа</span></span>
+      </h1>
+      <p>Честно. Внимательно. Профессионально.</p>
+    </section>
+    <div class="hero__action">
+      <button class="cta cta--blue" type="button" aria-describedby="hero-note"><span class="cta__label">Обсудить мою ситуацию</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
+      <p id="hero-note">Разберём вашу ситуацию на бесплатной консультации<br>и предложим варианты решения.</p>
+    </div>
+
+  </div>
+  <section class="pressure" aria-labelledby="pressure-title" aria-roledescription="Карусель">
+    <div class="pressure__copy">
+      <div class="portraits" aria-hidden="true">
+        <img src="./assets/avatar-1.webp?v=2" width="500" height="500" alt="">
+        <img src="./assets/avatar-2.webp?v=2" width="500" height="500" alt="">
+        <img src="./assets/avatar-3.webp?v=2" width="500" height="500" alt="">
+      </div>
+      <h2 id="pressure-title">Жизнь с долгами – ежедневный стресс и давление</h2>
+      <div class="questions" aria-live="off">
+        <p><span><span>Кредиторы и коллекторы постоянно</span></span> <span><span>звонят вам и вашим близким?</span></span></p>
+        <p hidden><span><span>Боитесь потерять жильё</span></span> <span><span>или другое имущество?</span></span></p>
+        <p hidden><span><span>Страшно, что долги</span></span> <span><span>затронут близких?</span></span></p>
+        <p hidden><span><span>Платежи по кредитам стали</span></span> <span><span>неподъёмными?</span></span></p>
+        <p hidden><span><span>Берёте новый заём, чтобы</span></span> <span><span>закрыть предыдущий?</span></span></p>
+        <p hidden><span><span>Приставы удерживают деньги</span></span> <span><span>из зарплаты или пенсии?</span></span></p>
+      </div>
+      <button type="button" class="progress" aria-label="Приостановить смену ситуаций"><span></span></button>
+      <div class="controls">
+        <button type="button" class="prev" aria-label="Предыдущая ситуация"></button>
+        <button type="button" class="next" aria-label="Следующая ситуация"></button>
+      </div>
+    </div>
+  </section>
+  <section class="services pad" id="services">
+    <div class="catalog">
+      <div class="services__heading">
+        <div class="pair">
+          <h2><span class="service-line" style="--row:0"><span>Поможем найти выход</span></span> <span class="service-line" style="--row:1"><span>из любой ситуации</span></span></h2>
+          <p>Предложим оптимальную стратегию,<br>которая подходит именно вам</p>
+        </div>
+      </div>
+      <nav class="choices" aria-label="Услуги">
+        <a id="tab1" href="#service1" aria-current="location"><span>01</span>Банкротство физических лиц</a>
+        <a id="tab2" href="#service2"><span>02</span>Помощь в выкупе долга<small>Хит</small></a>
+        <a id="tab3" href="#service3"><span>03</span>Реструктуризация долгов</a>
+        <a id="tab4" href="#service4"><span>04</span>Внесудебное банкротство</a>
+        <a id="tab5" href="#service5"><span>05</span>Восстановление кредитной истории</a>
+        <a id="tab6" href="#service6"><span>06</span>Возврат страховки</a>
+      </nav>
+      <div class="service-list">
+        <div class="service" id="service1" role="group" aria-labelledby="tab1">
+          <div class="painting crop-3" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Банкротство</span></span> <span class="service-line" style="--row:1"><span>физических лиц</span></span></h3><p>Для тех, кто больше не справляется с долгами. Сопровождаем судебную процедуру и защищаем ваши интересы на каждом этапе.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+        <div class="service" id="service2" role="group" aria-labelledby="tab2">
+          <div class="painting crop-2" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Помощь</span></span> <span class="service-line" style="--row:1"><span>в выкупе долга</span></span></h3><p>Для тех, кто может направить часть средств на выкуп своего долга со скидкой. Помогаем договориться с кредитором об условиях сделки.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+        <div class="service" id="service3" role="group" aria-labelledby="tab3">
+          <div class="painting crop-1" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Реструктуризация</span></span> <span class="service-line" style="--row:1"><span>долгов</span></span></h3><p>Для тех, кто готов выплачивать долги, но не справляется с текущими платежами. Помогаем снизить ежемесячные платежи по кредитам без банкротства и потери имущества.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+        <div class="service" id="service4" role="group" aria-labelledby="tab4">
+          <div class="painting crop-4" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Внесудебное</span></span> <span class="service-line" style="--row:1"><span>банкротство</span></span></h3><p>Для тех, кому подходит списание долгов через МФЦ. Проверяем соответствие условиям процедуры и помогаем подготовить документы.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+        <div class="service" id="service5" role="group" aria-labelledby="tab5">
+          <div class="painting crop-5" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Восстановление</span></span> <span class="service-line" style="--row:1"><span>кредитной истории</span></span></h3><p>Для тех, кто хочет восстановить кредитную историю после просрочек или банкротства. Помогаем исправить ошибки и сформировать положительную историю платежей.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+        <div class="service" id="service6" role="group" aria-labelledby="tab6">
+          <div class="painting crop-6" aria-hidden="true"></div>
+          <div class="details"><h3><span class="service-line" style="--row:0"><span>Возврат</span></span> <span class="service-line" style="--row:1"><span>страховки</span></span></h3><p>Для тех, кто оформил страховку вместе с кредитом и хочет вернуть деньги за неё. Проверяем основания для возврата и сопровождаем обращение.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="banner online" id="online" aria-labelledby="online-title">
+    <img class="banner__photo" src="./assets/online-2220.webp"
+      srcset="./assets/online-1664.webp 1664w, ./assets/online-2220.webp 2220w, ./assets/online-4096.webp 4096w"
+      sizes="115.625vw" width="4096" height="3072" loading="lazy" alt="">
+    <div class="banner__copy">
+      <h2 id="online-title">
+        <span class="heading-line" style="--row:0"><span>Организуем работу</span></span>
+        <span class="heading-line" style="--row:1"><span>онлайн. Расстояние —</span></span>
+        <span class="heading-line" style="--row:2"><span>не проблема.</span></span>
+      </h2>
+      <p>Нет нашего офиса в вашем городе? Обсудим ситуацию онлайн и организуем дальнейшую работу дистанционно без визитов в суд или офис.</p>
+      <div class="actions">
+        <button type="button" class="cta cta--light" data-action="contact"><span class="cta__label">Обсудить онлайн</span></button>
+        <button type="button" class="cta cta--outline" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="about pad" id="about">
+    <div class="statement">
+      <span>О компании</span>
+      <div>
+        <h2>
+          <span class="heading-line" style="--row:0"><span>Независимый центр списания</span></span>
+          <span class="heading-line" style="--row:1"><span>долгов — команда</span></span>
+          <span class="heading-line" style="--row:2"><span>профессионалов, которым можно</span></span>
+          <span class="heading-line" style="--row:3"><span>доверить свое дело</span></span>
+        </h2>
+        <div class="pair">
+          <p>Мы помогаем людям, которые попали в сложную финансовую ситуацию, найти из нее выход и снова почувствовать вкус нормальной жизни.</p>
+          <p>Объясняем варианты простыми словами, вместе выбираем дальнейшую стратегию и сопровождаем вас на каждом этапе.</p>
+        </div>
+        <button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее о компании</span></button>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="folder-track" style="--i:0">
+        <dl class="folder"><dt>лет в сфере банкротства</dt><dd>10+</dd></dl>
+      </div>
+      <div class="folder-track" style="--i:1">
+        <dl class="folder"><dt>офисов по всей стране</dt><dd>30+</dd></dl>
+      </div>
+      <div class="folder-track" style="--i:2">
+        <dl class="folder"><dt>довольных клиентов</dt><dd>7 600+</dd></dl>
+      </div>
+      <div class="folder-track" style="--i:3">
+        <dl class="folder"><dt>общая сумма списанных долгов</dt><dd>4 млрд ₽</dd></dl>
+      </div>
+    </div>
+    <figure class="director">
+      <img src="./assets/director-1120.webp" width="1792" height="2400" alt="" loading="lazy"
+        srcset="./assets/director-560.webp 560w, ./assets/director-1120.webp 1120w, ./assets/director-1792.webp 1792w"
+        sizes="29.167vw">
+      <figcaption>
+        <blockquote>
+          <span class="heading-line" style="--row:0"><span>«Наша цель — помочь вам</span></span>
+          <span class="heading-line" style="--row:1"><span>избавиться от долгов и снова</span></span>
+          <span class="heading-line" style="--row:2"><span>обрести контроль над собственной</span></span>
+          <span class="heading-line" style="--row:3"><span>жизнью и финансами. Честно.</span></span>
+          <span class="heading-line" style="--row:4"><span>Внимательно. Профессионально.»</span></span>
+        </blockquote>
+        Екатерина Андреевна<br>директор НЦСД
+        <div class="ratings">
+          <p>Наши оценки на независимых площадках</p>
+          <span><b>4,9</b> Яндекс Карты</span>
+          <span><b>4,8</b> 2ГИС</span>
+          <span><b>5,0</b> Zoon</span>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="reviews pad" id="reviews" aria-labelledby="reviews-title">
+    <span class="reviews__label">Отзывы клиентов</span>
+    <h2 id="reviews-title">
+      <span class="heading-line" style="--row:0"><span>Они изменили свою жизнь —</span></span>
+      <span class="heading-line" style="--row:1"><span>сможете и вы</span></span>
+    </h2>
+    <div class="reviews__window">
+      <div class="reviews__track">
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Алексей, сумма списанного долга 1,8 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/1.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Алексей</span>
+              <span class="review__debt">Сумма списанного долга <span>1,8 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Алексей" src="./assets/reviews/1.mp4"></video>
+        </div>
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Татьяна, сумма списанного долга 2 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/2.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Татьяна</span>
+              <span class="review__debt">Сумма списанного долга <span>2 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Татьяна" src="./assets/reviews/2.mp4"></video>
+        </div>
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Ксения, сумма списанного долга 1,5 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/3.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Ксения</span>
+              <span class="review__debt">Сумма списанного долга <span>1,5 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Ксения" src="./assets/reviews/3.mp4"></video>
+        </div>
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Ольга, сумма списанного долга 3,6 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/4.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Ольга</span>
+              <span class="review__debt">Сумма списанного долга <span>3,6 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Ольга" src="./assets/reviews/4.mp4"></video>
+        </div>
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Наталья, сумма списанного долга 1 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/5.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Наталья</span>
+              <span class="review__debt">Сумма списанного долга <span>1 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Наталья" src="./assets/reviews/5.mp4"></video>
+        </div>
+        <div class="review">
+          <button type="button" aria-label="Смотреть отзыв — Юлия, сумма списанного долга 2,6 млн. руб.">
+            <span class="review__cover"><img src="./assets/reviews/6.webp" loading="lazy" alt="" width="1086" height="1448"></span>
+            <span class="review__caption">
+              <span class="review__name">Юлия</span>
+              <span class="review__debt">Сумма списанного долга <span>2,6 млн. руб.</span></span>
+            </span>
+          </button>
+          <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Юлия" src="./assets/reviews/6.mp4"></video>
+        </div>
+      </div>
+    </div>
+    <div class="reviews__scale" role="progressbar" aria-label="Позиция в отзывах" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"></div>
+    <div class="reviews__footer">
+      <div class="controls">
+        <button type="button" class="prev" disabled aria-label="Предыдущий отзыв"></button>
+        <button type="button" class="next" aria-label="Следующий отзыв"></button>
+      </div>
+      <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Больше отзывов</span></button>
+    </div>
+  </section>
+  <section class="banner quiz" id="quiz" aria-labelledby="quiz-title">
+    <img class="banner__photo" src="./assets/quiz-2050.webp"
+      srcset="./assets/quiz-1536.webp 1536w, ./assets/quiz-2050.webp 2050w, ./assets/quiz-4096.webp 4096w"
+      sizes="106.77vw" width="4096" height="3072" loading="lazy" alt="">
+    <div class="banner__copy">
+      <h2 id="quiz-title">
+        <span class="heading-line" style="--row:0"><span>Расскажем, можно ли</span></span>
+        <span class="heading-line" style="--row:1"><span>списать ваши долги?</span></span>
+      </h2>
+      <p>Ответьте на несколько вопросов — наш юрист свяжется с вами и объяснит, какие варианты доступны в вашей ситуации.</p>
+      <div class="actions">
+        <button type="button" class="cta cta--light" data-action="quiz"><span class="cta__label">Заполнить анкету</span></button>
+      </div>
+    </div>
+  </section>
+  <section class="steps" id="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">
+      <span class="heading-line" style="--row:0"><span>Сделайте первый шаг —</span></span>
+      <span class="heading-line" style="--row:1"><span>остальное берем на себя</span></span>
+    </h2>
+    <div class="steps__track">
+      <div class="steps__stage">
+        <div class="steps__art">
+          <div class="steps__photo">
+            <img src="./assets/steps.webp" alt="" width="768" height="1024" loading="lazy">
+          </div>
+          <img class="steps__slogan" src="./assets/steps-slogan.svg" alt="Будущее без долгов" width="400" height="150">
+        </div>
+        <ol>
+          <li>
+            <h3>Запишитесь<br>на бесплатную<br>консультацию</h3>
+            <p>Оставьте заявку или позвоните. Юрист выслушает вас, уточнит детали и разберётся в вашей ситуации.</p>
+          </li>
+          <li>
+            <h3>Вместе выберем<br>оптимальный путь</h3>
+            <p>Объясним варианты, оценим риски и согласуем план действий, стоимость и порядок оплаты.</p>
+          </li>
+          <li>
+            <h3>Возьмём юридическую<br>работу на себя</h3>
+            <p>Подготовим документы, проведём переговоры и представим ваши интересы. Будем держать вас в курсе каждого этапа.</p>
+          </li>
+          <li>
+            <h3>Планируйте жизнь<br>дальше</h3>
+            <p>С понятным итогом работы и ясностью в финансах: что удалось решить, какие платежи остаются и как двигаться дальше.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="blog pad" id="blog" aria-labelledby="blog-title">
+    <span class="blog__label">Блог</span>
+    <div class="blog__header">
+      <h2 id="blog-title">
+        <span class="heading-line" style="--row:0"><span>Полезно знать</span></span>
+      </h2>
+      <button class="cta cta--light" type="button" data-action="placeholder"><span class="cta__label">Все статьи</span></button>
+    </div>
+    <div class="articles">
+      <article>
+        <div class="article__cover">
+          <img src="./assets/article-1-1448.webp" width="1448" height="1086" alt="" loading="lazy"
+            srcset="./assets/article-1-774.webp 774w, ./assets/article-1-1448.webp 1448w" sizes="36.18vw">
+        </div>
+        <h3 id="article-1">Что будет с имуществом<br>при банкротстве</h3>
+        <p>Какие обстоятельства стоит проверить до начала процедуры.</p>
+        <button class="cta cta--light" type="button" data-action="placeholder" aria-labelledby="article-1"></button>
+      </article>
+      <article>
+        <div class="article__cover">
+          <img src="./assets/article-2-1254.webp?v=2" width="1254" height="1254" alt="" loading="lazy"
+            srcset="./assets/article-2-580.webp?v=2 580w, ./assets/article-2-1254.webp?v=2 1254w" sizes="30.21vw">
+        </div>
+        <h3 id="article-2">Как выбрать юридическую<br>компанию</h3>
+        <p>Что посмотреть в договоре, отзывах и судебной практике.</p>
+        <button class="cta cta--light" type="button" data-action="placeholder" aria-labelledby="article-2"></button>
+      </article>
+      <article>
+        <div class="article__cover">
+          <img src="./assets/article-3-1254.webp" width="1254" height="1254" alt="" loading="lazy"
+            srcset="./assets/article-3-580.webp 580w, ./assets/article-3-1254.webp 1254w" sizes="30.21vw">
+        </div>
+        <h3 id="article-3">Банкротство через суд<br>или через МФЦ</h3>
+        <p>Чем различаются процедуры и какие условия нужно учитывать.</p>
+        <button class="cta cta--light" type="button" data-action="placeholder" aria-labelledby="article-3"></button>
+      </article>
+    </div>
+  </section>
+  <section class="faq pad" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">
+      <span class="heading-line" style="--row:0"><span>Ответы</span></span>
+      <span class="heading-line" style="--row:1"><span>на вопросы</span></span>
+    </h2>
+    <div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer0">А если банкротство мне не подходит?</button>
+        <div id="answer0"><p>Тогда рассмотрим другие варианты: реструктуризацию или переговоры о выкупе долга со скидкой. Их применимость зависит от ваших доходов, обязательств и позиции кредитора. Объясним, какие пути доступны и с какими условиями.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer1">Можно ли сохранить квартиру и машину?</button>
+        <div id="answer1"><p>Единственное пригодное для проживания жильё обычно защищено законом, но для ипотеки и отдельных случаев есть исключения. С автомобилем и другим имуществом всё зависит от обстоятельств и выбранной процедуры. До начала работы проверим риски и обсудим варианты.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer2">На что я буду жить во время банкротства?</button>
+        <div id="answer2"><p>Во время реализации имущества вам оставляют защищённые законом средства из имеющихся доходов. При расчёте учитывают прожиточный минимум, иждивенцев и отдельные выплаты. Заранее объясним, как определить сумму и получать деньги через финансового управляющего.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer3">Придётся ли близким платить за меня?</button>
+        <div id="answer3"><p>Само по себе родство не обязывает платить чужие долги. Но общие обязательства супругов, совместное имущество, поручительство и сделки с близкими требуют отдельной проверки. Обсудим, может ли процедура затронуть вашу семью.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer4">Можно ли заранее быть уверенным, что долги спишут?</button>
+        <div id="answer4"><p>Решение принимает суд, и обещать результат заранее нельзя. Например, алименты и возмещение вреда жизни или здоровью не списываются, а сокрытие имущества может привести к отказу в освобождении от долгов. Поэтому сначала мы изучаем документы и объясняем риски.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer5">Когда я увижу результат?</button>
+        <div id="answer5"><p>Срок зависит от выбранного способа, готовности документов и обстоятельств дела. На консультации обозначим ориентиры и расскажем, что может повлиять на продолжительность. Если ситуация изменится, объясним, как это скажется на дальнейшей работе.</p></div>
+      </div>
+      <div class="answer">
+        <button aria-expanded="false" aria-controls="answer6">Как оплачивать ваши услуги, если денег и так не хватает?</button>
+        <div id="answer6"><p>Сначала обсудим стоимость сопровождения, отдельные расходы и порядок оплаты. Возможность рассрочки и её условия согласуем индивидуально. Стоимость и объём юридической помощи закрепим в договоре до начала работы.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="final" id="consult" aria-labelledby="consult-title">
+    <div class="final__scene">
+      <img src="./assets/cta-medium.webp" width="2400" height="1792" alt="" loading="lazy">
+    </div>
+    <form class="final__form" aria-labelledby="consult-title" novalidate>
+      <h2 id="consult-title">Подробно разберём вашу<br>ситуацию на бесплатной<br>консультации</h2>
+      <p>Консультация ни к чему не обязывает. Вы узнаете, какие способы решения вопроса с долгами вам подходят, даже если решите не работать с нами.</p>
+      <input type="text" autocomplete="name" aria-label="Ваше имя" placeholder="Ваше имя">
+      <input type="tel" autocomplete="tel" aria-label="Номер телефона" placeholder="Номер телефона">
+      <label>
+        <input type="checkbox">
+        <span>Нажимая кнопку, вы даете <span>согласие на обработку персональных данных</span> в соответствии с <span>политикой конфиденциальности</span></span>
+      </label>
+      <button type="button" class="cta cta--blue">Обсудить мою ситуацию</button>
+    </form>
+  </section>
+    <div id="contacts"></div>
+  </main>
+  <footer>
+    <div class="footer__contacts">
+      <a href="#top" class="brand" aria-label="НЦСД — наверх">
+        <span class="brand__name"><span class="brand__icon"><img src="./assets/footer-logo.svg" width="32" height="32" alt=""></span>НЦСД</span>
+        <span class="brand__divider"><img src="./assets/footer-divider.svg" alt=""></span>
+        <span class="brand__caption">Независимый центр<br>списания долгов</span>
+      </a>
+      <a href="tel:+78007070219">8 (800) 707-02-19</a>
+      <a href="mailto:info@credit-off.com">info@credit-off.com</a>
+    </div>
+    <div class="footer__body">
+      <div class="footer__info">
+        <address>Санкт-Петербург,<br>ул. 1-я Красноармейская, д. 15, офис 320<br><br>пн–пт: 10:00–19:00</address>
+        <p>Банкротство влечет негативные последствия, в том числе ограничения на получение кредита и повторное банкротство в течение пяти лет. Предварительно обратитесь к своему кредитору и в МФЦ.</p>
+        <div class="footer__social">
+          <button type="button" aria-label="Одноклассники"><img src="./assets/ok.svg" alt=""></button>
+          <button type="button" aria-label="ВКонтакте"><img src="./assets/vk.svg" alt=""></button>
+          <button type="button" aria-label="MAX"><img src="./assets/max.svg" alt=""></button>
+          <button type="button" aria-label="Telegram"><img src="./assets/telegram.svg" alt=""></button>
+        </div>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <div>
+          <h3>Услуги</h3>
+          <a href="#service1">Банкротство физических лиц</a>
+          <a href="#service2">Помощь в выкупе долга</a>
+          <a href="#service3">Реструктуризация долгов</a>
+          <a href="#service4">Внесудебное банкротство</a>
+          <a href="#service5">Восстановление кредитной истории</a>
+          <a href="#service6">Возврат страховки</a>
+          <a href="#online">Онлайн-банкротство</a>
+        </div>
+        <div>
+          <h3>Информация</h3>
+          <a href="#reviews">Отзывы</a>
+          <a href="#blog">Полезно знать</a>
+          <button type="button">Стать партнером</button>
+          <a href="#contacts">Контакты</a>
+        </div>
+        <div>
+          <h3>Документы</h3>
+          <button type="button">Политика конфиденциальности</button>
+          <button type="button">Согласие на обработку данных</button>
+          <button type="button">Реквизиты</button>
+        </div>
+        <div>
+          <h3>О компании</h3>
+          <a href="#about">Компания и команда</a>
+          <button type="button">Благотворительность</button>
+          <button type="button">Вакансии</button>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 ООО «Независимый центр списания долгов»</span>
+      <span>Информация на сайте не является публичной офертой</span>
+      <button type="button">Разработка сайта: Женя.Карма</button>
+    </div>
+  </footer>
+  <dialog aria-labelledby="modal-heading">
+    <form method="dialog"><button aria-label="Закрыть"></button></form>
+    <h2 id="modal-heading">Поможем разобраться с долгами и начать жизнь с чистого листа</h2>
+    <p>Честно. Внимательно. Профессионально.</p>
+    <p>Разберём вашу ситуацию на бесплатной консультации и предложим варианты решения</p>
+    <a href="tel:+78007070219">Обсудить мою ситуацию</a>
+    <a href="mailto:info@credit-off.com">Связаться с нами</a>
+  </dialog>
+</body>
+</html>
