@@ -216,15 +216,16 @@ function initReviews() {
 }
 initReviews();
 const finalScene = one('.final__scene');
+const finalSlot = one('.final__slot');
 const finalForm = one('.final__form');
-finalForm.addEventListener('submit', event => event.preventDefault());
+
 
 // Leave half the remaining viewport below the form so the sticky image
 // releases exactly when the form is centered.
 new ResizeObserver(([entry]) => {
-  finalForm.style.setProperty('--form-height', entry.borderBoxSize[0].blockSize + 'px');
+  finalSlot.style.setProperty('--form-height', entry.borderBoxSize[0].blockSize + 'px');
   scheduleScroll();
-}).observe(finalForm);
+}).observe(finalSlot);
 
 const header = one('.header');
 const footerStart = one('#contacts');
@@ -256,7 +257,7 @@ footer.addEventListener('focusin', event => {
 });
 
 function updateConsultation() {
-  const {top, height} = finalForm.getBoundingClientRect();
+  const {top, height} = finalSlot.getBoundingClientRect();
   const viewport = finalScene.clientHeight;
   // The sticky footer sits behind the CTA until its lower edge enters the viewport.
   const footerVisible = Math.round(footerStart.getBoundingClientRect().top) < viewport;
@@ -328,8 +329,236 @@ for (const button of faqButtons) {
     }
   };
 }
-const dialog = one('dialog');
-for (const button of all('[data-action=contact]')) button.onclick = () => dialog.showModal();
-dialog.onclick = event => {
-  if (event.target === dialog && !dialog.matches(':hover')) dialog.close();
-};
+
+const dialog = one('#consult-dialog');
+const thanks = dialog.querySelector('.thanks');
+const modalForm = finalForm.cloneNode(true);
+modalForm.classList.remove('final__form');
+modalForm.querySelector('h2').id = 'modal-heading';
+modalForm.setAttribute('aria-labelledby', 'modal-heading');
+dialog.append(modalForm);
+
+function animateSuccess(panel, startHeight) {
+  panel.animate(
+    [{height:startHeight + 'px'}, {height:panel.getBoundingClientRect().height + 'px'}],
+    {duration:220, easing:'ease-in-out'}
+  );
+}
+
+function showFinalSuccess() {
+  const panel = thanks.cloneNode(true);
+  panel.hidden = false;
+  const heading = panel.querySelector('h2');
+  heading.id = 'consult-title';
+  heading.tabIndex = -1;
+  panel.querySelector('button').remove();
+
+  // Keep the sticky scene and footer in place while the shorter card centers.
+  const height = finalSlot.getBoundingClientRect().height;
+  finalSlot.style.minHeight = height / document.documentElement.clientWidth * 100 + 'vw';
+  finalForm.replaceWith(panel);
+  if (!reducedMotion.matches) animateSuccess(panel, height);
+  heading.focus({preventScroll:true});
+}
+
+function showConsultation(success) {
+  const resize = success && dialog.open && !reducedMotion.matches;
+  const startHeight = resize ? modalForm.getBoundingClientRect().height : 0;
+  modalForm.hidden = success;
+  thanks.hidden = !success;
+  dialog.setAttribute('aria-labelledby', success ? 'thanks-title' : 'modal-heading');
+  if (!dialog.open) dialog.showModal();
+  if (resize) animateSuccess(thanks, startHeight);
+  dialog.scrollTop = 0;
+  const focusTarget = success ? thanks.querySelector('button') : dialog;
+  focusTarget.focus({preventScroll:true});
+}
+
+for (const trigger of all('[aria-controls="consult-dialog"]')) {
+  trigger.addEventListener('click', () => showConsultation(false));
+}
+dialog.addEventListener('click', event => {
+  if (event.target === dialog || event.target.closest('button[type="button"]')) dialog.close();
+});
+
+function maskPhone(input) {
+  const digits = value => value.replace(/\D/g, '');
+  const mask = '+7 (___) ___-__-__';
+
+  // Let native deletion skip punctuation so Backspace and Delete always reach a digit.
+  input.addEventListener('beforeinput', event => {
+    const {value, selectionStart:start, selectionEnd:end} = input;
+    if (event.inputType.startsWith('insert') && event.data && !digits(event.data)) {
+      event.preventDefault();
+      return;
+    }
+    if (!value || start !== end) return;
+    if (event.inputType === 'deleteContentBackward') {
+      let left = start;
+      while (left && !/\d/.test(value[left - 1])) left--;
+      if (left > 2) input.setSelectionRange(left - 1, start);
+      else if (value === '+7') input.select();
+      else event.preventDefault();
+    } else if (event.inputType === 'deleteContentForward') {
+      let right = Math.max(start, 2);
+      while (right < value.length && !/\d/.test(value[right])) right++;
+      if (right < value.length) input.setSelectionRange(Math.max(start, 2), right + 1);
+      else if (value === '+7') input.select();
+    } else if (event.inputType.startsWith('insert')) {
+      if (value.length === mask.length) event.preventDefault();
+      else if (start < 2) input.setSelectionRange(2, 2);
+    }
+  });
+
+  // Rebuild from digits for typing, paste and autofill. Keep the caret at the same digit.
+  input.addEventListener('input', () => {
+    const raw = digits(input.value);
+    const prefix = /^[78]/.test(raw) ? 1 : 0;
+    const national = raw.slice(prefix, prefix + 10);
+    const before = digits(input.value.slice(0, input.selectionStart)).length - prefix;
+    let formatted = raw ? '+7' : '';
+    let caret = formatted.length;
+    for (let i = 0; i < national.length; i++) {
+      const slot = mask.indexOf('_', formatted.length);
+      formatted += mask.slice(formatted.length, slot);
+      formatted += national[i];
+      if (i < before) caret = formatted.length;
+    }
+    input.value = formatted;
+    input.setSelectionRange(caret, caret);
+  });
+}
+
+// Demo only. No contact details leave the page.
+function initContactForm(form, onSuccess) {
+  maskPhone(form.querySelector('input[type=tel]'));
+  const fields = [...form.querySelectorAll('input')];
+  function validate(input) {
+    const error = input.closest('.field, .consent').querySelector('.error');
+    let valid = input.value.trim().length > 0;
+    if (input.type === 'checkbox') valid = input.checked;
+    if (input.type === 'tel') {
+      valid = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(input.value);
+    }
+    input.setAttribute('aria-invalid', String(!valid));
+    error.setAttribute('aria-hidden', String(valid));
+    if (valid) input.removeAttribute('aria-describedby');
+    else input.setAttribute('aria-describedby', error.id);
+    return valid;
+  }
+  fields.forEach((input, index) => {
+    const error = input.closest('.field, .consent').querySelector('.error');
+    error.id = form.getAttribute('aria-labelledby') + '-error-' + index;
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-invalid') === 'true') validate(input);
+    });
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const invalid = fields.filter(input => !validate(input));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    form.reset();
+    onSuccess();
+  });
+}
+
+initContactForm(finalForm, showFinalSuccess);
+initContactForm(modalForm, () => showConsultation(true));
+
+function initQuiz() {
+  const quiz = one('#quiz-dialog');
+  const survey = quiz.querySelector('.survey');
+  const steps = [...survey.querySelectorAll('.survey__step')];
+  const actions = survey.querySelector('.survey__actions');
+  const error = actions.querySelector('.survey__error');
+  const back = actions.querySelector('.survey__back');
+  const next = actions.querySelector('.survey__next');
+  const result = quiz.querySelector('.thanks');
+  const last = steps.length - 1;
+  let index = 0;
+
+  // Keep the contact fields mounted so back/forward navigation preserves edits.
+  const form = modalForm.cloneNode(true);
+  form.hidden = false;
+  form.classList.add('survey__form');
+  form.setAttribute('aria-labelledby', 'question-5');
+  form.querySelector('h2').remove();
+  form.querySelector('p').remove();
+  form.querySelector('button').remove();
+  const submit = next.cloneNode(true);
+  submit.type = 'submit';
+  submit.querySelector('span').textContent = 'Получить консультацию';
+  const footer = document.createElement('div');
+  footer.className = 'survey__actions';
+  footer.append(form.querySelector('.consent'), submit);
+  form.append(footer);
+  steps[last].append(form);
+
+  for (const group of survey.querySelectorAll('.survey__choices')) {
+    group.addEventListener('change', event => {
+      error.hidden = true;
+      const choice = event.target;
+      if (!choice.checked) return;
+      for (const other of group.querySelectorAll('input:checked')) {
+        if (other !== choice && (choice.hasAttribute('data-exclusive') || other.hasAttribute('data-exclusive'))) {
+          other.checked = false;
+        }
+      }
+    });
+  }
+
+  function showStep(n) {
+    index = n;
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    error.hidden = true;
+    actions.hidden = index === last;
+    back.hidden = index === 0;
+    if (index === last) submit.before(back);
+    else next.before(back);
+    quiz.setAttribute('aria-labelledby', 'question-' + (index + 1));
+    quiz.scrollTop = 0;
+    quiz.focus({preventScroll:true});
+  }
+
+  next.addEventListener('click', () => {
+    if (!steps[index].querySelector('input:checked')) {
+      error.hidden = false;
+      steps[index].querySelector('input').focus();
+      return;
+    }
+    showStep(index + 1);
+  });
+  back.addEventListener('click', () => showStep(index - 1));
+
+  initContactForm(form, () => {
+    const start = survey.getBoundingClientRect();
+    survey.hidden = true;
+    result.hidden = false;
+    quiz.setAttribute('aria-labelledby', 'quiz-thanks');
+    quiz.scrollTop = 0;
+    result.querySelector('button').focus({preventScroll:true});
+    if (!reducedMotion.matches) {
+      const end = result.getBoundingClientRect();
+      result.animate([
+        {width:start.width + 'px', height:start.height + 'px'},
+        {width:end.width + 'px', height:end.height + 'px'}
+      ], {duration:250, easing:'ease-in-out'});
+    }
+    survey.querySelectorAll('.survey__choices input').forEach(input => { input.checked = false; });
+    index = 0;
+  });
+
+  one('[data-action="quiz"]').addEventListener('click', () => {
+    survey.hidden = false;
+    result.hidden = true;
+    quiz.showModal();
+    showStep(index);
+  });
+  quiz.addEventListener('click', event => {
+    if (event.target === quiz || event.target.closest('.consult-close, .thanks button')) quiz.close();
+  });
+}
+initQuiz();

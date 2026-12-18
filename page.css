@@ -1,5 +1,7 @@
 /* Desktop grid inherits the hero's 120rem canvas. */
 :root {
+  --shade:rgb(23 23 23 / 40%);
+  --scene-blur:3.125rem;
   --paper:#f7f5f0;
   --blue:#4881cf;
   --edge:2.5rem;
@@ -385,19 +387,19 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .faq h2 {line-height:4.9375rem;letter-spacing:-.02em}
 .answer {border-top:1px solid #dedede}
 .answer:last-child {border-bottom:1px solid #dedede}
-.answer button,dialog form button {position:relative}
+.answer button {position:relative}
 .answer button {
   text-align:left;font-size:1.5625rem;font-weight:700;line-height:1.2;letter-spacing:-.02em;
   padding:1.5rem 3rem 1.5rem 0;width:100%;transition:color .25s;
 }
 .answer button:is(:hover,:focus-visible) {color:var(--blue)}
-.answer button::before,.answer button::after,dialog form button::before,dialog form button::after {
+.answer button::before,.answer button::after {
   content:"";width:1.75rem;height:.125rem;background:currentColor;position:absolute;right:.5rem;top:50%;transition:transform .35s var(--ease)
 }
 .answer button::before,.answer button::after {
   width:1.125rem;height:.09375rem;right:.1875rem;top:calc(50% - .046875rem);border-radius:1rem;
 }
-.answer button::after,dialog form button::after {transform:rotate(90deg)}
+.answer button::after {transform:rotate(90deg)}
 .answer [aria-expanded=true]::after {transform:rotate(0)}
 .answer>div {display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility .4s}
 .answer [aria-expanded=true]+div {grid-template-rows:1fr;visibility:visible}
@@ -413,43 +415,53 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .final__scene img {
   display:block;width:100%;height:100%;object-fit:cover;object-position:center calc(50% * var(--progress));
   transform:scale(calc(1 + .03 * var(--progress)));
-  filter:blur(calc(var(--progress) * 3.125rem));
+  filter:blur(calc(var(--progress) * var(--scene-blur)));
   opacity:calc(1 - var(--progress) * .3);
 }
-.final__form {
+.final__slot {position:relative;display:grid;place-items:center;margin:0 auto max(0px, 50dvh - var(--form-height,37.5rem) / 2)}
+.consultation {
+  --warning:#ff860d;
   position:relative;display:flex;flex-direction:column;width:42.5rem;
-  margin:0 auto max(0px, 50dvh - var(--form-height,41.8125rem) / 2);
   padding:3rem 2rem;border-radius:var(--radius);background:white;
   font-size:1.125rem;font-weight:400;letter-spacing:-.02em;
 }
-.final__form h2 {font-size:2.625rem;line-height:2.875rem;letter-spacing:-.02em;text-align:center}
-.final__form p {
-  margin:1.5rem auto 3rem;width:31.875rem;text-align:center;
-  font-size:inherit;line-height:1.4375rem;letter-spacing:inherit;
+.consultation h2 {font-size:2.625rem;line-height:1.1;letter-spacing:-.02em;text-align:center}
+.consultation p {
+  margin:1.5rem auto 3rem;width:34.75rem;text-align:center;text-wrap:wrap;
+  font-size:inherit;line-height:1.3;letter-spacing:inherit;
 }
-.final__form input {
-  margin:0;box-sizing:border-box;border:1px solid #dedede;border-radius:var(--radius);
-  height:4rem;padding:0 1.5rem;font:inherit;color:inherit;letter-spacing:inherit;
+.consultation input {
+  margin:0;border:1px solid #dedede;border-radius:var(--radius);
+  height:4rem;padding:1.375rem 1.5rem 0;font:inherit;color:inherit;letter-spacing:inherit;
 }
-.final__form input::placeholder {color:inherit;opacity:1}
-.final__form input:focus-visible {outline:.125rem solid var(--blue);outline-offset:.125rem}
-.final__form input+input {margin-top:.75rem}
-.final__form label {
-  display:flex;align-items:start;gap:.75rem;margin-block:1.5rem;cursor:pointer;
-  font-size:1rem;line-height:1.3125rem;letter-spacing:-.02em;
-}
-.final__form label span span {color:var(--blue)}
-.final__form input[type=checkbox] {
+.field {position:relative;display:grid}
+.field+.field {margin-top:.75rem}
+.caption {position:absolute;bottom:1.4375rem;left:1.5rem;line-height:1;pointer-events:none}
+.caption span {color:#767676}
+.field input:is(:focus,:not(:placeholder-shown))+.caption {bottom:2.375rem;font-size:.875rem;color:#767676}
+.field input:is(:focus,:not(:placeholder-shown))+.caption span {display:none}
+.consultation input:focus {outline:none;border-color:var(--blue)}
+.consent {margin-block:1.5rem}
+.consent label {display:flex;align-items:start;gap:.75rem;cursor:pointer;font-size:1rem;line-height:1.3;letter-spacing:-.02em}
+.consent label>span {width:30.5625rem}
+.consent label>span>span {color:var(--blue)}
+.consultation .error {
+  display:grid;grid-template-rows:1fr;margin-bottom:.5rem;color:var(--warning);font-size:1rem;letter-spacing:-.02em;line-height:1.3}
+.error>span {min-height:0;overflow:hidden}
+.consultation .error[aria-hidden=true] {grid-template-rows:0fr;margin-bottom:0;opacity:0}
+.consultation input[aria-invalid=true] {border-color:var(--warning)}
+.field [aria-invalid=true]+.caption,.field [aria-invalid=true]+.caption span {color:var(--warning)}
+.consultation input[type=checkbox] {
   appearance:none;flex:none;width:1.5rem;height:1.5rem;border-radius:.25rem;padding:0;
   cursor:pointer;display:grid;place-items:center;
 }
-.final__form input:checked {background:var(--blue);border-color:var(--blue)}
-.final__form input:checked::before {
+.consultation input:checked {background:var(--blue);border-color:var(--blue)}
+.consultation input:checked::before, .survey__choices input[type=checkbox]:checked::before {
   content:"";width:.375rem;height:.75rem;border:solid white;border-width:0 .125rem .125rem 0;
   transform:translateY(-.0625rem) rotate(45deg);
 }
-.final__form .cta {width:100%;justify-content:center;transition:background-color .25s}
-.final__form .cta:is(:hover,:focus-visible) {background:#2a5da2}
+.consultation .cta {width:100%;justify-content:center;transition:background-color .25s}
+.consultation .cta:is(:hover,:focus-visible) {background:#2a5da2}
 
 /* The CTA slides over the footer. Tall footers finish in normal flow. */
 main {position:relative;z-index:1;background:var(--paper)}
@@ -484,11 +496,89 @@ footer nav :is(a,button) {transition:opacity .3s ease}
 }
 footer h3 {font:inherit;letter-spacing:inherit;color:#ffffff80;margin-bottom:.5rem}
 .footer__legal {margin-top:15.625rem;font-size:.875rem;line-height:1.125rem;letter-spacing:-.02em}
-dialog {width:50rem;border:0;padding:4rem;background:var(--paper);color:var(--ink)}
-dialog::backdrop {background:#171717a6}
-dialog[open] {animation:lift .4s var(--ease)}
-dialog h2 {font-size:3rem}
-dialog p {margin:1.5rem 0}
-dialog a {display:inline-block;margin:1rem 2rem 0 0;font-size:1.25rem;border-bottom:1px solid}
-dialog form {position:absolute;right:1rem;top:1rem}
-dialog form button {width:2.75rem;height:2.75rem;transform:rotate(45deg)}
+html:has(.site-dialog[open]) {overflow:hidden}
+.site-dialog {
+  background:transparent;color:var(--ink);border:0;padding:3rem;margin:auto;
+  max-height:100dvh;overscroll-behavior:contain;
+}
+.site-dialog:focus {outline:none}
+.site-dialog::backdrop {
+  background:var(--shade);backdrop-filter:blur(var(--scene-blur));
+}
+.consult-close {
+  position:absolute;right:0;top:0;width:3rem;height:3rem;
+  display:grid;place-items:center;background:white;border-radius:var(--radius);
+}
+.consult-close img {width:1.5rem;height:1.5rem}
+.consult-close:focus-visible {outline-offset:-.25rem}
+.consult-close:hover {background:#000}
+.consult-close:hover img {filter:brightness(0) invert(1)}
+.thanks {justify-content:center}
+.thanks img {width:4rem;height:4rem;margin:0 auto 2rem}
+.thanks p {width:31.875rem;margin-bottom:2rem}
+.final .thanks p {margin-bottom:0}
+@media (prefers-reduced-motion:no-preference) {
+  .site-dialog[open] {animation:consult-in .4s var(--ease)}
+  .site-dialog[open]::backdrop {animation:shade-in .4s var(--ease)}
+  .thanks>* {animation:thanks-in .22s ease-out}
+  .consultation .error {transition:grid-template-rows .2s ease-in-out,margin-bottom .2s ease-in-out,opacity .16s ease}
+  .caption {transition:bottom .15s,font-size .15s}
+}
+@keyframes consult-in {from {opacity:0;transform:translateY(1.5rem)}}
+@keyframes shade-in {from {background:transparent;backdrop-filter:blur(0)}}
+@keyframes thanks-in {from {opacity:0}}
+
+/* Quiz */
+.survey {
+  display:grid;grid-template-columns:25rem 56.25rem;min-height:40rem;
+  font-size:1.125rem;font-weight:400;line-height:1.3;letter-spacing:-.02em;
+}
+.survey p {font:inherit;letter-spacing:inherit;text-wrap:wrap}
+.survey h2,.survey h3 {font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:wrap}
+.survey__intro,.survey__body {display:flex;flex-direction:column;border-radius:var(--radius)}
+.survey__intro {padding:3rem 2rem;align-items:center;justify-content:center;gap:1rem;text-align:center;background:white}
+.survey__intro h2 {font-size:2rem}
+.survey__portrait {position:relative;overflow:hidden;width:5rem;height:5rem;border-radius:50%;background:#dadada}
+.survey__portrait img {position:absolute;width:7.5rem;height:10.0625rem;left:-1.125rem;top:-.21875rem;object-fit:cover}
+.survey__body {padding:2rem;background:var(--paper);justify-content:space-between}
+.survey__step {display:flex;flex-direction:column;flex:1}
+.survey__head {display:flex;align-items:flex-end;justify-content:space-between;gap:3rem}
+.survey__head h3 {font-size:1.5625rem;margin-bottom:.75rem}
+.survey__head>span {white-space:nowrap}
+.survey__step:has(.survey__form) .survey__head p {max-width:36.3125rem}
+.survey__line {height:1px;margin:calc(1.5rem - 1px) 0 3rem;background:url(assets/quiz-line.svg) left / 100% 100% no-repeat}
+.survey__line img {display:block;height:1px;width:var(--progress-width)}
+.survey__choices {display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.survey__choices label {
+  display:flex;align-items:center;gap:1rem;padding:0 1rem;min-height:4rem;
+  background:white;border-radius:var(--radius);cursor:pointer;transition:box-shadow .18s;
+}
+.survey__choices input {
+  appearance:none;display:grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;
+  margin:0;border:1px solid #dedede;border-radius:.25rem;cursor:pointer;
+}
+.survey__choices input[type=radio] {border-radius:50%}
+.survey__choices input:checked {border-color:var(--blue);background:var(--blue)}
+.survey__choices input[type=radio]:checked::before {content:"";width:.625rem;height:.625rem;border-radius:50%;background:white}
+.survey__choices label:hover {box-shadow:inset 0 0 0 1px #4881cf80}
+.survey__choices label:has(:checked) {box-shadow:inset 0 0 0 1px var(--blue)}
+.survey__actions {display:flex;align-items:center;justify-content:flex-end;gap:.75rem;margin-top:1.5rem}
+.survey__actions button {
+  display:flex;align-items:center;gap:1rem;padding:0 1.5rem;height:4rem;
+  line-height:1;white-space:nowrap;border-radius:var(--radius);transition:background-color .2s;
+}
+.survey__actions img {width:1.5rem;height:1.5rem}
+.survey__next {background:var(--blue);color:white}
+.survey__next:hover {background:#2a5da2}
+.survey__back {box-shadow:inset 0 0 0 1px #dedede}
+.survey__back img {transform:scaleX(-1)}
+.survey__back:hover {background:white}
+.survey__error {color:#ff860d;margin-right:auto;font-size:1rem}
+.survey__form {flex:1;width:100%;padding:0;background:transparent}
+.survey__form .survey__actions {margin-top:auto;padding-top:1.5rem}
+.survey__form .consent {flex:1;margin:0}
+.survey__form .consent label>span {width:auto}
+.survey__form input[type=checkbox] {background-color:white}
+.survey__form input[type=checkbox]:checked {background-color:var(--blue)}
+#quiz-dialog .thanks p {width:35.375rem}
+#quiz-dialog .thanks .cta {max-width:38.5rem;align-self:center}

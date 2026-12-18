@@ -9,7 +9,7 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=8">
-  <link rel="stylesheet" href="./page.css?v=38">
+  <link rel="stylesheet" href="./page.css?v=45">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
@@ -43,7 +43,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgb(23 23 23 / 40%);
+      background: var(--shade);
       opacity: 0;
       transition: opacity .25s ease;
     }
@@ -116,7 +116,7 @@
     .service-menu__panel a:is(:hover,:focus-visible)::before {transform: translateX(0)}
     .service-menu__panel a:is(:hover,:focus-visible)::after {transform: translateX(4rem)}
   </style>
-  <script src="./page.js?v=32" defer></script>
+  <script src="./page.js?v=38" defer></script>
   <script src="./service-menu.js?v=2" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -154,7 +154,7 @@
         <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Для партнеров</span><span class="nav__copy nav__duplicate" aria-hidden="true">Для партнеров</span></span></span></button>
         <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Контакты</span><span class="nav__copy nav__duplicate" aria-hidden="true">Контакты</span></span></span></button>
       </nav>
-      <button class="cta cta--dark cta--compact" type="button"><span class="cta__label">Связаться с нами</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
+      <button aria-haspopup="dialog" aria-controls="consult-dialog" class="cta cta--dark cta--compact" type="button"><span class="cta__label">Связаться с нами</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
     </div>
   </header>
   <main>
@@ -186,7 +186,7 @@
       <p>Честно. Внимательно. Профессионально.</p>
     </section>
     <div class="hero__action">
-      <button class="cta cta--blue" type="button" aria-describedby="hero-note"><span class="cta__label">Обсудить мою ситуацию</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
+      <button aria-haspopup="dialog" aria-controls="consult-dialog" class="cta cta--blue" type="button" aria-describedby="hero-note"><span class="cta__label">Обсудить мою ситуацию</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
       <p id="hero-note">Разберём вашу ситуацию на бесплатной консультации<br>и предложим варианты решения.</p>
     </div>
 
@@ -270,7 +270,7 @@
       </h2>
       <p>Нет нашего офиса в вашем городе? Обсудим ситуацию онлайн и организуем дальнейшую работу дистанционно без визитов в суд или офис.</p>
       <div class="actions">
-        <button type="button" class="cta cta--light" data-action="contact"><span class="cta__label">Обсудить онлайн</span></button>
+        <button aria-haspopup="dialog" aria-controls="consult-dialog" type="button" class="cta cta--light" data-action="contact"><span class="cta__label">Обсудить онлайн</span></button>
         <button type="button" class="cta cta--outline" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
       </div>
     </div>
@@ -418,7 +418,7 @@
       </h2>
       <p>Ответьте на несколько вопросов — наш юрист свяжется с вами и объяснит, какие варианты доступны в вашей ситуации.</p>
       <div class="actions">
-        <button type="button" class="cta cta--light" data-action="quiz"><span class="cta__label">Заполнить анкету</span></button>
+        <button type="button" class="cta cta--light" data-action="quiz" aria-haspopup="dialog" aria-controls="quiz-dialog"><span class="cta__label">Заполнить анкету</span></button>
       </div>
     </div>
   </section>
@@ -534,17 +534,30 @@
     <div class="final__scene">
       <img src="./assets/cta-medium.webp" width="2400" height="1792" alt="" loading="lazy">
     </div>
-    <form class="final__form" aria-labelledby="consult-title" novalidate>
-      <h2 id="consult-title">Подробно разберём вашу<br>ситуацию на бесплатной<br>консультации</h2>
-      <p>Консультация ни к чему не обязывает. Вы узнаете, какие способы решения вопроса с долгами вам подходят, даже если решите не работать с нами.</p>
-      <input type="text" autocomplete="name" aria-label="Ваше имя" placeholder="Ваше имя">
-      <input type="tel" autocomplete="tel" aria-label="Номер телефона" placeholder="Номер телефона">
-      <label>
-        <input type="checkbox">
-        <span>Нажимая кнопку, вы даете <span>согласие на обработку персональных данных</span> в соответствии с <span>политикой конфиденциальности</span></span>
-      </label>
-      <button type="button" class="cta cta--blue">Обсудить мою ситуацию</button>
-    </form>
+    <div class="final__slot">
+      <form class="final__form consultation" aria-labelledby="consult-title" novalidate>
+        <h2 id="consult-title">Разберём вашу ситуацию на<br>бесплатной консультации</h2>
+        <p>Поможем разобраться, какие способы решения проблемы с долгами вам подходят. Консультация ни к чему не обязывает.</p>
+        <label class="field">
+          <span class="error" aria-hidden="true"><span>Укажите ваше имя</span></span>
+          <input type="text" autocomplete="name" required placeholder=" " aria-label="Ваше имя">
+          <span class="caption">Ваше имя <span aria-hidden="true">*</span></span>
+        </label>
+        <label class="field">
+          <span class="error" aria-hidden="true"><span>Укажите номер телефона</span></span>
+          <input type="tel" inputmode="numeric" autocomplete="tel" required placeholder=" " aria-label="Номер телефона">
+          <span class="caption">Номер телефона <span aria-hidden="true">*</span></span>
+        </label>
+        <div class="consent">
+          <span class="error" aria-hidden="true"><span>Подтвердите согласие на обработку персональных данных</span></span>
+          <label>
+            <input type="checkbox" required>
+            <span>Даю <span>согласие на обработку персональных данных</span> и ознакомлен с <span>политикой конфиденциальности</span></span>
+          </label>
+        </div>
+        <button type="submit" class="cta cta--blue">Обсудить мою ситуацию</button>
+      </form>
+    </div>
   </section>
     <div id="contacts"></div>
   </main>
@@ -607,13 +620,123 @@
       <button type="button">Разработка сайта: Женя.Карма</button>
     </div>
   </footer>
-  <dialog aria-labelledby="modal-heading">
-    <form method="dialog"><button aria-label="Закрыть"></button></form>
-    <h2 id="modal-heading">Поможем разобраться с долгами и начать жизнь с чистого листа</h2>
-    <p>Честно. Внимательно. Профессионально.</p>
-    <p>Разберём вашу ситуацию на бесплатной консультации и предложим варианты решения</p>
-    <a href="tel:+78007070219">Обсудить мою ситуацию</a>
-    <a href="mailto:info@credit-off.com">Связаться с нами</a>
+  <dialog class="site-dialog" autofocus id="consult-dialog" aria-labelledby="modal-heading">
+    <button type="button" class="consult-close" aria-label="Закрыть">
+      <img src="./assets/consult-close.svg" width="24" height="24" alt="">
+    </button>
+    <div class="consultation thanks" hidden>
+      <img src="./assets/consult-check.svg" width="64" height="64" alt="">
+      <h2 id="thanks-title">Спасибо за доверие, ваша<br>заявка отправлена</h2>
+      <p>Наш специалист свяжется с вами по указанному номеру телефона, чтобы обсудить вашу ситуацию.</p>
+      <button type="button" class="cta cta--blue">Вернуться на сайт</button>
+    </div>
+  </dialog>
+  <dialog class="site-dialog" id="quiz-dialog" autofocus aria-labelledby="survey-title">
+    <button type="button" class="consult-close" aria-label="Закрыть">
+      <img src="./assets/consult-close.svg" width="24" height="24" alt="">
+    </button>
+    <div class="survey">
+      <div class="survey__intro">
+        <div class="survey__portrait"><img src="./assets/quiz-person.webp" width="360" height="482" alt=""></div>
+        <h2 id="survey-title">Узнайте, можно ли списать ваши долги</h2>
+        <p>Ответьте на несколько простых вопросов. Наш специалист изучит ваши ответы и подскажет, какие варианты решения подходят в вашей ситуации.</p>
+      </div>
+      <div class="survey__body">
+        <div class="survey__step">
+          <div class="survey__head">
+            <div>
+              <h3 id="question-1">Какие у вас есть долги?</h3>
+              <p>Выберите один или несколько вариантов</p>
+            </div>
+            <span>Шаг 1 из 5</span>
+          </div>
+          <div class="survey__line"><img style="--progress-width:20%" src="./assets/quiz-1.svg" alt=""></div>
+          <div class="survey__choices" role="group" aria-labelledby="question-1">
+            <label><input type="checkbox" name="question-1">Кредиты и кредитные карты</label>
+            <label><input type="checkbox" name="question-1">Микрозаймы (МФО)</label>
+            <label><input type="checkbox" name="question-1">Займы в ломбардах</label>
+            <label><input type="checkbox" name="question-1">Долги по ЖКХ, налогам и штрафам</label>
+            <label><input type="checkbox" name="question-1">Долги перед другими людьми</label>
+            <label><input type="checkbox" name="question-1">Другие долги</label>
+          </div>
+        </div>
+        <div class="survey__step" hidden>
+          <div class="survey__head">
+            <div>
+              <h3 id="question-2">Какова общая сумма ваших долгов?</h3>
+              <p>Достаточно указать примерную сумму</p>
+            </div>
+            <span>Шаг 2 из 5</span>
+          </div>
+          <div class="survey__line"><img style="--progress-width:40%" src="./assets/quiz-2.svg" alt=""></div>
+          <div class="survey__choices" role="radiogroup" aria-labelledby="question-2">
+            <label><input type="radio" name="question-2">Менее 300 000 рублей</label>
+            <label><input type="radio" name="question-2">500 000 – 1 000 000 рублей</label>
+            <label><input type="radio" name="question-2">300 000 – 500 000 рублей</label>
+            <label><input type="radio" name="question-2">Более 1 000 000 рублей</label>
+            <label><input type="radio" name="question-2">Затрудняюсь ответить</label>
+          </div>
+        </div>
+        <div class="survey__step" hidden>
+          <div class="survey__head">
+            <div>
+              <h3 id="question-3">Предпринимают ли судебные приставы какие-либо действия в отношении вас?</h3>
+              <p>Выберите один или несколько вариантов</p>
+            </div>
+            <span>Шаг 3 из 5</span>
+          </div>
+          <div class="survey__line"><img style="--progress-width:60%" src="./assets/quiz-3.svg" alt=""></div>
+          <div class="survey__choices" role="group" aria-labelledby="question-3">
+            <label><input type="checkbox" name="question-3">Арестованы банковские счета</label>
+            <label><input type="checkbox" name="question-3">Есть другие ограничения</label>
+            <label><input type="checkbox" name="question-3">Удерживают часть зарплаты или пенсии</label>
+            <label><input type="checkbox" name="question-3" data-exclusive>Нет, приставы меня не беспокоят</label>
+            <label><input type="checkbox" name="question-3">Арестовано имущество</label>
+            <label><input type="checkbox" name="question-3" data-exclusive>Затрудняюсь ответить</label>
+            <label><input type="checkbox" name="question-3">Ограничен выезд за границу</label>
+          </div>
+        </div>
+        <div class="survey__step" hidden>
+          <div class="survey__head">
+            <div>
+              <h3 id="question-4">Какое имущество есть у вас в собственности?</h3>
+              <p>Выберите один или несколько вариантов</p>
+            </div>
+            <span>Шаг 4 из 5</span>
+          </div>
+          <div class="survey__line"><img style="--progress-width:80%" src="./assets/quiz-4.svg" alt=""></div>
+          <div class="survey__choices" role="group" aria-labelledby="question-4">
+            <label><input type="checkbox" name="question-4">Жильё без ипотеки</label>
+            <label><input type="checkbox" name="question-4">Автомобиль в залоге</label>
+            <label><input type="checkbox" name="question-4">Жильё в ипотеке</label>
+            <label><input type="checkbox" name="question-4">Другое имущество</label>
+            <label><input type="checkbox" name="question-4">Автомобиль без залога</label>
+            <label><input type="checkbox" name="question-4" data-exclusive>Нет имущества в собственности</label>
+          </div>
+        </div>
+        <div class="survey__step" hidden>
+          <div class="survey__head">
+            <div>
+              <h3 id="question-5">Остался последний шаг!</h3>
+              <p>Оставьте свои контакты. Наш специалист изучит ваши ответы и на бесплатной консультации расскажет о возможных способах решения проблемы с долгами.</p>
+            </div>
+            <span>Шаг 5 из 5</span>
+          </div>
+          <div class="survey__line"><img style="--progress-width:100%" src="./assets/quiz-5.svg" alt=""></div>
+        </div>
+        <div class="survey__actions">
+          <span class="survey__error" role="alert" hidden>Выберите вариант ответа</span>
+          <button class="survey__back" type="button" aria-label="Назад" hidden><img src="./assets/quiz-back.svg" alt=""></button>
+          <button class="survey__next" type="button"><span>Далее</span><img src="./assets/quiz-next.svg" alt=""></button>
+        </div>
+      </div>
+    </div>
+    <div class="consultation thanks" hidden>
+      <img src="./assets/consult-check.svg" width="64" height="64" alt="">
+      <h2 id="quiz-thanks">Спасибо за ваши ответы!</h2>
+      <p>Наш специалист изучит вашу ситуацию и свяжется с вами, чтобы обсудить возможные способы решения проблемы с долгами.</p>
+      <button type="button" class="cta cta--blue">Вернуться на сайт</button>
+    </div>
   </dialog>
 </body>
 </html>
