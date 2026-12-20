@@ -5,19 +5,23 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:var(--ink);font-family:Onest,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:.125rem solid #00a8ed;outline-offset:.25rem}
 .hero{font-weight:400;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:100vh;height:100dvh;padding:1.5rem 1.5rem 2.5rem;overflow:hidden}
 .hero__scene{position:absolute;inset:0 0 0 50%;z-index:-1;overflow:hidden;pointer-events:none;background:#000}
+.hero__scene::after{
+  content:"";position:absolute;inset:auto 0 0;height:18.75rem;
+  background:linear-gradient(to top,#17171780,#17171700);
+}
 .hero__family{display:block;width:100%;height:max(100%,66.666667vw);object-fit:cover;object-position:center top}
 /* Reserve the extra travel below the visible crop. */
 @media (prefers-reduced-motion:no-preference){
   .motion-enabled .hero__family{height:max(120%,66.666667vw)}
 }
 /* Ten full bands plus a shorter last band match the 1080px Figma frame. */
-.hero__shutters{display:none;position:absolute;inset:0;flex-direction:column}
+.hero__shutters{display:none;position:absolute;z-index:1;inset:0;flex-direction:column}
 .motion-enabled .hero__shutters{display:flex}
 .hero__shutter{position:relative;flex:1;min-height:0;background:#f7f5f0;box-shadow:0 1px 0 #f7f5f0;transform:translateX(0)}
 .hero__shutter:last-child{flex:.8}
 .motion-enabled.is-ready .hero__shutter{animation:shutter-reveal var(--band-duration) var(--ease) both;animation-delay:calc(var(--intro-delay) + var(--band-index) * var(--band-stagger))}
 @keyframes shutter-reveal{to{transform:translateX(100%)}}
-.signature{position:absolute;height:auto}
+.signature{position:absolute;z-index:1;height:auto}
 .signature--future{width:12.375rem;right:10.52594rem;bottom:2.966875rem}
 .signature--debt-free{width:14.1875rem;right:1.91455rem;bottom:1.65897rem}
 html{--header-clearance:7rem;scroll-padding-top:var(--header-clearance)}
