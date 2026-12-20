@@ -32,7 +32,6 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 [data-action] {width:max-content;padding-right:4rem;letter-spacing:normal}
 .cta--light {background:white;color:var(--ink)}
 .cta--light img {filter:brightness(0)}
-.painting {background:var(--art) center/cover no-repeat}
 .crop-1 {--art:url(assets/man.webp)}
 .crop-2 {--art:url(assets/office.webp)}
 .crop-3 {--art:url(assets/couple.webp)}
@@ -94,88 +93,77 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .controls button:enabled:is(:hover,:focus-visible)::after {transform:translateX(0)}
 @keyframes lift {from {opacity:0;transform:translateY(1.4rem)} to {opacity:1;transform:translateY(0)}}
 @keyframes open-art {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
-.services,.director {--service-time:.6s}
+.director {--service-time:.6s}
+@media (prefers-reduced-motion:no-preference) {
+  .director.ready>img {clip-path:inset(0 100% 0 0)}
+  .director.revealed>img {animation:open-art var(--service-time) ease-in-out both}
+}
+
 .services {
-  --tab-gap:.25rem;
-  --card-height:42.5rem;
-  padding-block:15.625rem;
-  font-weight:400;
+  /* Keep the centered card clear of the fixed menu in short desktop windows. */
+  --card:clamp(30rem, 100dvh - 12rem, 40.5rem);
+  --strip:4.375rem;
+  --pin:calc((100dvh - var(--card)) / 2);
+  --stride:calc(100dvh - var(--pin));
+  padding-block:15.625rem;font-weight:400;
   scroll-margin-top:calc(-1 * var(--header-clearance));
 }
-.catalog {display:grid;grid-template-columns:37.5rem 1fr;gap:5rem var(--edge);align-items:start}
-.services__heading {grid-column:1/-1}
-.services .pair {
-  display:grid;grid-template-columns:1fr 35rem;
-  height:9.875rem;align-items:start;
-}
-.services h2,.details h3 {line-height:1.1;letter-spacing:-.024em;text-wrap:initial}
-.services h2 {width:52.75rem}
-.services .pair p,.details p {font-size:1.125rem;line-height:1.3;letter-spacing:-.02em}
+.services .pair {display:grid;grid-template-columns:1fr 35rem;align-items:start}
+.services h2 {line-height:1.1;letter-spacing:-.02em;text-wrap:initial}
 .services .pair p {width:20.3125rem;margin-top:6.375rem}
-.choices {
-  position:sticky;top:calc((100dvh - var(--card-height)) / 2);height:var(--card-height);
-  display:grid;grid-auto-rows:1fr;gap:var(--tab-gap);
-}
-.choices a {
-  display:flex;position:relative;align-items:center;gap:1.5rem;
-  padding:0 1.5rem;background:white;border-radius:var(--radius);
-  font-size:1.125rem;letter-spacing:-.02em;line-height:1.1;
-  transition:color var(--service-time) ease-in-out,padding-left var(--service-time) ease-in-out;
-}
-.choices a::before {
-  content:"";position:absolute;inset:0;border-radius:inherit;
-  box-shadow:inset .25rem 0 var(--blue);clip-path:inset(0 0 100% 0);
-  transition:clip-path var(--service-time) ease-in-out;
-}
-.choices a:is(:hover,:focus-visible,[aria-current]) {color:var(--blue)}
-.choices a[aria-current] {padding-left:4.5rem;font-weight:500}
-.choices a[aria-current]::before {clip-path:inset(0)}
-.choices small {
-  margin-left:auto;font-size:.9375rem;padding:.25rem .75rem;
-  border:1px solid #e5e5e5;border-radius:var(--radius);letter-spacing:-.02em;
-}
-.service-list {
-  display:grid;gap:var(--edge);
+.services p,.service h3 {
+  font-size:1.125rem;font-weight:400;line-height:1.3;letter-spacing:-.02em;text-wrap:wrap;
 }
 .service {
-  display:grid;grid-template-columns:37.5rem 1fr;gap:var(--edge);
-  background:white;overflow:hidden;border-radius:var(--radius);
-  scroll-margin-top:max(0px, (100dvh - var(--card-height)) / 2 - var(--header-clearance));
+  display:flex;justify-content:space-between;position:relative;
+  height:var(--card);padding:1.5rem;background:white;border-radius:var(--radius);
 }
-.service .painting {
-  height:var(--card-height);position:relative;overflow:hidden;background-position:center top;
+.service-slot {margin-top:7.5rem;scroll-margin-top:1.5rem}
+.services__heading+.service-slot {margin-top:4.375rem}
+.service-slot+.service-slot .service {box-shadow:0 -1.25rem 3.125rem #1717171a}
+.service__photo {position:relative;overflow:hidden;width:37.5rem;border-radius:.25rem}
+.service__photo::before {
+  content:"";position:absolute;inset:0 0 auto;height:50rem;
+  margin-top:calc((var(--card) - 40.5rem) / 2);
+  background:var(--art) center/cover no-repeat;
 }
-#service1 .painting {background-size:38.625rem 51.5rem;background-position:-1.125rem -8.125rem}
-#service3 .painting {background-position:center -1.625rem}
-.details {display:flex;flex-direction:column;align-items:start;padding:var(--edge) var(--edge) var(--edge) 0}
-.details h3 {font-size:3rem}
-.details p {margin-top:1.5rem}
-.details .cta {margin-top:auto;padding-inline:1.5rem;letter-spacing:-.02em}
-.details .cta__icon--outgoing {position:static}
-.service-line {display:block;overflow:hidden}
-.service-line>span {display:block;white-space:nowrap}
 @media (prefers-reduced-motion:no-preference) {
-  .services.ready .service-line>span {transform:translateY(110%)}
-  .services.heading-in h2 .service-line>span {
-    animation:line-reveal var(--line-duration) var(--ease) both;
-    animation-delay:calc(var(--intro-delay) + var(--row) * var(--line-stagger));
+  .service__photo::before {transform:translateY(var(--parallax,0px))}
+}
+#service1 .service__photo::before {left:-1.125rem;top:-8.125rem;height:51.5rem}
+#service3 .service__photo::before {top:-1.625rem}
+.service__copy {display:flex;flex-direction:column;width:57.5rem}
+.service h3 {margin-bottom:5rem}
+.service h3 a {display:flex;align-items:center;gap:1.5rem;transition:color .2s}
+.service h3 a::before {content:"";width:.75rem;height:.75rem;border-radius:.125rem;background:currentColor}
+.service h3 a::after {content:"";position:absolute;inset:0 0 auto;height:var(--strip)}
+.service h3 a:is(:hover,:focus-visible) {color:var(--blue)}
+.service .service__lead {font-weight:500;font-size:2rem;line-height:1.2;margin-bottom:2.5rem}
+.service__lead+p {width:35rem}
+.service__actions {display:flex;gap:1.375rem;margin-top:auto}
+.service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
+.service__actions .cta--light {box-shadow:inset 0 0 0 1px #dedede}
+.service__actions .cta__icon--outgoing {position:static}
+.service__actions .cta--light img {filter:none}
+
+@media (prefers-reduced-motion:no-preference) {
+  .services h2.ready+p {opacity:0}
+  .services h2.revealed+p {animation:lift .7s ease-out .12s both}
+
+}
+@media (prefers-reduced-motion:no-preference) and (max-aspect-ratio:20/7) {
+  /* The heading scrolls normally. The next slot reaches the bottom edge
+     exactly when the current card reaches the center of the viewport. */
+  .catalog {display:grid;row-gap:4.375rem;isolation:isolate}
+  .catalog .service-slot {
+    grid-area:2/1;pointer-events:none;
+    margin-top:calc(var(--index) * var(--stride));
+    min-height:var(--stride);
+    scroll-margin-top:calc(var(--pin) - var(--header-clearance));
   }
-  .services.ready :is(.pair p,.choices a,.details p,.details .cta) {opacity:0}
-  .services.heading-in .pair p,
-  .services.catalog-in .choices a {
-    animation:lift .7s ease-out both;
-    animation-delay:calc(.12s + var(--row,0) * .07s);
-  }
-  .director.ready>img {clip-path:inset(0 100% 0 0)}
-  .director.revealed>img,
-  .service.shown .painting {animation:open-art var(--service-time) ease-in-out both}
-  .service.shown .details :is(p,.cta) {animation:lift var(--service-time) ease-in-out both}
-  .service.shown h3 .service-line>span {
-    --delay:calc(var(--row) * 75ms);
-    animation:line-reveal calc(var(--service-time) - var(--delay)) ease-in-out var(--delay) both;
-  }
-  @media (scripting:enabled) {
-    .service:not(.shown) {visibility:hidden}
+  .service {
+    position:sticky;top:var(--pin);pointer-events:auto;
+    transform:translateY(var(--stack-shift,0px));
   }
 }
 
@@ -498,6 +486,7 @@ footer .brand__divider {width:0}
 .footer__social img {display:block;width:1.5rem;height:1.5rem}
 footer nav {row-gap:3.375rem;align-items:start}
 footer nav>div {display:flex;flex-direction:column;align-items:start;gap:.5rem}
+footer nav a[aria-disabled] {cursor:pointer}
 footer nav :is(a,button) {transition:opacity .3s ease}
 @media (hover:hover) {
   footer nav>div:has(> :is(a,button):hover)>:is(a,button):not(:hover,:focus-visible) {opacity:.44}

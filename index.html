@@ -9,7 +9,7 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=8">
-  <link rel="stylesheet" href="./page.css?v=47">
+  <link rel="stylesheet" href="./page.css?v=49">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
@@ -116,7 +116,7 @@
     .service-menu__panel a:is(:hover,:focus-visible)::before {transform: translateX(0)}
     .service-menu__panel a:is(:hover,:focus-visible)::after {transform: translateX(4rem)}
   </style>
-  <script src="./page.js?v=38" defer></script>
+  <script src="./page.js?v=40" defer></script>
   <script src="./service-menu.js?v=2" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -132,12 +132,12 @@
         <div class="service-menu">
           <button type="button" aria-controls="service-menu" aria-expanded="false"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Услуги</span><span class="nav__copy nav__duplicate" aria-hidden="true">Услуги</span></span></span><span class="nav__caret" aria-hidden="true"></span></button>
           <div class="service-menu__panel" id="service-menu">
-            <a href="#service1"><span>Банкротство<br>физических лиц</span></a>
-            <a href="#service2"><span>Помощь<br>в выкупе долга</span></a>
-            <a href="#service3"><span>Реструктуризация<br>долгов</span></a>
-            <a href="#service4"><span>Внесудебное<br>банкротство</span></a>
-            <a href="#service5"><span>Восстановление<br>кредитной истории</span></a>
-            <a href="#service6"><span>Возврат<br>страховки</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Банкротство<br>физических лиц</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Помощь<br>в выкупе долга</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Реструктуризация<br>долгов</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Внесудебное<br>банкротство</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Восстановление<br>кредитной истории</span></a>
+            <a role="link" aria-disabled="true" tabindex="0"><span>Возврат<br>страховки</span></a>
             <a href="#online"><span>Онлайн-<br>банкротство</span></a>
           </div>
         </div>
@@ -218,43 +218,93 @@
     <div class="catalog">
       <div class="services__heading">
         <div class="pair">
-          <h2><span class="service-line" style="--row:0"><span>Поможем найти выход</span></span> <span class="service-line" style="--row:1"><span>из любой ситуации</span></span></h2>
+          <h2><span class="heading-line" style="--row:0"><span>Поможем найти выход</span></span> <span class="heading-line" style="--row:1"><span>из любой ситуации</span></span></h2>
           <p>Предложим оптимальную стратегию,<br>которая подходит именно вам</p>
         </div>
       </div>
-      <nav class="choices" aria-label="Услуги">
-        <a id="tab1" href="#service1" aria-current="location"><span>01</span>Банкротство физических лиц</a>
-        <a id="tab2" href="#service2"><span>02</span>Помощь в выкупе долга<small>Хит</small></a>
-        <a id="tab3" href="#service3"><span>03</span>Реструктуризация долгов</a>
-        <a id="tab4" href="#service4"><span>04</span>Внесудебное банкротство</a>
-        <a id="tab5" href="#service5"><span>05</span>Восстановление кредитной истории</a>
-        <a id="tab6" href="#service6"><span>06</span>Возврат страховки</a>
-      </nav>
-      <div class="service-list">
-        <div class="service" id="service1" role="group" aria-labelledby="tab1">
-          <div class="painting crop-3" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Банкротство</span></span> <span class="service-line" style="--row:1"><span>физических лиц</span></span></h3><p>Для тех, кто больше не справляется с долгами. Сопровождаем судебную процедуру и защищаем ваши интересы на каждом этапе.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
-        <div class="service" id="service2" role="group" aria-labelledby="tab2">
-          <div class="painting crop-2" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Помощь</span></span> <span class="service-line" style="--row:1"><span>в выкупе долга</span></span></h3><p>Для тех, кто может направить часть средств на выкуп своего долга со скидкой. Помогаем договориться с кредитором об условиях сделки.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
-        <div class="service" id="service3" role="group" aria-labelledby="tab3">
-          <div class="painting crop-1" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Реструктуризация</span></span> <span class="service-line" style="--row:1"><span>долгов</span></span></h3><p>Для тех, кто готов выплачивать долги, но не справляется с текущими платежами. Помогаем снизить ежемесячные платежи по кредитам без банкротства и потери имущества.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
-        <div class="service" id="service4" role="group" aria-labelledby="tab4">
-          <div class="painting crop-4" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Внесудебное</span></span> <span class="service-line" style="--row:1"><span>банкротство</span></span></h3><p>Для тех, кому подходит списание долгов через МФЦ. Проверяем соответствие условиям процедуры и помогаем подготовить документы.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
-        <div class="service" id="service5" role="group" aria-labelledby="tab5">
-          <div class="painting crop-5" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Восстановление</span></span> <span class="service-line" style="--row:1"><span>кредитной истории</span></span></h3><p>Для тех, кто хочет восстановить кредитную историю после просрочек или банкротства. Помогаем исправить ошибки и сформировать положительную историю платежей.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
-        <div class="service" id="service6" role="group" aria-labelledby="tab6">
-          <div class="painting crop-6" aria-hidden="true"></div>
-          <div class="details"><h3><span class="service-line" style="--row:0"><span>Возврат</span></span> <span class="service-line" style="--row:1"><span>страховки</span></span></h3><p>Для тех, кто оформил страховку вместе с кредитом и хочет вернуть деньги за неё. Проверяем основания для возврата и сопровождаем обращение.</p><button type="button" class="cta cta--blue" data-action="placeholder"><span class="cta__label">Подробнее об услуге</span></button></div>
-        </div>
+      <div class="service-slot" id="service1" style="--index:0">
+        <article class="service" aria-labelledby="service-title-1">
+          <div class="service__photo crop-3" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-1"><a href="#service1">Банкротство физических лиц</a></h3>
+            <p class="service__lead">Вы набрали несколько кредитов, чтобы закрыть предыдущие. Теперь почти вся зарплата уходит на платежи, долги продолжают расти, а коллекторы не дают покоя вам и вашим близким.</p>
+            <p>Разберём вашу ситуацию, оценим риски и возьмём на себя юридическое сопровождение банкротства.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Списать долги</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot" id="service2" style="--index:1">
+        <article class="service" aria-labelledby="service-title-2">
+          <div class="service__photo crop-2" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-2"><a href="#service2">Помощь в выкупе долга</a></h3>
+            <p class="service__lead">У вас есть просроченный кредит, который вы давно не можете погасить. Вы готовы собрать часть суммы, возможно, с помощью близких, но выплатить весь долг вам не под силу.</p>
+            <p>Проведём переговоры с кредитором и выясним, на каких условиях можно выкупить ваш долг со скидкой.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Обсудить выкуп долга</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot" id="service3" style="--index:2">
+        <article class="service" aria-labelledby="service-title-3">
+          <div class="service__photo crop-1" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-3"><a href="#service3">Реструктуризация долгов</a></h3>
+            <p class="service__lead">У вас есть постоянная работа и стабильный доход, но после ежемесячных платежей по кредитам семье едва хватает денег на жизнь. Вы готовы платить дальше, если сумма платежа станет меньше.</p>
+            <p>Поможем пересмотреть условия погашения долгов и согласовать посильный график выплат.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Снизить ежемесячный платёж</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot" id="service4" style="--index:3">
+        <article class="service" aria-labelledby="service-title-4">
+          <div class="service__photo crop-4" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-4"><a href="#service4">Внесудебное банкротство</a></h3>
+            <p class="service__lead">Вы живёте на пенсию или детские пособия. Приставы уже давно пытаются взыскать задолженность, но денег на погашение долгов нет, как и имущества, которое можно продать.</p>
+            <p>Проверим, подходит ли вам бесплатная процедура банкротства через МФЦ, и поможем подготовить документы.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Списать долги через МФЦ</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot" id="service5" style="--index:4">
+        <article class="service" aria-labelledby="service-title-5">
+          <div class="service__photo crop-5" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-5"><a href="#service5">Восстановление кредитной истории</a></h3>
+            <p class="service__lead">Вы уже рассчитались с долгами или прошли процедуру банкротства. Сейчас у вас стабильный доход, вы планируете купить автомобиль или взять ипотеку, но банки один за другим отказывают.</p>
+            <p>Проверим кредитную историю и составим индивидуальный план её восстановления.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Восстановить кредитную историю</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot" id="service6" style="--index:5">
+        <article class="service" aria-labelledby="service-title-6">
+          <div class="service__photo crop-6" aria-hidden="true"></div>
+          <div class="service__copy">
+            <h3 id="service-title-6"><a href="#service6">Возврат страховки</a></h3>
+            <p class="service__lead">При оформлении кредита вам сказали, что без страховки банк не одобрит заявку. Вы согласились, а позже обнаружили, что за дополнительные услуги пришлось заплатить десятки тысяч рублей.</p>
+            <p>Проверим условия договора и выясним, какую сумму можно вернуть.</p>
+            <div class="service__actions">
+              <button type="button" class="cta cta--blue" data-action="contact" aria-haspopup="dialog" aria-controls="consult-dialog"><span class="cta__label">Вернуть деньги за страховку</span></button>
+              <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее</span></button>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -585,12 +635,12 @@
       <nav aria-label="Разделы сайта">
         <div>
           <h3>Услуги</h3>
-          <a href="#service1">Банкротство физических лиц</a>
-          <a href="#service2">Помощь в выкупе долга</a>
-          <a href="#service3">Реструктуризация долгов</a>
-          <a href="#service4">Внесудебное банкротство</a>
-          <a href="#service5">Восстановление кредитной истории</a>
-          <a href="#service6">Возврат страховки</a>
+          <a role="link" aria-disabled="true" tabindex="0">Банкротство физических лиц</a>
+          <a role="link" aria-disabled="true" tabindex="0">Помощь в выкупе долга</a>
+          <a role="link" aria-disabled="true" tabindex="0">Реструктуризация долгов</a>
+          <a role="link" aria-disabled="true" tabindex="0">Внесудебное банкротство</a>
+          <a role="link" aria-disabled="true" tabindex="0">Восстановление кредитной истории</a>
+          <a role="link" aria-disabled="true" tabindex="0">Возврат страховки</a>
           <a href="#online">Онлайн-банкротство</a>
         </div>
         <div>

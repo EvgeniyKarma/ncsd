@@ -5,7 +5,7 @@ const one = selector => document.querySelector(selector);
 for (const button of all('[data-action]')) {
   for (const arrow of all('.hero__action .cta__icon')) {
     const copy = arrow.cloneNode(true);
-    if (button.matches('.banner .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    if (button.matches('.banner .cta--light, .service .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
     button.append(copy);
   }
 }
@@ -81,43 +81,45 @@ function initQuestions(motion) {
   section.classList.add('ready');
 }
 
-const services = one('.services');
-const serviceNav = one('.choices');
-const tabs = all('.choices a');
-const cards = all('.service');
-services.classList.add('ready');
-tabs.forEach((tab, i) => tab.style.setProperty('--row', i));
+const catalog = one('.catalog');
+const slots = all('.service-slot');
+const serviceCards = all('.service');
 
-const serviceObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    services.classList.add(entry.target === serviceNav ? 'catalog-in' : 'heading-in');
-    serviceObserver.unobserve(entry.target);
-  }
-}, {threshold:.05});
-serviceObserver.observe(one('.services .pair'));
-serviceObserver.observe(serviceNav);
+const stackedServices = matchMedia('(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
 
-// A single threshold drives both the reveal and the active link. Keep it
-// inside the centered card even when the viewport is unusually tall.
-let currentService = 0;
-function highlightService() {
-  const trigger = innerHeight / 2 + Math.min(innerHeight / 4, serviceNav.offsetHeight * .4);
-  let index = -1;
-  for (const card of cards) {
-    if (card.getBoundingClientRect().top > trigger) break;
-    index++;
-  }
-  if (index < 0) return;
+// Use the slot in normal flow so even a covered card scrolls back to center.
+for (const slot of slots) {
+  slot.querySelector('h3 a').addEventListener('click', event => {
+    if (!stackedServices.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const center = (innerHeight - slot.querySelector('.service').getBoundingClientRect().height) / 2;
+    window.scrollTo({
+      top:scrollY + slot.getBoundingClientRect().top - center,
+      behavior:'smooth'
+    });
+  });
+}
 
-  // Keep previously revealed cards visible on reverse scroll and anchor jumps.
-  for (let i = index; i >= 0 && !cards[i].classList.contains('shown'); i--) {
-    cards[i].classList.add('shown');
+function updateServices() {
+  if (!stackedServices.matches) return;
+  const bounds = catalog.getBoundingClientRect();
+  if (bounds.top > innerHeight || bounds.bottom < 0) return;
+
+  const height = serviceCards[0].getBoundingClientRect().height;
+  const center = (innerHeight - height) / 2;
+  const strip = parseFloat(getComputedStyle(serviceCards[0].querySelector('h3 a'), '::after').height);
+  const distances = slots.map(slot => slot.getBoundingClientRect().top - center);
+  const maxShift = height * .12;
+
+  // Push earlier cards up only as the incoming card reaches their title strip.
+  let lift = 0;
+  for (let i = serviceCards.length - 1; i >= 0; i--) {
+    const distance = Math.max(0, distances[i]);
+    const card = serviceCards[i];
+    card.style.setProperty('--stack-shift', -lift + 'px');
+    card.style.setProperty('--parallax', -Math.min(maxShift, distance * .09) + 'px');
+    lift += Math.max(0, strip - distance);
   }
-  if (currentService === index) return;
-  tabs[currentService].removeAttribute('aria-current');
-  tabs[index].setAttribute('aria-current', 'location');
-  currentService = index;
 }
 
 const banners = all('.banner').map(section => ({section, photo:section.querySelector('.banner__photo')}));
@@ -128,7 +130,7 @@ const revealObserver = new IntersectionObserver(entries => {
     revealObserver.unobserve(target);
   }
 }, {threshold:.15});
-for (const target of all('.banner h2, #steps-title, .steps__art, .statement h2, .director, #reviews-title, .reviews__window, #blog-title, .articles, #faq-title')) {
+for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .director, #reviews-title, .reviews__window, #blog-title, .articles, #faq-title')) {
   target.classList.add('ready');
   revealObserver.observe(target);
 }
@@ -283,7 +285,7 @@ function updateScroll() {
   }
   updateConsultation();
   updateBannerPhotos();
-  highlightService();
+  updateServices();
   highlightStage();
 }
 
