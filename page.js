@@ -16,19 +16,29 @@ function responsiveLines(selector, media, key) {
   for (const element of all(selector)) {
     const original = [...element.childNodes];
     const words = element.textContent.trim().split(/\s+/);
-    const breaks = element.dataset[key].split(' ').map(Number);
-    const lines = [];
-    let row = 0;
-    let start = 0;
-    for (const end of [...breaks, words.length]) {
-      const mask = element.firstElementChild.cloneNode(false);
-      mask.style.setProperty('--row', row++);
-      mask.appendChild(document.createElement('span')).textContent = words.slice(start, end).join(' ');
-      if (start) lines.push(' ');
-      lines.push(mask);
-      start = end;
+    function makeLines(positions) {
+      const breaks = positions.split(' ').map(Number);
+      const lines = [];
+      let row = 0;
+      let start = 0;
+      for (const end of [...breaks, words.length]) {
+        const mask = element.firstElementChild.cloneNode(false);
+        mask.style.setProperty('--row', row++);
+        mask.appendChild(document.createElement('span')).textContent = words.slice(start, end).join(' ');
+        if (start) lines.push(' ');
+        lines.push(mask);
+        start = end;
+      }
+      return lines;
     }
-    const layout = () => element.replaceChildren(...(query.matches ? lines : original));
+    const lines = makeLines(element.dataset[key]);
+    const mobile = element.dataset.mobileBreaks && matchMedia('(width < 768px)');
+    const mobileLines = mobile && makeLines(element.dataset.mobileBreaks);
+    const layout = () => {
+      const compactLines = mobile?.matches ? mobileLines : lines;
+      element.replaceChildren(...(query.matches ? compactLines : original));
+    };
+    mobile?.addEventListener('change', layout);
     query.addEventListener('change', layout);
     if (query.matches) layout();
   }

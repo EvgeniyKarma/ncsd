@@ -1,5 +1,5 @@
 @media (width < 1025px) {
-  .online {
+  .online,.quiz {
     --u:min(100vw / 1024, 100svh / 1080);
     --photo-unit:max(100svh / 1366, 100vw / 1350);
     --radius:calc(8 * var(--u));
@@ -22,20 +22,20 @@
   .online h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
   .online p {font-size:var(--body);width:calc(665 * var(--u));text-wrap:wrap}
   .online .actions {gap:calc(24 * var(--u))}
-  .online .cta {
+  :is(.online,.quiz) .cta {
     height:max(44px,var(--button));padding-inline:var(--pad);gap:var(--gap);
     font-size:var(--body);touch-action:manipulation;
   }
-  .online .cta--outline {border:0;box-shadow:inset 0 0 0 1px white}
-  .online .cta__icon,.online .cta__icon img {width:var(--icon);height:var(--icon)}
-  .online .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
-  .online .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
-  .online .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
-  .online .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + var(--gap)))}
+  :is(.online,.quiz) .cta--outline {border:0;box-shadow:inset 0 0 0 1px white}
+  :is(.online,.quiz) .cta__icon,:is(.online,.quiz) .cta__icon img {width:var(--icon);height:var(--icon)}
+  :is(.online,.quiz) .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + var(--gap)))}
 }
 
 @media (width < 768px), (width < 1025px) and (min-aspect-ratio:7/5) {
-  .online {
+  .online,.quiz {
     --u:min(100vw / 440, 100svh / 800);
     --photo-unit:calc(100svh / 956);
     --pad:calc(16 * var(--u));
@@ -54,7 +54,7 @@
 }
 
 @media (width < 768px) and (orientation:landscape), (width < 1025px) and (min-aspect-ratio:7/5) {
-  .online {
+  .online,.quiz {
     --u:min(100vw / 800, 100svh / 470);
     --photo-width:max(120vw, 152svh);
     padding: max(76px, 20svh) calc(32 * var(--u)) 0;
@@ -72,4 +72,41 @@
   .online {padding-top:max(64px, 11svh);--photo-unit:calc(100svh / 910);}
   .online .banner__copy {gap:calc(18 * var(--u))}
   .online .actions {margin-top:calc(6 * var(--u))}
+}
+
+/* Quiz: keep the face to the right of the copy as the crop changes. */
+@media (width < 1025px) {
+  .quiz {
+    --photo-width:max(150svh, 128vw);
+    padding-top:calc(129 * var(--u));
+  }
+  .quiz .banner__photo {
+    width:var(--photo-width);height:auto;
+    left:calc(65% - .606 * var(--photo-width));top:-6.3svh;
+  }
+  .quiz::before {display:none}
+  .quiz::after {width:68.55%}
+  .quiz .banner__copy {margin:0;width:calc(487 * var(--u));gap:calc(40 * var(--u))}
+  .quiz h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
+  .quiz p {width:calc(409 * var(--u));font-size:var(--body);text-wrap:wrap}
+}
+@media (width < 768px) {
+  .quiz {
+    --photo-width:max(133.334svh, 130vw);
+    padding-top:max(74px, 100 * var(--u));
+  }
+  .quiz .banner__photo {left:calc(58% - .6075 * var(--photo-width));top:0}
+  .quiz::after {width:100%}
+  .quiz .banner__copy {width:calc(276 * var(--u));gap:calc(24 * var(--u))}
+  .quiz h2 {font-size:calc(32 * var(--u));line-height:1.2}
+  .quiz p {width:calc(232 * var(--u))}
+  .quiz .actions {margin-top:calc(16 * var(--u))}
+}
+@media (width < 1025px) and (min-aspect-ratio:7/5) {
+  .quiz {padding-top:max(76px, 18svh)}
+  .quiz .banner__photo {left:calc(68% - .606 * var(--photo-width));top:calc(42svh - .22 * var(--photo-width))}
+  .quiz .banner__copy {gap:calc(14 * var(--u))}
+  .quiz h2 {font-size:calc(32 * var(--u));line-height:1.1}
+  .quiz p {width:calc(355 * var(--u))}
+  .quiz .actions {margin:0}
 }
