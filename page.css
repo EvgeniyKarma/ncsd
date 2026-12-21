@@ -811,6 +811,69 @@ footer nav :is(a,button) {transition:opacity .3s ease}
 }
 footer h3 {font:inherit;letter-spacing:inherit;color:#ffffff80;margin-bottom:.5rem}
 .footer__legal {margin-top:15.625rem;font-size:.875rem;line-height:1.125rem;letter-spacing:-.02em}
+@media (width < 1025px) {
+  footer {
+    --u:calc(100vw / 1024);
+    --edge:calc(40 * var(--u));
+    --radius:calc(8 * var(--u));
+    --gap:calc(60 * var(--u));
+    --small-gap:calc(24 * var(--u));
+    --logo:calc(35 * var(--u));
+    padding:var(--gap) var(--edge) calc(40 * var(--u));
+    font-size:calc(18 * var(--u));line-height:calc(23 * var(--u));
+  }
+  .footer__contacts {
+    grid-template-columns:1fr 1fr;row-gap:var(--small-gap);
+    font-size:calc(32 * var(--u));line-height:calc(35 * var(--u));
+  }
+  .footer__contacts a:last-child {grid-column:2}
+  footer .brand {height:var(--logo);gap:calc(20 * var(--u))}
+  footer .brand__name {width:calc(132 * var(--u));font-size:calc(32 * var(--u));gap:calc(10 * var(--u))}
+  footer .brand__icon,footer .brand__icon img {width:1em;height:1em}
+  footer .brand__divider {height:var(--logo)}
+  footer .brand__divider img {width:var(--logo)}
+  footer .brand__caption {font-size:calc(13 * var(--u))}
+  .footer__body {margin-top:var(--small-gap);row-gap:calc(80 * var(--u))}
+  .footer__info {grid-column:2}
+  .footer__info p {width:calc(392 * var(--u));margin-top:var(--gap)}
+  .footer__social {gap:calc(16 * var(--u));margin-top:calc(40 * var(--u))}
+  .footer__social button {width:calc(48 * var(--u));height:calc(48 * var(--u))}
+  .footer__social img {width:var(--small-gap);height:var(--small-gap)}
+  footer nav {grid-column:1/-1;row-gap:var(--gap)}
+  footer nav>div {gap:calc(8 * var(--u))}
+  footer h3 {margin-bottom:calc(8 * var(--u))}
+  .footer__legal {
+    grid-template-columns:calc(460 * var(--u)) 1fr;
+    row-gap:var(--small-gap);margin-top:calc(180 * var(--u));
+    font-size:calc(14 * var(--u));line-height:calc(18 * var(--u));
+  }
+  .footer__legal button {grid-column:2}
+}
+@media (768px <= width < 1025px) {
+  footer nav>div:last-child {margin-left:calc(-12 * var(--u))}
+}
+@media (width < 768px) {
+  footer {
+    --u:calc(100vw / 440);
+    --edge:calc(16 * var(--u));
+    --logo:var(--small-gap);
+    padding-bottom:var(--gap);font-size:calc(16 * var(--u));line-height:calc(21 * var(--u));
+  }
+  .footer__contacts,.footer__body,footer nav,.footer__legal {grid-template-columns:100%}
+  .footer__contacts a:last-child,.footer__info,.footer__legal button {grid-column:1}
+  .footer__contacts {font-size:calc(24 * var(--u));line-height:calc(26 * var(--u))}
+  footer .brand {gap:calc(12 * var(--u));margin-bottom:calc(var(--gap) - var(--small-gap))}
+  footer .brand__name {width:calc(93 * var(--u));height:var(--logo);font-size:0;gap:0;justify-content:space-between}
+  footer .brand__name::after {
+    content:"";width:65.26%;height:85.18%;margin-right:1.35%;
+    background:url(assets/brand-name.svg) center/contain no-repeat;filter:brightness(0) invert(1);
+  }
+  footer .brand__icon {width:24.24%;height:94.12%;align-self:flex-start}
+  footer .brand__icon img {width:100%;height:100%}
+  footer .brand__caption {font-size:calc(12 * var(--u))}
+  .footer__body {row-gap:var(--gap)}
+  .footer__legal {margin-top:var(--gap);font-size:calc(12 * var(--u));line-height:calc(16 * var(--u))}
+}
 html:has(.site-dialog[open]) {overflow:hidden}
 .site-dialog {
   background:transparent;color:var(--ink);border:0;padding:3rem;margin:auto;
