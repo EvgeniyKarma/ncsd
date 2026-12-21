@@ -1,0 +1,75 @@
+@media (width < 1025px) {
+  .online {
+    --u:min(100vw / 1024, 100svh / 1080);
+    --photo-unit:max(100svh / 1366, 100vw / 1350);
+    --radius:calc(8 * var(--u));
+    --pad:calc(24 * var(--u));
+    --icon:calc(24 * var(--u));
+    --gap:calc(16 * var(--u));
+    --body:calc(18 * var(--u));
+    --button:calc(64 * var(--u));
+    height:100svh;align-items:flex-start;
+    padding:calc(180 * var(--u)) calc(40 * var(--u)) 0;
+  }
+  /* The centre of the device is at 70% of the source photograph. */
+  .online .banner__photo {
+    width:calc(2220 * var(--photo-unit));height:auto;
+    left:calc(74% - 1554 * var(--photo-unit));top:0;
+  }
+  .online::before {width:56.45%;backdrop-filter:blur(calc(50 * var(--u)));mask-image:linear-gradient(to right,black 48%,transparent)}
+  .online::after {width:56.45%}
+  .online .banner__copy {width:calc(776 * var(--u));gap:calc(40 * var(--u))}
+  .online h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
+  .online p {font-size:var(--body);width:calc(665 * var(--u));text-wrap:wrap}
+  .online .actions {gap:calc(24 * var(--u))}
+  .online .cta {
+    height:max(44px,var(--button));padding-inline:var(--pad);gap:var(--gap);
+    font-size:var(--body);touch-action:manipulation;
+  }
+  .online .cta--outline {border:0;box-shadow:inset 0 0 0 1px white}
+  .online .cta__icon,.online .cta__icon img {width:var(--icon);height:var(--icon)}
+  .online .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
+  .online .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  .online .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
+  .online .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + var(--gap)))}
+}
+
+@media (width < 768px), (width < 1025px) and (min-aspect-ratio:7/5) {
+  .online {
+    --u:min(100vw / 440, 100svh / 800);
+    --photo-unit:calc(100svh / 956);
+    --pad:calc(16 * var(--u));
+    --icon:calc(20 * var(--u));
+    --gap:calc(12 * var(--u));
+    --body:calc(16 * var(--u));
+    --button:calc(52 * var(--u));
+    padding:calc(100 * var(--u)) var(--pad) 0;
+  }
+  .online .banner__photo {left:calc(50% - 1285 * var(--photo-unit));width:calc(1830 * var(--photo-unit))}
+  .online::before,.online::after {display:none}
+  .online .banner__copy {width:calc(408 * var(--u));gap:calc(24 * var(--u))}
+  .online h2 {font-size:calc(32 * var(--u));line-height:1.2}
+  .online p {width:100%}
+  .online .actions {margin-top:calc(16 * var(--u));gap:calc(12 * var(--u))}
+}
+
+@media (width < 768px) and (orientation:landscape), (width < 1025px) and (min-aspect-ratio:7/5) {
+  .online {
+    --u:min(100vw / 800, 100svh / 470);
+    --photo-width:max(120vw, 152svh);
+    padding: max(76px, 20svh) calc(32 * var(--u)) 0;
+  }
+  .online .banner__photo {
+    width:var(--photo-width);left:calc(74% - .7 * var(--photo-width));
+    top:calc(52% - .36 * var(--photo-width));
+  }
+  .online::before,.online::after {display:block;width:65%}
+  .online .banner__copy {gap:calc(16 * var(--u))}
+  .online .actions {margin-top:calc(8 * var(--u))}
+}
+
+@media (width < 768px) and (orientation:portrait) and (min-aspect-ratio:1/2) {
+  .online {padding-top:max(64px, 11svh);--photo-unit:calc(100svh / 910);}
+  .online .banner__copy {gap:calc(18 * var(--u))}
+  .online .actions {margin-top:calc(6 * var(--u))}
+}
