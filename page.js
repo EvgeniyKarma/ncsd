@@ -168,7 +168,7 @@ const revealObserver = new IntersectionObserver(entries => {
     revealObserver.unobserve(target);
   }
 }, {threshold:.15});
-for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .director, .director blockquote, #reviews-title, .reviews__window, #blog-title, .articles, #faq-title')) {
+for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .director, .director blockquote, #reviews-title, .reviews__window, #blog-title, .articles article, #faq-title')) {
   target.classList.add('ready');
   revealObserver.observe(target);
 }
