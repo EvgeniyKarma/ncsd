@@ -422,7 +422,7 @@ function showFinalSuccess() {
 
   // Keep the sticky scene and footer in place while the shorter card centers.
   const height = finalSlot.getBoundingClientRect().height;
-  finalSlot.style.minHeight = height / document.documentElement.clientWidth * 100 + 'vw';
+  finalSlot.style.minHeight = 'min(' + height / document.documentElement.clientWidth * 100 + 'vw, 100svh)';
   finalForm.replaceWith(panel);
   if (!reducedMotion.matches) animateSuccess(panel, height);
   heading.focus({preventScroll:true});
