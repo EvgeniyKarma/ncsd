@@ -186,6 +186,7 @@ function updateBannerPhotos() {
   }
 }
 
+const compactSteps = matchMedia('(width < 1025px)');
 const stepTrack = one('.steps__track');
 const stepStage = one('.steps__stage');
 const steps = all('.steps li');
@@ -354,7 +355,7 @@ function updateScroll() {
 }
 
 function highlightStage() {
-  if (reducedMotion.matches) return;
+  if (compactSteps.matches || reducedMotion.matches) return;
   const {top, height} = stepTrack.getBoundingClientRect();
   const stageHeight = stepStage.getBoundingClientRect().height;
   const interval = (height - stageHeight) / (steps.length - 1);
