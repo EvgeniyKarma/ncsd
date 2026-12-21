@@ -646,7 +646,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     padding-block:calc(100 * var(--u));
   }
   .blog__label {gap:var(--edge)}
-  .blog__header {margin-bottom:calc(60 * var(--u))}
+  .blog__header {margin-bottom:calc(40 * var(--u))}
+  .articles .mobile-line {display:block}
   .blog__header .cta {display:none}
   .blog h2 {font-size:calc(32 * var(--u));line-height:1.2}
   .article__cover {margin-bottom:calc(20 * var(--u))}
