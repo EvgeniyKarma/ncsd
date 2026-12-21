@@ -108,6 +108,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   padding-block:15.625rem;font-weight:400;
   scroll-margin-top:calc(-1 * var(--header-clearance));
 }
+/* Temporarily exclude the service stack while testing mobile scroll. */
+@media (width < 768px) {
+  .services {display:none}
+}
 .services .pair {display:grid;grid-template-columns:1fr 35rem;align-items:start}
 .services h2 {line-height:1.1;letter-spacing:-.02em;text-wrap:initial}
 .services .pair p {width:20.3125rem;margin-top:6.375rem}

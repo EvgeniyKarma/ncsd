@@ -123,7 +123,7 @@ const catalog = one('.catalog');
 const slots = all('.service-slot');
 const serviceCards = all('.service');
 
-const stackedServices = matchMedia('(prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
+const stackedServices = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
 
 // Use the slot in normal flow so even a covered card scrolls back to center.
 for (const slot of slots) {
