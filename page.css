@@ -288,23 +288,27 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .statement .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
   .statement .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + 16 * var(--u)))}
 
+  /* The design shows the final stack. Each new folder travels one extra gap. */
   .facts {
-    --step:calc(160 * var(--u));
-    --overlap-step:calc(140 * var(--u));
-    --stop:max(80px, 50svh - 420 * var(--u));
-    height:calc(960 * var(--u));
+    --folder-height:calc(320 * var(--u));
+    --overlap-step:calc(160 * var(--u));
+    --middle-gap:calc(160 * var(--u));
+    --travel:calc(240 * var(--u));
+    --stack-height:calc(var(--folder-height) + 3 * var(--overlap-step) + var(--middle-gap));
+    --stop:max(80px, (100svh - var(--stack-height)) / 2);
+    height:calc(var(--stack-height) + 3 * var(--travel));
   }
   .folder-track {
+    --final:calc(var(--i) * var(--overlap-step) + var(--offset, 0px));
     width:calc(560 * var(--u));margin-left:0;
-    margin-top:calc(var(--i) * var(--step) + var(--offset, 0px));
-    margin-bottom:calc((3 - var(--i)) * var(--overlap-step) + var(--tail, 0px));
+    margin-top:calc(var(--final) + var(--i) * var(--travel));
+    margin-bottom:calc(var(--stack-height) - var(--folder-height) - var(--final));
   }
   .folder-track:nth-child(even) {justify-self:end}
-  .folder-track:nth-child(-n+2) {--tail:var(--step)}
-  .folder-track:nth-child(n+3) {--offset:var(--step)}
+  .folder-track:nth-child(n+3) {--offset:var(--middle-gap)}
   .folder {
-    top:calc(var(--stop) + var(--i) * var(--overlap-step) + var(--offset, 0px));
-    height:calc(320 * var(--u));padding:var(--pad);gap:calc(10 * var(--u));
+    top:calc(var(--stop) + var(--final));
+    height:var(--folder-height);padding:var(--pad);gap:calc(10 * var(--u));
   }
   .folder dd {font-size:calc(120 * var(--u))}
   .director img {height:calc(747 * var(--u));border-radius:var(--radius)}
@@ -321,11 +325,13 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .statement .pair {display:grid;gap:calc(24 * var(--u));margin:calc(24 * var(--u)) 0 var(--gap)}
   .statement .cta {height:max(44px, 52 * var(--u))}
   .facts {
-    --step:calc(180 * var(--u));--overlap-step:calc(150 * var(--u));
-    --stop:max(80px, 50svh - 342 * var(--u));height:calc(773 * var(--u));
+    --folder-height:calc(233 * var(--u));
+    --overlap-step:calc(180 * var(--u));
+    --middle-gap:0px;
+    --travel:calc(140 * var(--u));
   }
-  .facts .folder-track {width:100%;--offset:0px;--tail:0px}
-  .folder {height:calc(233 * var(--u));justify-content:flex-end;padding-top:calc(46 * var(--u))}
+  .folder-track {width:100%}
+  .folder {justify-content:flex-end;padding-top:calc(46 * var(--u))}
   .folder dd {font-size:calc(72 * var(--u))}
   .director img {height:calc(540 * var(--u));width:calc(406 * var(--u));justify-self:end}
   .director blockquote {font-size:calc(24 * var(--u));margin-bottom:calc(24 * var(--u))}
@@ -333,6 +339,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .ratings p {width:100%;margin-bottom:calc(16 * var(--u))}
 }
 @media (width < 1025px) and (prefers-reduced-motion:reduce) {
+  .facts {--travel:0px}
   .folder {top:auto}
 }
 
