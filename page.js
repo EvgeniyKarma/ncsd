@@ -14,6 +14,26 @@ function initQuestions(motion) {
   const section = one('.pressure');
   const questionArea = one('.questions');
   const questions = all('.questions p');
+  // Each line has its own mask. Keep the desktop lines intact for rotation.
+  const compact = matchMedia('(width < 1025px)');
+  for (const question of questions) {
+    if (!question.dataset.compactBreaks) continue;
+    const desktop = [...question.childNodes];
+    const words = question.textContent.split(/\s+/);
+    const breaks = question.dataset.compactBreaks.split(' ').map(Number);
+    const lines = [];
+    let start = 0;
+    for (const end of [...breaks, words.length]) {
+      const mask = document.createElement('span');
+      mask.appendChild(document.createElement('span')).textContent = words.slice(start, end).join(' ');
+      if (start) lines.push(' ');
+      lines.push(mask);
+      start = end;
+    }
+    const layout = () => question.replaceChildren(...(compact.matches ? lines : desktop));
+    compact.addEventListener('change', layout);
+    if (compact.matches) layout();
+  }
   const progress = one('.progress');
   const timer = progress.firstElementChild.animate(
     [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }],
@@ -57,8 +77,10 @@ function initQuestions(motion) {
   timer.onfinish = () => change(1);
   section.querySelector('.prev').onclick = () => change(-1);
   section.querySelector('.next').onclick = () => change(1);
-  questionArea.addEventListener('mouseenter', () => { hovering = true; syncTimer(); });
-  questionArea.addEventListener('mouseleave', () => { hovering = false; syncTimer(); });
+  questionArea.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; syncTimer(); }
+  });
+  questionArea.addEventListener('pointerleave', () => { hovering = false; syncTimer(); });
   progress.onclick = () => { paused = !paused; syncTimer(); };
   section.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
