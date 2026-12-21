@@ -192,8 +192,9 @@ function initReviews() {
   const scale = one('.reviews__scale');
   const prev = one('.reviews .prev');
   const next = one('.reviews .next');
-  const visible = 3;
-  const last = cards.length - visible;
+  const compact = matchMedia('(width < 1025px)');
+  let visible;
+  let last;
   let activeVideo;
   let index = 0;
 
@@ -243,7 +244,32 @@ function initReviews() {
   }
   prev.onclick = () => { closeVideo(); showSlide(index - 1); };
   next.onclick = () => { closeVideo(); showSlide(index + 1); };
-  showSlide(0);
+  function layout() {
+    visible = compact.matches ? 1 : 3;
+    last = cards.length - visible;
+    scale.setAttribute('aria-valuemax', last + 1);
+    showSlide(activeVideo ? cards.indexOf(activeVideo.parentElement) : index);
+  }
+  compact.addEventListener('change', layout);
+  layout();
+
+  // Only handle horizontal swipes on covers, leaving native video controls alone.
+  let start;
+  track.addEventListener('touchstart', event => {
+    start = compact.matches && event.touches.length === 1 && event.target.closest('button')
+      ? event.touches[0] : null;
+  }, {passive:true});
+  track.addEventListener('touchcancel', () => { start = null; });
+  track.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (event.cancelable) event.preventDefault();
+    (dx < 0 ? next : prev).click();
+  }, {passive:false});
 }
 initReviews();
 const finalScene = one('.final__scene');
