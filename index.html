@@ -9,7 +9,7 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=9">
-  <link rel="stylesheet" href="./page.css?v=49">
+  <link rel="stylesheet" href="./page.css?v=50">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
@@ -121,7 +121,7 @@
   <link rel="stylesheet" href="./pressure-responsive.css?v=1">
   <link rel="stylesheet" href="./online-responsive.css?v=1">
   <link rel="stylesheet" href="./hero-responsive.css?v=3">
-  <script src="./page.js?v=42" defer></script>
+  <script src="./page.js?v=43" defer></script>
   <script src="./service-menu.js?v=3" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -341,7 +341,7 @@
     <div class="statement">
       <span>О компании</span>
       <div>
-        <h2>
+        <h2 data-compact-breaks="2 5 7 10">
           <span class="heading-line" style="--row:0"><span>Независимый центр списания</span></span>
           <span class="heading-line" style="--row:1"><span>долгов — команда</span></span>
           <span class="heading-line" style="--row:2"><span>профессионалов, которым можно</span></span>
@@ -371,9 +371,9 @@
     <figure class="director">
       <img src="./assets/director-1120.webp" width="1792" height="2400" alt="" loading="lazy"
         srcset="./assets/director-560.webp 560w, ./assets/director-1120.webp 1120w, ./assets/director-1792.webp 1792w"
-        sizes="29.167vw">
+        sizes="(width < 1025px) 93vw, 29.167vw">
       <figcaption>
-        <blockquote>
+        <blockquote data-tablet-breaks="5 10 13 15 18">
           <span class="heading-line" style="--row:0"><span>«Наша цель — помочь вам</span></span>
           <span class="heading-line" style="--row:1"><span>избавиться от долгов и снова</span></span>
           <span class="heading-line" style="--row:2"><span>обрести контроль над собственной</span></span>

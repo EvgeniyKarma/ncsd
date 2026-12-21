@@ -10,30 +10,36 @@ for (const button of all('[data-action]')) {
   }
 }
 
-function initQuestions(motion) {
-  const section = one('.pressure');
-  const questionArea = one('.questions');
-  const questions = all('.questions p');
-  // Each line has its own mask. Keep the desktop lines intact for rotation.
-  const compact = matchMedia('(width < 1025px)');
-  for (const question of questions) {
-    if (!question.dataset.compactBreaks) continue;
-    const desktop = [...question.childNodes];
-    const words = question.textContent.split(/\s+/);
-    const breaks = question.dataset.compactBreaks.split(' ').map(Number);
+// Line masks follow the art-directed breaks at each viewport size.
+function responsiveLines(selector, media, key) {
+  const query = matchMedia(media);
+  for (const element of all(selector)) {
+    const original = [...element.childNodes];
+    const words = element.textContent.trim().split(/\s+/);
+    const breaks = element.dataset[key].split(' ').map(Number);
     const lines = [];
+    let row = 0;
     let start = 0;
     for (const end of [...breaks, words.length]) {
-      const mask = document.createElement('span');
+      const mask = element.firstElementChild.cloneNode(false);
+      mask.style.setProperty('--row', row++);
       mask.appendChild(document.createElement('span')).textContent = words.slice(start, end).join(' ');
       if (start) lines.push(' ');
       lines.push(mask);
       start = end;
     }
-    const layout = () => question.replaceChildren(...(compact.matches ? lines : desktop));
-    compact.addEventListener('change', layout);
-    if (compact.matches) layout();
+    const layout = () => element.replaceChildren(...(query.matches ? lines : original));
+    query.addEventListener('change', layout);
+    if (query.matches) layout();
   }
+}
+responsiveLines('[data-compact-breaks]', '(width < 1025px)', 'compactBreaks');
+responsiveLines('[data-tablet-breaks]', '(768px <= width < 1025px)', 'tabletBreaks');
+
+function initQuestions(motion) {
+  const section = one('.pressure');
+  const questionArea = one('.questions');
+  const questions = all('.questions p');
   const progress = one('.progress');
   const timer = progress.firstElementChild.animate(
     [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }],
@@ -152,7 +158,7 @@ const revealObserver = new IntersectionObserver(entries => {
     revealObserver.unobserve(target);
   }
 }, {threshold:.15});
-for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .director, #reviews-title, .reviews__window, #blog-title, .articles, #faq-title')) {
+for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .director, .director blockquote, #reviews-title, .reviews__window, #blog-title, .articles, #faq-title')) {
   target.classList.add('ready');
   revealObserver.observe(target);
 }
