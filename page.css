@@ -961,7 +961,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
 #quiz-dialog .thanks p {width:35.375rem}
 #quiz-dialog .thanks .cta {max-width:38.5rem;align-self:center}
 
-/* Shared sizing for the inline and modal consultation, separate from the quiz. */
+/* Shared contact fields and success states. */
 @media (width < 1025px) {
   .consult-host {
     --u:calc(100vw / 1024);
@@ -999,7 +999,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
   .consult-host .consent label {gap:calc(12 * var(--u));font-size:var(--small)}
   .consult-host .consent label>span {width:min(100%, 490 * var(--u))}
   .consult-host input[type=checkbox] {width:var(--box);height:var(--box);border-radius:calc(4 * var(--u))}
-  .consult-host input:checked::before {
+  .consult-host input[type=checkbox]:checked::before {
     width:calc(6 * var(--u));height:calc(12 * var(--u));
     border-width:0 calc(2 * var(--u)) calc(2 * var(--u)) 0;transform:translateY(-8%) rotate(45deg);
   }
@@ -1036,7 +1036,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --label:12px;--control:44px;--inset:12px;--box:20px;
   }
   .final__slot {padding-top:76px}
-  .consult-host form {
+  .consult-host form:not(.survey__form) {
     display:grid;grid-template-columns:2fr 3fr;column-gap:20px;
     grid-template-rows:auto auto auto auto;
   }
@@ -1049,23 +1049,89 @@ html:has(.site-dialog[open]) {overflow:hidden}
 }
 
 @media (width < 1025px) {
-  #consult-dialog {
+  .site-dialog {
     --close:max(44px, 48 * var(--u));
     --clearance:var(--close);
     width:max-content;max-width:100vw;padding:var(--clearance);
     max-height:100dvh;overflow:auto;scrollbar-width:none;
   }
-  #consult-dialog::backdrop {backdrop-filter:blur(var(--scene-blur))}
-  #consult-dialog .consult-close {width:var(--close);height:var(--close)}
-  #consult-dialog .consult-close img {width:50%;height:50%}
-  #consult-dialog .thanks p {margin-bottom:var(--side)}
-}
-@media (width < 768px), (width < 1025px) and (height <= 600px) {
-  #consult-dialog {
+  .site-dialog::backdrop {backdrop-filter:blur(var(--scene-blur))}
+  .site-dialog .consult-close {width:var(--close);height:var(--close)}
+  .site-dialog .consult-close img {width:50%;height:50%}
+  .site-dialog .thanks p {margin-bottom:var(--side)}
+  #quiz-dialog {
     --clearance:calc(var(--close) + 4 * var(--u));
     padding-inline:0;
   }
 }
+@media (width < 768px), (width < 1025px) and (height <= 600px) {
+  #consult-dialog {--clearance:calc(var(--close) + 4 * var(--u));padding-inline:0}
+}
 @media (width < 1025px) and (height <= 600px) {
-  #consult-dialog {padding-bottom:0}
+  .site-dialog {padding-bottom:0}
+}
+
+/* Quiz dialog */
+@media (width < 1025px) {
+  #quiz-dialog {
+    --quiz-space:calc(32 * var(--u));
+    --choice-gap:calc(12 * var(--u));
+    --question:calc(25 * var(--u));
+    --button-gap:calc(16 * var(--u));
+    --quiz-width:calc(900 * var(--u));
+    --u:calc(100vw / 1024);
+  }
+  .survey {
+    width:var(--quiz-width);grid-template-columns:100%;min-height:0;
+    font-size:var(--body);line-height:1.3;
+  }
+  .survey__intro {
+    display:grid;grid-template-columns:calc(80 * var(--u)) 1fr;
+    text-align:left;padding:calc(24 * var(--u)) var(--quiz-space);
+    gap:calc(8 * var(--u)) calc(24 * var(--u));
+  }
+  .survey__portrait {grid-row:1/3;width:100%;height:auto;aspect-ratio:1}
+  .survey__portrait img {width:150%;height:201.25%;left:-22.5%;top:-4.375%}
+  .survey__intro h2 {font-size:var(--quiz-space)}
+  .survey__body {padding:var(--quiz-space);min-height:calc(640 * var(--u))}
+  .survey__head {gap:calc(48 * var(--u))}
+  .survey__head h3 {font-size:var(--question);margin-bottom:var(--choice-gap)}
+  .survey__step:has(.survey__form) .survey__head p {max-width:calc(581 * var(--u))}
+  .survey__line {margin:calc(24 * var(--u) - 1px) 0 calc(48 * var(--u))}
+  .survey__choices {gap:var(--choice-gap)}
+  .survey__choices label {
+    gap:calc(16 * var(--u));padding:calc(8 * var(--u)) calc(16 * var(--u));
+    min-height:calc(64 * var(--u));touch-action:manipulation;
+  }
+  .survey__choices input {width:var(--box);height:var(--box);border-radius:calc(4 * var(--u))}
+  .survey__choices input[type=radio] {border-radius:50%}
+  .survey__choices input[type=radio]:checked::before {width:42%;height:42%}
+  .survey__actions {gap:var(--choice-gap);margin-top:var(--quiz-space);flex-wrap:wrap}
+  .survey__actions button {
+    gap:var(--button-gap);padding-inline:var(--inset);height:var(--control);
+    touch-action:manipulation;
+  }
+  .survey__actions img {width:var(--box);height:var(--box)}
+  .survey__error {font-size:var(--small)}
+  #quiz-dialog .survey__form {width:100%;padding:0}
+  .survey__form .survey__actions {padding-top:calc(24 * var(--u))}
+  #quiz-dialog .consent {margin:0;flex:1 0 100%}
+  #quiz-dialog .consent label>span {width:auto}
+  #quiz-dialog .thanks p {width:100%}
+}
+@media (width < 768px) {
+  #quiz-dialog {
+    --u:min(100vw / 440, 1.25px);
+    --quiz-width:calc(408 * var(--u));--question:calc(24 * var(--u));
+    --button-gap:var(--choice-gap);
+  }
+  .survey__intro {display:none}
+  .survey__body {min-height:0;padding-inline:calc(24 * var(--u))}
+  .survey__head {flex-direction:column;align-items:start;gap:var(--choice-gap)}
+  .survey__head h3 {margin-bottom:calc(24 * var(--u))}
+  .survey__line {margin:calc(16 * var(--u) - 1px) 0 var(--quiz-space)}
+  .survey__choices {grid-template-columns:100%}
+  /* The two desktop columns read down the left column first on mobile. */
+  .survey__choices label:nth-child(even) {order:1}
+  .survey__error {flex-basis:100%}
 }

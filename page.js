@@ -593,7 +593,8 @@ function initQuiz() {
   next.addEventListener('click', () => {
     if (!steps[index].querySelector('input:checked')) {
       error.hidden = false;
-      steps[index].querySelector('input').focus();
+      steps[index].querySelector('input').focus({preventScroll:true});
+      actions.scrollIntoView({block:'nearest'});
       return;
     }
     showStep(index + 1);
