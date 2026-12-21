@@ -961,9 +961,9 @@ html:has(.site-dialog[open]) {overflow:hidden}
 #quiz-dialog .thanks p {width:35.375rem}
 #quiz-dialog .thanks .cta {max-width:38.5rem;align-self:center}
 
-/* Inline consultation only. The modal and quiz share the base form styles. */
+/* Shared sizing for the inline and modal consultation, separate from the quiz. */
 @media (width < 1025px) {
-  .final {
+  .consult-host {
     --u:calc(100vw / 1024);
     --radius:calc(8 * var(--u));
     --scene-blur:calc(50 * var(--u));
@@ -980,37 +980,37 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --side:calc(32 * var(--u));
   }
   .final__scene img {height:104.9%;transform:translateY(calc(-2.33% * var(--progress)))}
-  .final .consultation {
+  .consult-host .consultation {
     width:var(--card);padding:var(--space) var(--side);font-size:var(--body);
   }
-  .final h2 {font-size:var(--title);font-weight:500}
-  .final .consultation p {width:min(100%, 540 * var(--u));margin:var(--gap) auto var(--space)}
-  .final .field {grid-template-columns:100%}
-  .final .field+.field {margin-top:calc(12 * var(--u))}
-  .final .field input {
+  .consult-host h2 {font-size:var(--title);font-weight:500}
+  .consult-host .consultation p {width:min(100%, 540 * var(--u));margin:var(--gap) auto var(--space)}
+  .consult-host .field {grid-template-columns:100%}
+  .consult-host .field+.field {margin-top:calc(12 * var(--u))}
+  .consult-host .field input {
     min-width:0;width:100%;height:var(--control);font-size:max(16px,var(--body));
     padding:calc(18 * var(--u)) var(--inset) 0;
   }
-  .final .caption {bottom:calc((var(--control) - var(--body)) / 2);left:calc(var(--inset) + 1px)}
-  .final .field input:is(:focus,:not(:placeholder-shown))+.caption {
+  .consult-host .caption {bottom:calc((var(--control) - var(--body)) / 2);left:calc(var(--inset) + 1px)}
+  .consult-host .field input:is(:focus,:not(:placeholder-shown))+.caption {
     font-size:var(--label);bottom:calc(var(--control) * .59);
   }
-  .final .consent {margin-block:calc(24 * var(--u))}
-  .final .consent label {gap:calc(12 * var(--u));font-size:var(--small)}
-  .final .consent label>span {width:min(100%, 490 * var(--u))}
-  .final input[type=checkbox] {width:var(--box);height:var(--box);border-radius:calc(4 * var(--u))}
-  .final input:checked::before {
+  .consult-host .consent {margin-block:calc(24 * var(--u))}
+  .consult-host .consent label {gap:calc(12 * var(--u));font-size:var(--small)}
+  .consult-host .consent label>span {width:min(100%, 490 * var(--u))}
+  .consult-host input[type=checkbox] {width:var(--box);height:var(--box);border-radius:calc(4 * var(--u))}
+  .consult-host input:checked::before {
     width:calc(6 * var(--u));height:calc(12 * var(--u));
     border-width:0 calc(2 * var(--u)) calc(2 * var(--u)) 0;transform:translateY(-8%) rotate(45deg);
   }
-  .final .error {font-size:var(--small)}
-  .final .error[aria-hidden=false] {margin-bottom:calc(8 * var(--u))}
-  .final .cta {height:var(--control);font-size:inherit;padding:0}
-  .final .thanks img {width:calc(64 * var(--u));height:auto;margin-bottom:var(--side)}
+  .consult-host .error {font-size:var(--small)}
+  .consult-host .error[aria-hidden=false] {margin-bottom:calc(8 * var(--u))}
+  .consult-host .cta {height:var(--control);font-size:inherit;padding:0}
+  .consult-host .thanks img {width:calc(64 * var(--u));height:auto;margin-bottom:var(--side)}
   .final .thanks p {margin-bottom:0}
 }
 @media (width < 768px) {
-  .final {
+  .consult-host {
     --u:min(100vw / 440, 1.25px);
     --card:calc(408 * var(--u));--title:calc(24 * var(--u));
     --body:calc(16 * var(--u));--small:calc(14 * var(--u));
@@ -1023,27 +1023,49 @@ html:has(.site-dialog[open]) {overflow:hidden}
   }
 }
 @media (width < 1025px) and (orientation:landscape) {
-  .final {--space:24px}
+  .consult-host {--space:24px}
   .final__scene img {object-position:center 20%}
 }
 
 /* In short landscape windows reserve the header and put the fields beside the copy. */
 @media (width < 1025px) and (min-width:540px) and (max-height:600px) and (orientation:landscape) {
-  .final {
+  .consult-host {
     --u:min(100vw / 660, 1px);
     --card:min(94vw, 760px);--space:16px;--side:16px;
     --title:calc(24 * var(--u));--body:calc(16 * var(--u));--small:calc(14 * var(--u));
     --label:12px;--control:44px;--inset:12px;--box:20px;
   }
   .final__slot {padding-top:76px}
-  .final .final__form {
+  .consult-host form {
     display:grid;grid-template-columns:2fr 3fr;column-gap:20px;
     grid-template-rows:auto auto auto auto;
   }
-  .final__form h2 {grid-area:1/1/3/2;align-self:end}
-  .final__form h2 br {display:none}
-  .final .final__form p {grid-area:3/1/5/2;margin:10px 0 0}
-  .final .field+.field {margin-top:8px}
-  .final .consent {margin-block:10px}
-  .final .consent label>span {width:auto}
+  .consult-host form h2 {grid-area:1/1/3/2;align-self:end}
+  .consult-host form h2 br {display:none}
+  .consult-host form.consultation p {grid-area:3/1/5/2;margin:10px 0 0}
+  .consult-host .field+.field {margin-top:8px}
+  .consult-host .consent {margin-block:10px}
+  .consult-host .consent label>span {width:auto}
+}
+
+@media (width < 1025px) {
+  #consult-dialog {
+    --close:max(44px, 48 * var(--u));
+    --clearance:var(--close);
+    width:max-content;max-width:100vw;padding:var(--clearance);
+    max-height:100dvh;overflow:auto;scrollbar-width:none;
+  }
+  #consult-dialog::backdrop {backdrop-filter:blur(var(--scene-blur))}
+  #consult-dialog .consult-close {width:var(--close);height:var(--close)}
+  #consult-dialog .consult-close img {width:50%;height:50%}
+  #consult-dialog .thanks p {margin-bottom:var(--side)}
+}
+@media (width < 768px), (width < 1025px) and (height <= 600px) {
+  #consult-dialog {
+    --clearance:calc(var(--close) + 4 * var(--u));
+    padding-inline:0;
+  }
+}
+@media (width < 1025px) and (height <= 600px) {
+  #consult-dialog {padding-bottom:0}
 }
