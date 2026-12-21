@@ -155,7 +155,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .services h2.revealed+p {animation:lift .7s ease-out .12s both}
 
 }
-@media (prefers-reduced-motion:no-preference) and (max-aspect-ratio:20/7) {
+@media (768px <= width < 1025px) and (prefers-reduced-motion:no-preference) and (max-aspect-ratio:20/7) {
   /* The heading scrolls normally. The next slot reaches the bottom edge
      exactly when the current card reaches the center of the viewport. */
   .catalog {display:grid;row-gap:4.375rem;isolation:isolate}

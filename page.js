@@ -123,12 +123,13 @@ const catalog = one('.catalog');
 const slots = all('.service-slot');
 const serviceCards = all('.service');
 
-const stackedServices = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
+const tabletStack = matchMedia('(768px <= width < 1025px)');
+const serviceMotion = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
 
 // Use the slot in normal flow so even a covered card scrolls back to center.
 for (const slot of slots) {
   slot.querySelector('h3 a').addEventListener('click', event => {
-    if (!stackedServices.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!serviceMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const center = (innerHeight - slot.querySelector('.service').getBoundingClientRect().height) / 2;
     window.scrollTo({
@@ -139,13 +140,14 @@ for (const slot of slots) {
 }
 
 function updateServices() {
-  if (!stackedServices.matches) return;
+  if (!serviceMotion.matches) return;
   const bounds = catalog.getBoundingClientRect();
   if (bounds.top > innerHeight || bounds.bottom < 0) return;
 
   const height = serviceCards[0].getBoundingClientRect().height;
   const center = (innerHeight - height) / 2;
-  const strip = parseFloat(getComputedStyle(serviceCards[0].querySelector('h3 a'), '::after').height);
+  const stack = tabletStack.matches;
+  const strip = stack ? parseFloat(getComputedStyle(serviceCards[0].querySelector('h3 a'), '::after').height) : 0;
   const distances = slots.map(slot => slot.getBoundingClientRect().top - center);
   const maxShift = height * .12;
 
@@ -154,9 +156,11 @@ function updateServices() {
   for (let i = serviceCards.length - 1; i >= 0; i--) {
     const distance = Math.max(0, distances[i]);
     const card = serviceCards[i];
-    card.style.setProperty('--stack-shift', -lift + 'px');
     card.style.setProperty('--parallax', -Math.min(maxShift, distance * .09) + 'px');
-    lift += Math.max(0, strip - distance);
+    if (stack) {
+      card.style.setProperty('--stack-shift', -lift + 'px');
+      lift += Math.max(0, strip - distance);
+    }
   }
 }
 
