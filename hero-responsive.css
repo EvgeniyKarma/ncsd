@@ -80,20 +80,20 @@
 
   .hero {
     --u:min(100vw / 1024, 100dvh / 1024);
-    --photo:min(50dvh, 100dvh - 555 * var(--u));
-    display:grid;grid-template-rows:1fr auto var(--photo);padding:calc(92 * var(--u)) 0 0;
+    --photo:50dvh;
+    display:grid;grid-template-rows:var(--photo) 1fr auto;padding:0;
     justify-content:stretch;
   }
-  .hero__scene {position:relative;grid-row:3;inset:auto}
-  .hero .hero__family {position:absolute;top:-20.8vw;height:max(133.33333vw,150%);width:100%}
+  .hero__scene {position:relative;grid-row:1;inset:auto}
+  .hero .hero__family {position:absolute;top:max(-18.5vw, -38%);height:max(133.33333vw,150%);width:100%}
   .hero__scene::after {height:calc(300 * var(--u))}
   .signature--future {width:calc(198 * var(--u));right:calc(175 * var(--u));bottom:calc(68 * var(--u))}
   .signature--debt-free {width:calc(227 * var(--u));right:calc(31 * var(--u));bottom:calc(35 * var(--u))}
-  .intro,.hero__action {width:calc(880 * var(--u));margin:0 0 0 calc(40 * var(--u));font-weight:500}
-  .intro {position:static;align-self:center;grid-row:1}
+  .intro,.hero__action {width:calc(880 * var(--u));margin:0 0 0 calc(40 * var(--u));font-weight:400}
+  .intro {position:static;align-self:center;grid-row:2}
   .intro h1 {font-size:calc(80 * var(--u));margin-bottom:calc(40 * var(--u));letter-spacing:-.02em}
   .intro p {font-size:calc(24 * var(--u));width:auto;letter-spacing:-.02em}
-  .hero__action {grid-row:2;gap:calc(40 * var(--u));margin-bottom:calc(40 * var(--u))}
+  .hero__action {grid-row:3;gap:calc(40 * var(--u));margin-bottom:calc(40 * var(--u))}
   .hero__action .cta {
     height:calc(64 * var(--u));padding-inline:calc(24 * var(--u));font-weight:400;
     font-size:calc(18 * var(--u));letter-spacing:-.02em;gap:calc(16 * var(--u));
@@ -134,11 +134,10 @@
     --item:calc(20 * var(--u));
     --small:calc(16 * var(--u));
     --u:min(100vw / 440, 100dvh / 760);
-    --photo:50dvh;
     grid-template-rows:var(--photo) 1fr auto auto 1fr;
     justify-items:center;padding:0;text-align:center;
   }
-  .hero__scene {grid-row:1;width:100%}
+  .hero__scene {width:100%}
   .hero .hero__family {height:max(133.33333vw,117%);top:-6.28%}
   .hero__scene::after {height:calc(240 * var(--u))}
   .signature--future {width:calc(132 * var(--u));right:calc(106 * var(--u));bottom:calc(27 * var(--u))}
