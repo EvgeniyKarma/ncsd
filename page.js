@@ -153,6 +153,7 @@ const stepStage = one('.steps__stage');
 const steps = all('.steps li');
 one('.steps').classList.add('ready');
 const scene = one('.hero__scene');
+const hero = one('.hero');
 const family = one('.hero__family');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 initQuestions(reducedMotion);
@@ -276,8 +277,7 @@ let previousOffset;
 
 function updateScroll() {
   frame = null;
-  const { top, height } = scene.getBoundingClientRect();
-  const travel = Math.min(height, Math.max(0, -top));
+  const travel = Math.min(scene.clientHeight, Math.max(0, -hero.getBoundingClientRect().top));
   const offset = reducedMotion.matches ? 0 : -0.1 * travel;
   if (offset !== previousOffset) {
     family.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';

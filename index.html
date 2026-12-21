@@ -39,6 +39,7 @@
       border-radius: 0 var(--radius) var(--radius) 0;
     }
     .controls button:disabled { opacity: 1; }
+    @media (width >= 1025px) {
     .header::before {
       content: "";
       position: fixed;
@@ -115,9 +116,11 @@
     .service-menu__panel a::after {right: 1rem}
     .service-menu__panel a:is(:hover,:focus-visible)::before {transform: translateX(0)}
     .service-menu__panel a:is(:hover,:focus-visible)::after {transform: translateX(4rem)}
+    }
   </style>
-  <script src="./page.js?v=40" defer></script>
-  <script src="./service-menu.js?v=2" defer></script>
+  <link rel="stylesheet" href="./hero-responsive.css?v=1">
+  <script src="./page.js?v=41" defer></script>
+  <script src="./service-menu.js?v=3" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
 <body>
@@ -127,27 +130,34 @@
       <span class="brand__divider"><img src="./assets/divider.svg" alt=""></span>
       <span class="brand__caption">Независимый центр<br>списания долгов</span>
     </div>
-    <div class="header__right">
+    <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">
+      <span>Меню</span><span class="menu-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <div class="header__right" id="main-navigation">
       <nav class="nav" aria-label="Главное меню">
         <div class="service-menu">
           <button type="button" aria-controls="service-menu" aria-expanded="false"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Услуги</span><span class="nav__copy nav__duplicate" aria-hidden="true">Услуги</span></span></span><span class="nav__caret" aria-hidden="true"></span></button>
           <div class="service-menu__panel" id="service-menu">
-            <a role="link" aria-disabled="true" tabindex="0"><span>Банкротство<br>физических лиц</span></a>
-            <a role="link" aria-disabled="true" tabindex="0"><span>Помощь<br>в выкупе долга</span></a>
-            <a role="link" aria-disabled="true" tabindex="0"><span>Реструктуризация<br>долгов</span></a>
-            <a role="link" aria-disabled="true" tabindex="0"><span>Внесудебное<br>банкротство</span></a>
-            <a role="link" aria-disabled="true" tabindex="0"><span>Восстановление<br>кредитной истории</span></a>
-            <a role="link" aria-disabled="true" tabindex="0"><span>Возврат<br>страховки</span></a>
-            <a href="#online"><span>Онлайн-<br>банкротство</span></a>
+            <div class="nav__items">
+              <a role="link" aria-disabled="true" tabindex="0"><span>Банкротство<br> физических лиц</span></a>
+              <a role="link" aria-disabled="true" tabindex="0"><span>Помощь<br> в выкупе долга</span></a>
+              <a role="link" aria-disabled="true" tabindex="0"><span>Реструктуризация<br> долгов</span></a>
+              <a role="link" aria-disabled="true" tabindex="0"><span>Внесудебное<br> банкротство</span></a>
+              <a role="link" aria-disabled="true" tabindex="0"><span>Восстановление<br> кредитной истории</span></a>
+              <a role="link" aria-disabled="true" tabindex="0"><span>Возврат<br> страховки</span></a>
+              <a href="#online"><span>Онлайн-<br>банкротство</span></a>
+            </div>
           </div>
         </div>
         <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Отзывы</span><span class="nav__copy nav__duplicate" aria-hidden="true">Отзывы</span></span></span></button>
         <div class="service-menu">
           <button type="button" aria-controls="company-menu" aria-expanded="false"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">О компании</span><span class="nav__copy nav__duplicate" aria-hidden="true">О компании</span></span></span><span class="nav__caret" aria-hidden="true"></span></button>
           <div class="service-menu__panel" id="company-menu">
-            <a href="#about">Компания и команда</a>
-            <a role="link" aria-disabled="true" tabindex="0">Благотворительность</a>
-            <a role="link" aria-disabled="true" tabindex="0">Вакансии</a>
+            <div class="nav__items">
+              <a href="#about">Компания и команда</a>
+              <a role="link" aria-disabled="true" tabindex="0">Благотворительность</a>
+              <a role="link" aria-disabled="true" tabindex="0">Вакансии</a>
+            </div>
           </div>
         </div>
         <button type="button"><span class="nav__mask"><span class="nav__track"><span class="nav__copy">Блог</span><span class="nav__copy nav__duplicate" aria-hidden="true">Блог</span></span></span></button>
@@ -160,7 +170,7 @@
   <main>
   <div class="hero" id="top">
     <div class="hero__scene" aria-hidden="true">
-      <img class="hero__family" src="./assets/family-960.webp" srcset="./assets/family-480.webp 480w, ./assets/family-960.webp 960w, ./assets/family-1086.webp 1086w" sizes="50vw" width="1086" height="1448" alt="" fetchpriority="high">
+      <img class="hero__family" src="./assets/family-960.webp" srcset="./assets/family-480.webp 480w, ./assets/family-960.webp 960w, ./assets/family-1086.webp 1086w" sizes="(width < 1025px) 100vw, 50vw" width="1086" height="1448" alt="" fetchpriority="high">
       <img class="signature signature--future" src="./assets/future.svg" alt="">
       <img class="signature signature--debt-free" src="./assets/debt-free.svg" alt="">
       <div class="hero__shutters">
@@ -187,7 +197,7 @@
     </section>
     <div class="hero__action">
       <button aria-haspopup="dialog" aria-controls="consult-dialog" class="cta cta--blue" type="button" aria-describedby="hero-note"><span class="cta__label">Обсудить мою ситуацию</span><span class="cta__icon cta__icon--outgoing" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span><span class="cta__icon cta__icon--incoming" aria-hidden="true"><img src="./assets/arrow-white.svg" width="24" height="24" alt=""></span></button>
-      <p id="hero-note">Разберём вашу ситуацию на бесплатной консультации<br>и предложим варианты решения.</p>
+      <p id="hero-note">Разберём вашу ситуацию на бесплатной консультации<br> и предложим варианты решения.</p>
     </div>
 
   </div>
