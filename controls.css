@@ -75,6 +75,13 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 @media (width >= 1025px) {
   dialog.site-dialog {padding:48px}
   .survey__actions {flex-wrap:wrap}
+  .survey__form .survey__actions {grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
+  .survey__form .survey__back {width:74px;justify-content:center}
+  .consult-host .survey__form button[type=submit] {grid-column:3;width:max-content;letter-spacing:-.02em}
+}
+@media (1025px <= width < 1440px) {
+  .survey__form .consent {grid-column:1 / -1}
+  .survey__form .survey__back {grid-column:2}
 }
 .review__caption {background-size:var(--btn-height) var(--btn-height)}
 /* Keep the padding on each action, even when the pair needs a second row. */
