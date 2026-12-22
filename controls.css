@@ -19,22 +19,18 @@
 }
 
 .survey__actions button,
-:is(.hero__action,.service__actions,.banner,.statement,.reviews,.blog,.blog__header,.consult-host) .cta {
+:is(.hero__action,.service__actions,.banner,.statement,.reviews,.blog__header,.consult-host) .cta {
   flex:none;border-radius:8px;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
   font-size:var(--btn-text);gap:var(--btn-gap);
 }
-button.cta .cta__icon, button.cta .cta__icon img, .survey__actions button img {
+button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles *)) .cta__icon img, .survey__actions button img {
   width:var(--btn-icon);height:var(--btn-icon);flex:none;
 }
-button.cta .cta__icon--outgoing {position:static}
-button.cta .cta__icon--incoming {left:var(--btn-pad);transform:translateX(-300%)}
-button.cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
-button.cta:is(:hover,:focus-visible) .cta__icon--outgoing,
-.articles article:hover button.cta .cta__icon--outgoing {transform:translateX(300%)}
-.articles article:hover button.cta .cta__icon--incoming {transform:none}
-button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--btn-icon) + var(--btn-gap)))}
-.articles button.cta {width:74px;padding:0}
-.articles button.cta .cta__icon--incoming {left:calc(50% - var(--btn-icon) / 2)}
+button.cta:where(:not(.articles *)) .cta__icon--outgoing {position:static}
+button.cta:where(:not(.articles *)) .cta__icon--incoming {left:var(--btn-pad);transform:translateX(-300%)}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(300%)}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--btn-icon) + var(--btn-gap)))}
 .header .cta--compact {
   --btn-height:48px;--btn-pad:16px;--btn-gap:8px;
 }
@@ -57,7 +53,6 @@ button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(
 }
 @media (width < 768px) {
   .header {--bar:48px}
-  .articles button.cta {width:52px}
 }
 
 /* Keep the two slide controls and their separator aligned. */
@@ -92,7 +87,6 @@ button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(
   }
 }
 @media (width < 400px) {
-  .articles p {max-width:calc(100% - 64px)}
   .survey__form .survey__actions {--btn-gap:6px;--btn-text:14px;gap:8px}
 }
 
