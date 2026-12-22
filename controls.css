@@ -1,0 +1,102 @@
+/* Action buttons use fixed metrics, independently of the page's fluid rem. */
+:root {
+  --btn-height:64px;
+  --btn-text:18px;
+  --btn-pad:24px;
+  --btn-gap:16px;
+  --btn-icon:24px;
+  --stepper-width:61px;
+}
+@media (width < 768px) {
+  :root {
+    --btn-height:52px;
+    --btn-text:16px;
+    --btn-pad:16px;
+    --btn-gap:12px;
+    --btn-icon:20px;
+    --stepper-width:50px;
+  }
+}
+
+.survey__actions button,
+:is(.header,.hero__action,.service__actions,.banner,.statement,.reviews,.blog,.blog__header,.consult-host) .cta {
+  flex:none;border-radius:8px;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
+  font-size:var(--btn-text);gap:var(--btn-gap);
+}
+button.cta .cta__icon, button.cta .cta__icon img, .survey__actions button img {
+  width:var(--btn-icon);height:var(--btn-icon);flex:none;
+}
+button.cta .cta__icon--outgoing {position:static}
+button.cta .cta__icon--incoming {left:var(--btn-pad);transform:translateX(-300%)}
+button.cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+button.cta:is(:hover,:focus-visible) .cta__icon--outgoing,
+.articles article:hover button.cta .cta__icon--outgoing {transform:translateX(300%)}
+.articles article:hover button.cta .cta__icon--incoming {transform:none}
+button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--btn-icon) + var(--btn-gap)))}
+.articles button.cta {width:74px;padding:0}
+.articles button.cta .cta__icon--incoming {left:calc(50% - var(--btn-icon) / 2)}
+.header .cta--compact {
+  --btn-height:48px;--btn-pad:16px;--btn-gap:8px;
+}
+@media (width >= 1025px) {
+  .header__right {width:auto;gap:40px;padding-block:8px}
+  .header .brand,.header .service-menu {height:64px}
+  .header .service-menu {margin-block:-8px}
+}
+@media (width < 1025px) {
+  .header {--bar:64px}
+  .header .menu-toggle {font-size:var(--btn-text);padding-inline:var(--btn-pad);gap:var(--btn-gap);border-radius:8px}
+  .header .menu-toggle__icon {width:var(--btn-icon);height:var(--btn-icon)}
+  .header .cta--compact {
+    width:296px;max-width:100%;align-self:center;height:var(--bar);padding-inline:16px;font-size:18px;
+  }
+  .header .cta--compact::after {width:24px;height:24px}
+  .header .cta:is(:hover,:focus-visible) .cta__label,
+  .hero__action .cta:is(:hover,:focus-visible) .cta__label,
+  .hero__action .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:none}
+}
+@media (width < 768px) {
+  .header {--bar:48px}
+  .articles button.cta {width:52px}
+}
+
+/* Keep the two slide controls and their separator aligned. */
+:is(.reviews,.pressure) .controls {border-radius:8px;align-self:center}
+:is(.reviews,.pressure) .controls::after {height:var(--btn-icon);top:50%;transform:translateY(-50%)}
+:is(.reviews,.pressure) .controls button {
+  width:var(--stepper-width);height:var(--btn-height);padding:0 5px 0 0;
+}
+:is(.reviews,.pressure) .controls button::before,
+:is(.reviews,.pressure) .controls button::after {width:var(--btn-icon);height:var(--btn-icon)}
+.controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
+.controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
+
+.consult-host .consultation .cta {width:296px;max-width:100%;align-self:center;padding:0}
+.site-dialog {--close:48px}
+.site-dialog .consult-close {width:48px;height:48px;border-radius:8px}
+@media (width >= 1025px) {
+  dialog.site-dialog {padding:48px}
+  .survey__actions {flex-wrap:wrap}
+}
+@media (width < 768px) {
+  .consult-host .consultation .cta {width:240px}
+}
+.review__caption {background-size:var(--btn-height) var(--btn-height)}
+/* Compact pairs still fit together at the narrow end of their layout. */
+@media (768px <= width < 1240px) {
+  .service__actions {
+    --btn-height:48px;--btn-text:15px;--btn-icon:18px;
+    --btn-pad:12px;--btn-gap:8px;gap:12px;
+  }
+}
+@media (768px <= width < 940px) {
+  .service__actions {--btn-text:13px;--btn-pad:8px;--btn-gap:6px;--btn-icon:16px;gap:8px}
+}
+@media (width < 400px) {
+  .online .actions {
+    --btn-pad:10px;--btn-text:14px;--btn-icon:18px;--btn-gap:6px;gap:8px;
+  }
+  .header .menu-toggle {padding-inline:10px;gap:6px}
+  .articles p {max-width:calc(100% - 64px)}
+  .survey__form .survey__actions {--btn-pad:10px;--btn-gap:6px;--btn-text:14px;gap:8px}
+}

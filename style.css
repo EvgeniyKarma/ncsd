@@ -2,7 +2,7 @@
 @font-face{font-family:Onest;src:url('./onest/WOFF/OnestMedium1602-hint.woff') format('woff');font-style:normal;font-weight:500;font-display:swap}
 @font-face{font-family:Onest;src:url('./onest/WOFF/OnestBold1602-hint.woff') format('woff');font-style:normal;font-weight:700;font-display:swap}
 :root{font-size:calc(100vw / 120);--ink:#171717;--radius:.5rem;--intro-delay:.15s;--band-duration:1.2s;--band-stagger:.08s;--line-duration:1.1s;--line-stagger:.15s;--title-duration:calc(var(--line-duration) + var(--line-stagger) + var(--line-stagger));--ease:cubic-bezier(.65,0,.35,1)}
-*{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:var(--ink);font-family:Onest,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:.125rem solid #00a8ed;outline-offset:.25rem}
+*{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:var(--ink);font-family:Onest,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:.125rem solid var(--blue);outline-offset:.25rem}
 .hero{font-weight:400;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:100vh;height:100dvh;padding:1.5rem 1.5rem 2.5rem;overflow:hidden}
 .hero__scene{position:absolute;inset:0 0 0 50%;z-index:-1;overflow:hidden;pointer-events:none;background:#000}
 .hero__scene::after{
@@ -51,7 +51,7 @@ html{--header-clearance:7rem;scroll-padding-top:var(--header-clearance)}
 .nav__duplicate{position:absolute;left:0;top:calc(100% + var(--roll-gap));width:100%}
 :is(.nav button,footer a,footer button):is(:hover,:focus-visible) .nav__track{transform:translateY(calc(-100% - var(--roll-gap)))}
 .cta{position:relative;display:flex;align-items:center;gap:1rem;width:19.6875rem;height:4rem;padding:0 1.5rem;border-radius:var(--radius);font-size:1.125rem;line-height:1;white-space:nowrap;isolation:isolate;overflow:hidden}
-.cta--dark{background:var(--ink);color:white}.cta--blue{background:#4881cf;color:white}
+.cta--dark{background:var(--ink);color:white}.cta--blue{background:var(--blue);color:white}
 .cta__label{display:block;transition:transform .5s var(--ease)}
 .cta__icon{position:absolute;right:1.5rem;display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;transition:transform .3s var(--ease)}
 .cta__icon img{width:1.5rem;height:1.5rem}

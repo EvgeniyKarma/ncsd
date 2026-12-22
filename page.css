@@ -3,7 +3,8 @@
   --shade:rgb(23 23 23 / 40%);
   --scene-blur:3.125rem;
   --paper:#f7f5f0;
-  --blue:#4881cf;
+  --blue:#095FD3;
+  --blue-hover:#074BA8;
   --edge:2.5rem;
   --rule:1px solid #17171735;
   --art:url(assets/family-1086.webp);
@@ -486,7 +487,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 /* Clip the viewport gradient to Steps without attaching the background to scroll. */
 .steps::before {
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(#2a5da2,var(--blue));
+  background:linear-gradient(#2a5da2,#4881cf);
 }
 .steps h2 {text-align:center;line-height:4.9375rem;letter-spacing:-.02em;margin-bottom:6.25rem}
 .steps__stage {display:grid;align-items:center;min-height:42.5rem}
@@ -527,7 +528,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     --body:calc(18 * var(--u));
     --gap:calc(24 * var(--u));
     padding:calc(180 * var(--u)) var(--edge);
-    background:linear-gradient(#2a5da2,var(--blue));
+    background:linear-gradient(#2a5da2,#4881cf);
     clip-path:none;
   }
   .steps::before {display:none}
@@ -779,7 +780,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   transform:translateY(-.0625rem) rotate(45deg);
 }
 .consultation .cta {width:100%;justify-content:center;transition:background-color .25s}
-.consultation .cta:is(:hover,:focus-visible) {background:#2a5da2}
+.consultation .cta:is(:hover,:focus-visible) {background:var(--blue-hover)}
 
 /* The CTA slides over the footer. Tall footers finish in normal flow. */
 main {position:relative;z-index:1;background:var(--paper)}
@@ -942,7 +943,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
 .survey__choices input[type=radio] {border-radius:50%}
 .survey__choices input:checked {border-color:var(--blue);background:var(--blue)}
 .survey__choices input[type=radio]:checked::before {content:"";width:.625rem;height:.625rem;border-radius:50%;background:white}
-.survey__choices label:hover {box-shadow:inset 0 0 0 1px #4881cf80}
+.survey__choices label:hover {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 50%,transparent)}
 .survey__choices label:has(:checked) {box-shadow:inset 0 0 0 1px var(--blue)}
 .survey__actions {display:flex;align-items:center;justify-content:flex-end;gap:.75rem;margin-top:1.5rem}
 .survey__actions button {
@@ -951,7 +952,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
 }
 .survey__actions img {width:1.5rem;height:1.5rem}
 .survey__next {background:var(--blue);color:white}
-.survey__next:hover {background:#2a5da2}
+.survey__next:hover {background:var(--blue-hover)}
 .survey__back {box-shadow:inset 0 0 0 1px #dedede}
 .survey__back img {transform:scaleX(-1)}
 .survey__back:hover {background:white}
