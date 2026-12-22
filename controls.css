@@ -19,7 +19,7 @@
 }
 
 .survey__actions button,
-:is(.header,.hero__action,.service__actions,.banner,.statement,.reviews,.blog,.blog__header,.consult-host) .cta {
+:is(.hero__action,.service__actions,.banner,.statement,.reviews,.blog,.blog__header,.consult-host) .cta {
   flex:none;border-radius:8px;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
   font-size:var(--btn-text);gap:var(--btn-gap);
 }
@@ -39,6 +39,10 @@ button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(
   --btn-height:48px;--btn-pad:16px;--btn-gap:8px;
 }
 @media (width >= 1025px) {
+  .header .cta--compact {
+    flex:none;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
+    border-radius:8px;font-size:var(--btn-text);gap:var(--btn-gap);
+  }
   .header__right {width:auto;gap:40px;padding-block:8px}
   .header .brand,.header .service-menu {height:64px}
   .header .service-menu {margin-block:-8px}
@@ -47,10 +51,6 @@ button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(
   .header {--bar:64px}
   .header .menu-toggle {font-size:var(--btn-text);padding-inline:var(--btn-pad);gap:var(--btn-gap);border-radius:8px}
   .header .menu-toggle__icon {width:var(--btn-icon);height:var(--btn-icon)}
-  .header .cta--compact {
-    width:296px;max-width:100%;align-self:center;height:var(--bar);padding-inline:16px;font-size:18px;
-  }
-  .header .cta--compact::after {width:24px;height:24px}
   .header .cta:is(:hover,:focus-visible) .cta__label,
   .hero__action .cta:is(:hover,:focus-visible) .cta__label,
   .hero__action .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:none}
@@ -71,32 +71,45 @@ button.cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(
 .controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
 .controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 
-.consult-host .consultation .cta {width:296px;max-width:100%;align-self:center;padding:0}
+.consult-host .consultation .cta {align-self:center;letter-spacing:-.02em}
 .site-dialog {--close:48px}
 .site-dialog .consult-close {width:48px;height:48px;border-radius:8px}
 @media (width >= 1025px) {
   dialog.site-dialog {padding:48px}
   .survey__actions {flex-wrap:wrap}
 }
-@media (width < 768px) {
-  .consult-host .consultation .cta {width:240px}
-}
 .review__caption {background-size:var(--btn-height) var(--btn-height)}
-/* Compact pairs still fit together at the narrow end of their layout. */
+/* Keep the padding on each action, even when the pair needs a second row. */
+.online .actions, .service__actions {flex-wrap:wrap}
+.online .banner__copy {min-width:0}
+@media (width < 768px) {
+  .online .actions {gap:12px}
+}
 @media (768px <= width < 1240px) {
   .service__actions {
     --btn-height:48px;--btn-text:15px;--btn-icon:18px;
-    --btn-pad:12px;--btn-gap:8px;gap:12px;
+    --btn-gap:8px;gap:12px;
   }
-}
-@media (768px <= width < 940px) {
-  .service__actions {--btn-text:13px;--btn-pad:8px;--btn-gap:6px;--btn-icon:16px;gap:8px}
 }
 @media (width < 400px) {
-  .online .actions {
-    --btn-pad:10px;--btn-text:14px;--btn-icon:18px;--btn-gap:6px;gap:8px;
-  }
-  .header .menu-toggle {padding-inline:10px;gap:6px}
   .articles p {max-width:calc(100% - 64px)}
-  .survey__form .survey__actions {--btn-pad:10px;--btn-gap:6px;--btn-text:14px;gap:8px}
+  .survey__form .survey__actions {--btn-gap:6px;--btn-text:14px;gap:8px}
+}
+
+/* The action row can use the space beyond the narrow text column. */
+@media (width >= 1025px), (min-aspect-ratio:7/5) {
+  .online .actions {width:max-content;max-width:calc(100vw - 80px)}
+}
+@media (width < 768px) and (max-aspect-ratio:7/5) {
+  .online .actions {width:calc(100vw - 2 * var(--pad))}
+}
+@media (width < 390px) {
+  .online .actions {gap:6px;margin-top:0}
+  .online .banner__copy {gap:16px}
+}
+@media (width < 440px) {
+  .header .brand {--u:min(100vw / 440, (100vw - 136px) / 299);--inset:calc(16 * var(--u))}
+}
+@media (768px <= width < 940px) {
+  .service h3 {margin-bottom:3rem}
 }
