@@ -89,8 +89,17 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
     --btn-gap:8px;gap:12px;
   }
 }
-@media (width < 400px) {
-  .survey__form .survey__actions {--btn-gap:6px;--btn-text:14px;gap:8px}
+@media (width < 768px) {
+  .survey__form .survey__actions {
+    grid-template-columns:var(--btn-height) minmax(0,1fr);
+    gap:calc(24 * var(--u)) calc(16 * var(--u));
+  }
+  .survey__form .consent {grid-column:1 / -1}
+  .survey__form button[type=submit] {grid-column:2;letter-spacing:-.02em;white-space:normal}
+  .survey__form button[type=submit] img {display:none}
+}
+@media (width < 375px) {
+  .survey__form button[type=submit] {font-size:14px;padding-inline:8px}
 }
 
 /* The action row can use the space beyond the narrow text column. */

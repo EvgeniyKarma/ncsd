@@ -1170,11 +1170,13 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --button-gap:var(--choice-gap);
   }
   .survey__intro {display:none}
-  .survey__body {min-height:0;padding-inline:calc(24 * var(--u))}
+  .survey__body {min-height:0;padding-inline:calc(24 * var(--u));background:white}
   .survey__head {flex-direction:column;align-items:start;gap:var(--choice-gap)}
   .survey__head h3 {margin-bottom:calc(24 * var(--u))}
   .survey__line {margin:calc(16 * var(--u) - 1px) 0 var(--quiz-space)}
   .survey__choices {grid-template-columns:100%}
+  .survey__choices label {background:var(--paper)}
+  .survey__form .consent label {line-height:calc(18 * var(--u))}
   /* The two desktop columns read down the left column first on mobile. */
   .survey__choices label:nth-child(even) {order:1}
   .survey__error {flex-basis:100%}

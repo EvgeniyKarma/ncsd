@@ -557,7 +557,12 @@ function initQuiz() {
   form.querySelector('button').remove();
   const submit = next.cloneNode(true);
   submit.type = 'submit';
-  submit.querySelector('span').textContent = 'Получить консультацию';
+  const mobile = matchMedia('(width < 768px)');
+  function updateSubmitLabel() {
+    submit.querySelector('span').textContent = mobile.matches ? 'Обсудить мою ситуацию' : 'Получить консультацию';
+  }
+  updateSubmitLabel();
+  mobile.addEventListener('change', updateSubmitLabel);
   const footer = document.createElement('div');
   footer.className = 'survey__actions';
   footer.append(form.querySelector('.consent'), submit);
