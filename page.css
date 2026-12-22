@@ -272,7 +272,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .folder {
   position:sticky;top:calc(var(--stop) + var(--i) * var(--overlap-step));
   display:flex;flex-direction:column-reverse;gap:.625rem;
-  height:20rem;padding:1.5rem;background:url(assets/folder.svg) center/100% 100% no-repeat;
+  height:20rem;padding:1.5rem;background:url(assets/folder.svg?v=2) center/100% 100% no-repeat;
 }
 .folder dd {font-size:7.5rem;line-height:.9;letter-spacing:-.08em;white-space:nowrap}
 @media (prefers-reduced-motion:reduce) {
