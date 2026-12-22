@@ -1,0 +1,98 @@
+/* The media condition lives on the stylesheet link. 90rem = 1440 design pixels. */
+:root {font-size:calc(100vw / 90)}
+main h2 {font-size:3.4375rem}
+.header__right {gap:2.1875rem}
+@media (prefers-reduced-motion:no-preference) {
+  .motion-enabled .hero__family {height:max(110%,66.666667vw)}
+}
+.intro {top:calc(50% - 7.5rem);width:40rem}
+.intro h1 {font-size:3.625rem}
+.intro p {font-size:1.25rem}
+.hero__action {width:40rem;gap:1.5rem}
+#hero-note {font-size:1rem;line-height:1.3125rem;letter-spacing:-.02em}
+#hero-note br {display:none}
+@media (width < 1200px) {
+  .hero__action {flex-direction:column;align-items:start;gap:12px}
+  #hero-note {font-size:14px;line-height:1.3;width:320px}
+  .nav button {font-size:14px}
+}
+.signature--future {width:11.75rem;right:9.7rem;bottom:2.8rem}
+.signature--debt-free {width:12.95rem;right:2rem;bottom:1.5rem}
+.pressure,.banner {height:56.25rem}
+.pressure__copy {width:66.5625rem}
+.questions {height:7.625rem}
+.questions p {font-size:3.4375rem;line-height:3.8125rem}
+
+.services,.about,.reviews,.blog,.faq {padding-block:12.5rem}
+.services {--card:34.25rem;--strip:3.875rem}
+.services .pair {grid-template-columns:1fr 25rem}
+.services .pair p {margin-top:4.75rem}
+.services p,.service h3,.banner p {line-height:1.4375rem}
+.services__heading+.service-slot {margin-top:3.75rem}
+.service {justify-content:start;gap:2.5rem}
+.service__photo {width:31.25rem}
+.service__copy {width:47.25rem}
+.service h3 {margin-bottom:2.5rem}
+.service .service__lead {line-height:2.375rem}
+.service__photo::before {margin:0;height:41.6667rem}
+#service1 .service__photo::before {left:0;top:-7.6875rem;height:41.6667rem}
+#service2 .service__photo::before,#service5 .service__photo::before {top:-1.25rem}
+#service3 .service__photo::before {top:-2.5rem}
+#service4 .service__photo::before {top:-.6875rem}
+.online .banner__photo {left:-27.375rem;top:-22.4375rem}
+.online::before,.online::after {width:59.375rem}
+.quiz .banner__photo {left:-1.875rem;top:-8.75rem;width:98.25rem;height:73.6875rem}
+.quiz::before,.quiz::after {width:56.25rem}
+main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-height:3.8125rem}
+.about {gap:7.5rem}
+.statement,.director {grid-template-columns:26.25rem 55rem;gap:3.75rem}
+.statement .pair {margin:2.5rem 0;gap:2.5rem}
+.facts {
+  --folder:16.42857rem;--step:calc(var(--folder) + 3.75rem);--overlap-step:8.214285rem;
+  --stack-height:calc(var(--folder) + 3 * var(--overlap-step));
+  height:calc(var(--folder) + 3 * var(--step));
+}
+.folder-track {width:28.75rem;margin-left:calc(var(--i) * 18.60417rem)}
+.folder {height:var(--folder)}
+.folder dd {font-size:5rem}
+.director img {height:35rem}
+.director figcaption {min-height:35.125rem}
+.director blockquote {width:100%;font-size:3.125rem}
+.reviews h2 {margin-bottom:3.75rem}
+.reviews__track {
+  transform:translateX(max(85rem - 100%, var(--slide,0) * (-1 * var(--card-width) - var(--gap))));
+}
+
+.steps {padding-block:12.5rem}
+.steps h2 {margin-bottom:6.25rem}
+.steps__stage {min-height:35.4375rem}
+.steps__art {width:31.25rem;height:35.4375rem}
+.steps__photo img {margin:-6.25rem 0 0;width:100%;height:auto}
+.steps__slogan {left:3.125rem;top:31.875rem}
+.steps ol {grid-template-columns:repeat(2,23.75rem)}
+.steps h3 {text-wrap:balance}
+@media (prefers-reduced-motion:no-preference) {
+  .steps.ready .steps__stage {top:calc(50dvh - 17.71875rem)}
+}
+.blog__header {margin-block:2.3125rem 3.75rem}
+.blog__header .cta {margin-bottom:0}
+.articles {gap:5rem}
+.articles article+article::before {left:-2.5rem;bottom:0}
+.articles h3 {font-size:1.5rem;line-height:1.8125rem;width:20rem}
+.articles p {margin-top:.75rem;width:20rem}
+.articles .cta {width:3.375rem;height:3.375rem;bottom:0;padding:0}
+.articles .cta__icon,.articles .cta__icon img {width:1.25rem;height:1.25rem}
+.articles .cta__icon--incoming {left:calc(50% - .625rem)}
+.articles article:first-child .article__cover img {width:28.625rem}
+.articles article:nth-child(2) .article__cover img {top:-3.875rem}
+.articles article:nth-child(3) .article__cover img {top:-6.25rem}
+.answer p {width:37.5rem}
+.final .consultation {width:38.75rem}
+.final .consultation h2 {font-size:2.25rem;line-height:2.5rem}
+.final .consultation p {width:31.875rem;line-height:1.4375rem}
+.final .consent label {line-height:1.3125rem}
+footer {font-size:1rem;line-height:1.3125rem}
+footer .brand {gap:1.21875rem}
+.footer__info p {width:21.25rem}
+footer nav {row-gap:3.75rem}
+.footer__legal {margin-top:12.1875rem}

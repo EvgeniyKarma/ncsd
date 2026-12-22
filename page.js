@@ -189,6 +189,7 @@ const family = one('.hero__family');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 initQuestions(reducedMotion);
 
+const smallDesktop = matchMedia('(1025px <= width < 1680px)');
 function initReviews() {
   const track = one('.reviews__track');
   const cards = all('.review');
@@ -248,12 +249,13 @@ function initReviews() {
   prev.onclick = () => { closeVideo(); showSlide(index - 1); };
   next.onclick = () => { closeVideo(); showSlide(index + 1); };
   function layout() {
-    visible = compact.matches ? 1 : 3;
+    visible = compact.matches ? 1 : smallDesktop.matches ? 2 : 3;
     last = cards.length - visible;
     scale.setAttribute('aria-valuemax', last + 1);
     showSlide(activeVideo ? cards.indexOf(activeVideo.parentElement) : index);
   }
   compact.addEventListener('change', layout);
+  smallDesktop.addEventListener('change', layout);
   layout();
 
   // Only handle horizontal swipes on covers, leaving native video controls alone.
@@ -404,6 +406,17 @@ modalForm.classList.remove('final__form');
 modalForm.querySelector('h2').id = 'modal-heading';
 modalForm.setAttribute('aria-labelledby', 'modal-heading');
 dialog.append(modalForm);
+
+// Only the inline consultation uses alternate copy in the 1440 layout.
+const finalCopy = finalForm.querySelector('p');
+const defaultCopy = finalCopy.textContent;
+function updateFinalCopy() {
+  finalCopy.textContent = smallDesktop.matches
+    ? 'Консультация ни к чему не обязывает. Вы узнаете, какие способы решения вопроса с долгами вам подходят, даже если решите не работать с нами.'
+    : defaultCopy;
+}
+smallDesktop.addEventListener('change', updateFinalCopy);
+updateFinalCopy();
 
 function animateSuccess(panel, startHeight) {
   panel.animate(
