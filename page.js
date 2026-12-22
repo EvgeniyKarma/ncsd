@@ -389,6 +389,14 @@ for (const button of faqButtons) {
   };
 }
 
+// Native dialogs restore focus to the opener, or the menu toggle on mobile.
+for (const modal of all('.site-dialog')) {
+  modal.addEventListener('close', () => {
+    const active = document.activeElement;
+    if (active.matches(`button[aria-controls="${modal.id}"], .menu-toggle`)) active.blur();
+  });
+}
+
 const dialog = one('#consult-dialog');
 const thanks = dialog.querySelector('.thanks');
 const modalForm = finalForm.cloneNode(true);

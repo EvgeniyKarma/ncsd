@@ -67,6 +67,9 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 .controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 
 .consult-host .consultation .cta {align-self:center;letter-spacing:-.02em}
+.consult-host form button[type=submit] {width:100%;justify-content:center}
+.survey__form .survey__actions {display:grid;grid-template-columns:minmax(0,1fr) auto}
+.survey__form button[type=submit] {grid-column:1 / -1}
 .site-dialog {--close:48px}
 .site-dialog .consult-close {width:48px;height:48px;border-radius:8px}
 @media (width >= 1025px) {
