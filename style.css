@@ -52,13 +52,9 @@ html{--header-clearance:7rem;scroll-padding-top:var(--header-clearance)}
 :is(.nav button,footer a,footer button):is(:hover,:focus-visible) .nav__track{transform:translateY(calc(-100% - var(--roll-gap)))}
 .cta{position:relative;display:flex;align-items:center;gap:1rem;width:19.6875rem;height:4rem;padding:0 1.5rem;border-radius:var(--radius);font-size:1.125rem;line-height:1;white-space:nowrap;isolation:isolate;overflow:hidden}
 .cta--dark{background:var(--ink);color:white}.cta--blue{background:var(--blue);color:white}
-.cta__label{display:block;transition:transform .5s var(--ease)}
-.cta__icon{position:absolute;right:1.5rem;display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;transition:transform .3s var(--ease)}
+.cta__label{display:block}
+.cta__icon{display:flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem}
 .cta__icon img{width:1.5rem;height:1.5rem}
-.cta__icon--incoming{right:auto;left:1.5rem;transform:translateX(-4rem);transition:transform .3s var(--ease)}
-.cta:is(:hover,:focus-visible) .cta__label{transform:translateX(2.5rem)}
-.cta:is(:hover,:focus-visible) .cta__icon--outgoing{transform:translateX(4rem)}
-.cta:is(:hover,:focus-visible) .cta__icon--incoming{transform:translateX(0)}
 /* Optical spacing compensates for the slightly wider local Onest build. */
 .intro{position:absolute;left:2.5rem;top:calc(50% - 9.6875rem);width:55rem}h1{flex:none;width:100%;margin:0 0 2.5rem;font-size:5rem;line-height:1;font-weight:700;letter-spacing:-.0245em}.line{display:block;overflow:hidden}.line>span{display:block;white-space:nowrap}
 .motion-enabled .line>span{transform:translateY(110%)}.motion-enabled.is-ready .line>span{animation:line-reveal var(--line-duration) var(--ease) both;animation-delay:var(--intro-delay)}.motion-enabled.is-ready .line:nth-child(2)>span{animation-delay:calc(var(--intro-delay) + var(--line-stagger))}.motion-enabled.is-ready .line:nth-child(3)>span{animation-delay:calc(var(--intro-delay) + var(--line-stagger) + var(--line-stagger))}
@@ -68,10 +64,7 @@ html{--header-clearance:7rem;scroll-padding-top:var(--header-clearance)}
 :is(.hero,.header) .cta{letter-spacing:-.025em}
 :is(.hero,.header) .cta__label{min-width:0}
 .hero__action .cta{flex:none;width:max-content}
-.hero__action .cta__icon--outgoing{position:static}
 .cta--compact{width:13.3125rem;height:3rem;padding:0 3rem 0 1rem;gap:.5rem}
-.cta--compact .cta__icon{right:1rem}.cta--compact .cta__icon--incoming{right:auto;left:1rem}
-.cta--compact:is(:hover,:focus-visible) .cta__label{transform:translateX(2rem)}
 .motion-enabled.is-ready .line:nth-child(4)>span{animation-delay:calc(var(--intro-delay) + var(--line-stagger) + var(--line-stagger) + var(--line-stagger))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.motion-enabled .line>span{transform:none}.motion-enabled .hero__shutters{display:none}}
 

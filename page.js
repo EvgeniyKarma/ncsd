@@ -1,13 +1,11 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
 
-// Reuse the two simultaneous arrow tracks of the first screen.
+const actionIcon = one('.hero__action .cta__icon');
 for (const button of all('[data-action]')) {
-  for (const arrow of all('.hero__action .cta__icon')) {
-    const copy = arrow.cloneNode(true);
-    if (button.matches('.banner .cta--light, .service .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
-    button.append(copy);
-  }
+  const icon = actionIcon.cloneNode(true);
+  if (button.matches('.banner .cta--light, .service .cta--light')) icon.querySelector('img').src = './assets/arrow-dark.svg';
+  button.append(icon);
 }
 
 // Line masks follow the art-directed breaks at each viewport size.

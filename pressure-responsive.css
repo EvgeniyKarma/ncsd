@@ -30,11 +30,9 @@
     width:max(44px,var(--button));height:max(44px,var(--height));
     padding-right:calc(5 * var(--u));touch-action:manipulation;
   }
-  .pressure .controls button::before,.pressure .controls button::after {
+  .pressure .controls button::before {
     width:calc(24 * var(--u));height:calc(24 * var(--u));
   }
-  .pressure .controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
-  .pressure .controls button:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 }
 @media (width < 768px), (width < 1025px) and (height < 600px) {
   .pressure {
