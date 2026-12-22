@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320" preserveAspectRatio="none">
-  <path fill="#fff" d="M0 7.99999C0 3.58171 3.58172 0 8 0H154.627C156.784 0 158.849 0.870899 160.355 2.4152L194.645 37.5848C196.151 39.1291 198.216 40 200.373 40H552C556.418 40 560 43.5817 560 48V312C560 316.418 556.418 320 552 320H7.99998C3.5817 320 0 316.418 0 312V7.99999Z"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="560" height="320" viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Rectangle 3">
+<use xlink:href="#stroke0_0_5" fill="#FFFFFF"/>
+<mask id="stroke1_0_5" fill="white">
+<use xlink:href="#stroke0_0_5"/>
+</mask>
+<path d="M194.645 37.5848L160.355 2.4152C158.849 0.870899 156.784 0 154.627 0H8C3.58172 0 0 3.58171 0 7.99999V312C0 316.418 3.5817 320 7.99998 320H552C556.418 320 560 316.418 560 312V48C560 43.5817 556.418 40 552 40H200.373C198.216 40 196.151 39.1291 194.645 37.5848Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke1_0_5)"/>
+</g>
+<defs>
+<path id="stroke0_0_5" d="M0 7.99999C0 3.58171 3.58172 0 8 0H154.627C156.784 0 158.849 0.870899 160.355 2.4152L194.645 37.5848C196.151 39.1291 198.216 40 200.373 40H552C556.418 40 560 43.5817 560 48V312C560 316.418 556.418 320 552 320H7.99998C3.5817 320 0 316.418 0 312V7.99999Z"/>
+</defs>
 </svg>
