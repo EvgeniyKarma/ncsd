@@ -103,24 +103,30 @@ button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles 
   .service__actions button.cta .cta__label {text-wrap:balance;min-width:0}
 }
 
-/* The fill moves behind the stationary text and arrow. */
+/* Roll the label inside its mask while the arrow stays in place. */
 @media (hover:hover) {
   :is(button.cta, .survey__actions button, .controls button):enabled {
     background-image:linear-gradient(var(--blue-hover),var(--blue-hover));
     background-repeat:no-repeat;
     background-position:bottom;
+    background-origin:border-box;
     background-size:100% 0%;
-    transition:background-size .35s ease-in-out, color .25s ease-in-out;
+    transition:background-size .3s ease-in, color .3s ease-in;
   }
   /* The entire previous button is rotated, including its background. */
   .controls button.prev:enabled {background-position:top}
   :is(button.cta, .survey__actions button, .controls button):enabled:hover,
   .articles article:hover button.cta:enabled {
     background-size:100% 100%;
+    border-color:transparent;
+    box-shadow:none;
     color:white;
   }
+  :is(button.cta, .survey__actions button):enabled:hover .nav__track {
+    transform:translateY(calc(-100% - var(--roll-gap)));
+  }
   .cta--light .cta__icon, .survey__back img, .reviews .controls button::before {
-    transition:filter .25s ease-in-out;
+    transition:filter .3s ease-in;
   }
   .cta--light:enabled:hover .cta__icon, .articles article:hover .cta__icon,
   .survey__back:enabled:hover img, .reviews .controls button:enabled:hover::before {

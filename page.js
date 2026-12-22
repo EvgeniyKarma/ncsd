@@ -289,7 +289,7 @@ const header = one('.header');
 const footerStart = one('#contacts');
 const footer = one('footer');
 // Use the same masked roll as the header, including for social icons.
-for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a')) {
+function addLabelRoll(link) {
   const mask = document.createElement('span');
   const track = document.createElement('span');
   const copy = document.createElement('span');
@@ -303,6 +303,9 @@ for (const link of all('footer a:not(.brand), footer button, .service-menu__pane
   track.append(copy, duplicate);
   mask.append(track);
   link.append(mask);
+}
+for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a')) {
+  addLabelRoll(link);
 }
 new ResizeObserver(([entry]) => {
   footer.style.setProperty('--footer-height', entry.borderBoxSize[0].blockSize + 'px');
@@ -628,3 +631,8 @@ function initQuiz() {
   });
 }
 initQuiz();
+
+// Install the roll after the consultation and quiz have cloned their buttons.
+for (const label of all('.cta__label, .consultation .cta, .survey__next > span')) {
+  addLabelRoll(label);
+}

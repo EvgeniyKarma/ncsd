@@ -63,8 +63,8 @@
   }
   .service-menu,.header .nav button,.service-menu__panel a {background:white;border-radius:var(--radius)}
   .service-menu {overflow:hidden}
-  .header .nav__duplicate,.header .cta__icon,.service-menu__panel br {display:none}
-  .header .nav__mask {padding:0;margin:0;overflow:visible}
+  .header .nav .nav__duplicate,.header .cta__icon,.service-menu__panel br {display:none}
+  .header .nav .nav__mask {padding:0;margin:0;overflow:visible}
   .header .nav button .nav__track {transform:none}
   .nav__caret,.header .cta::after {
     width:var(--icon);height:var(--icon);background:url(assets/caret-down.svg) center/contain no-repeat;
