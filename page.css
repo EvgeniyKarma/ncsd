@@ -751,13 +751,25 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 }
 .consultation input {
   margin:0;border:1px solid #dedede;border-radius:var(--radius);
-  height:4rem;padding:1.375rem 1.5rem 0;font:inherit;color:inherit;letter-spacing:inherit;
+  font:inherit;color:inherit;letter-spacing:inherit;
 }
-.field {position:relative;display:grid}
-.field+.field {margin-top:.75rem}
-.caption {position:absolute;bottom:1.4375rem;left:1.5rem;line-height:1;pointer-events:none}
+.field {
+  position:relative;display:grid;grid-template-columns:100%;min-width:0;
+  font-size:var(--btn-text);letter-spacing:-.02em;
+}
+.field+.field {margin-top:12px}
+.field input {
+  width:100%;min-width:0;height:var(--btn-height);border-radius:8px;
+  padding:calc(var(--btn-text) + 2px) var(--btn-pad) 0;
+}
+.caption {
+  position:absolute;bottom:calc((var(--btn-height) - var(--btn-text)) / 2);
+  left:calc(var(--btn-pad) + 1px);line-height:1;pointer-events:none;
+}
 .caption span {color:#767676}
-.field input:is(:focus,:not(:placeholder-shown))+.caption {bottom:2.375rem;font-size:.875rem;color:#767676}
+.field input:is(:focus,:not(:placeholder-shown))+.caption {
+  bottom:calc(var(--btn-height) * .59);font-size:calc(var(--btn-text) - 4px);color:#767676;
+}
 .field input:is(:focus,:not(:placeholder-shown))+.caption span {display:none}
 .consultation input:focus {outline:none;border-color:var(--blue)}
 .consent {margin-block:1.5rem}
@@ -976,7 +988,6 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --title:calc(42 * var(--u));
     --body:calc(18 * var(--u));
     --small:calc(16 * var(--u));
-    --label:calc(14 * var(--u));
     --control:calc(64 * var(--u));
     --inset:calc(24 * var(--u));
     --box:calc(24 * var(--u));
@@ -990,16 +1001,6 @@ html:has(.site-dialog[open]) {overflow:hidden}
   }
   .consult-host h2 {font-size:var(--title);font-weight:500}
   .consult-host .consultation p {width:min(100%, 540 * var(--u));margin:var(--gap) auto var(--space)}
-  .consult-host .field {grid-template-columns:100%}
-  .consult-host .field+.field {margin-top:calc(12 * var(--u))}
-  .consult-host .field input {
-    min-width:0;width:100%;height:var(--control);font-size:max(16px,var(--body));
-    padding:calc(18 * var(--u)) var(--inset) 0;
-  }
-  .consult-host .caption {bottom:calc((var(--control) - var(--body)) / 2);left:calc(var(--inset) + 1px)}
-  .consult-host .field input:is(:focus,:not(:placeholder-shown))+.caption {
-    font-size:var(--label);bottom:calc(var(--control) * .59);
-  }
   .consult-host .consent {margin-block:calc(24 * var(--u))}
   .consult-host .consent label {gap:calc(12 * var(--u));font-size:var(--small)}
   .consult-host .consent label>span {width:min(100%, 490 * var(--u))}
@@ -1019,7 +1020,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --u:min(100vw / 440, 1.25px);
     --card:calc(408 * var(--u));--title:calc(24 * var(--u));
     --body:calc(16 * var(--u));--small:calc(14 * var(--u));
-    --label:calc(12 * var(--u));--control:max(44px, 52 * var(--u));
+    --control:max(44px, 52 * var(--u));
     --inset:calc(16 * var(--u));--box:calc(20 * var(--u));--gap:calc(12 * var(--u));
   }
   .final__scene img {
@@ -1038,7 +1039,7 @@ html:has(.site-dialog[open]) {overflow:hidden}
     --u:min(100vw / 660, 1px);
     --card:min(94vw, 760px);--space:16px;--side:16px;
     --title:calc(24 * var(--u));--body:calc(16 * var(--u));--small:calc(14 * var(--u));
-    --label:12px;--control:44px;--inset:12px;--box:20px;
+    --control:44px;--inset:12px;--box:20px;
   }
   .final__slot {padding-top:76px}
   .consult-host form:not(.survey__form) {
