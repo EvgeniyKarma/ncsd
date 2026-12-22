@@ -1,11 +1,13 @@
 const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
 
-const actionIcon = one('.hero__action .cta__icon');
+// Reuse the two simultaneous arrow tracks of the first screen.
 for (const button of all('[data-action]')) {
-  const icon = actionIcon.cloneNode(true);
-  if (button.matches('.banner .cta--light, .service .cta--light')) icon.querySelector('img').src = './assets/arrow-dark.svg';
-  button.append(icon);
+  for (const arrow of all('.hero__action .cta__icon')) {
+    const copy = arrow.cloneNode(true);
+    if (button.matches('.banner .cta--light, .service .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    button.append(copy);
+  }
 }
 
 // Line masks follow the art-directed breaks at each viewport size.
@@ -289,7 +291,7 @@ const header = one('.header');
 const footerStart = one('#contacts');
 const footer = one('footer');
 // Use the same masked roll as the header, including for social icons.
-function addLabelRoll(link) {
+for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a')) {
   const mask = document.createElement('span');
   const track = document.createElement('span');
   const copy = document.createElement('span');
@@ -303,9 +305,6 @@ function addLabelRoll(link) {
   track.append(copy, duplicate);
   mask.append(track);
   link.append(mask);
-}
-for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a')) {
-  addLabelRoll(link);
 }
 new ResizeObserver(([entry]) => {
   footer.style.setProperty('--footer-height', entry.borderBoxSize[0].blockSize + 'px');
@@ -631,8 +630,3 @@ function initQuiz() {
   });
 }
 initQuiz();
-
-// Install the roll after the consultation and quiz have cloned their buttons.
-for (const label of all('.cta__label, .consultation .cta, .survey__next > span')) {
-  addLabelRoll(label);
-}

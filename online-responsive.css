@@ -28,6 +28,10 @@
   }
   :is(.online,.quiz) .cta--outline {border:0;box-shadow:inset 0 0 0 1px white}
   :is(.online,.quiz) .cta__icon,:is(.online,.quiz) .cta__icon img {width:var(--icon);height:var(--icon)}
+  :is(.online,.quiz) .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
+  :is(.online,.quiz) .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + var(--gap)))}
 }
 
 @media (width < 768px), (width < 1025px) and (min-aspect-ratio:7/5) {

@@ -4,7 +4,7 @@
   --scene-blur:3.125rem;
   --paper:#f7f5f0;
   --blue:#095FD3;
-  --blue-hover:#004CAE;
+  --blue-hover:#074BA8;
   --edge:2.5rem;
   --rule:1px solid #17171735;
   --art:url(assets/family-1086.webp);
@@ -83,12 +83,15 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .controls button {width:4rem;height:4rem;border:1px solid #ffffff80;border-radius:var(--radius);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .controls button {width:4.625rem;border-color:#3b3b3b;overflow:hidden}
 .prev {transform:rotate(180deg)}
-.controls button::before {
+.controls button::before,.controls button::after {
   content:"";grid-area:1/1;width:1.5rem;height:1.5rem;
   background:url(assets/arrow-white.svg) center/contain no-repeat;
   transition:transform .3s var(--ease);
 }
+.controls button::after {transform:translateX(-4rem)}
 .controls button:disabled {opacity:.4;cursor:default}
+.controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(4rem)}
+.controls button:enabled:is(:hover,:focus-visible)::after {transform:translateX(0)}
 @keyframes lift {from {opacity:0;transform:translateY(1.4rem)} to {opacity:1;transform:translateY(0)}}
 @keyframes open-art {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
 .director {--service-time:.6s}
@@ -138,6 +141,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .service__actions {display:flex;gap:1.375rem;margin-top:auto}
 .service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
 .service__actions .cta--light {box-shadow:inset 0 0 0 1px #dedede}
+.service__actions .cta__icon--outgoing {position:static}
 .service__actions .cta--light img {filter:none}
 
 @media (prefers-reduced-motion:no-preference) {
@@ -234,6 +238,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .banner p {width:41.5625rem;font-size:1.125rem;line-height:1.3;letter-spacing:-.02em}
 .banner .actions {display:flex;gap:1.5rem}
 .banner .cta {width:max-content;padding-inline:1.5rem;letter-spacing:-.02em}
+.banner .cta__icon--outgoing {position:static}
 .banner .cta--light img {filter:none}
 .banner .cta--outline {border:1px solid white}
 
@@ -247,6 +252,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .statement .pair {align-items:start;margin:3.125rem 0;gap:5rem}
 .statement p {flex:1}
 .statement .cta {width:max-content;padding-inline:1.5rem;letter-spacing:-.02em}
+.statement .cta__icon--outgoing {position:static}
 
 /* Each track ends at its folder's bottom edge in the completed stack. */
 .facts {
@@ -320,6 +326,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     padding-inline:var(--pad);height:calc(64 * var(--u));font-size:var(--body);gap:calc(16 * var(--u));
   }
   .statement .cta__icon,.statement .cta__icon img {width:var(--icon);height:var(--icon)}
+  .statement .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
+  .statement .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  .statement .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
+  .statement .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + 16 * var(--u)))}
 
   /* The design shows the final stack. Each new folder travels one extra gap. */
   .facts {
@@ -383,8 +393,9 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .reviews__footer {display:flex;justify-content:space-between;margin-top:var(--edge)}
 .reviews .controls {gap:.5rem}
 .reviews .controls button {border-color:#dedede}
-.reviews .controls button::before {background-image:url(assets/arrow-dark.svg)}
+.reviews .controls button::before,.reviews .controls button::after {background-image:url(assets/arrow-dark.svg)}
 .reviews .cta {width:14.25rem;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px #dedede}
+.reviews .cta__icon--outgoing {position:static}
 .reviews__window {overflow:clip;margin-right:calc(-1 * var(--edge))}
 .reviews__track {
   --card-width:35rem;
@@ -469,14 +480,21 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     width:max(44px,var(--button));height:var(--bar);
     padding-right:calc(5 * var(--u));touch-action:manipulation;
   }
-  .reviews .controls button::before {
+  .reviews .controls button::before,.reviews .controls button::after {
     width:calc(24 * var(--u));height:calc(24 * var(--u));
   }
+  .reviews .controls button::after {transform:translateX(-300%)}
+  .reviews .controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
+  .reviews .controls button:enabled:is(:hover,:focus-visible)::after {transform:none}
   .reviews .cta {
     height:var(--bar);width:calc(228 * var(--u));padding-inline:var(--pad);
     font-size:inherit;gap:calc(16 * var(--u));
   }
   .reviews .cta__icon,.reviews .cta__icon img {width:var(--icon);height:var(--icon)}
+  .reviews .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
+  .reviews .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  .reviews .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
+  .reviews .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(40 * var(--u)))}
 }
 @media (width < 768px) {
   .reviews {
@@ -492,6 +510,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .review__name {font-size:calc(20 * var(--u))}
   .reviews .controls::after {height:calc(22 * var(--u))}
   .reviews .cta {width:calc(189 * var(--u));gap:calc(12 * var(--u))}
+  .reviews .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(32 * var(--u)))}
 }
 
 /* Steps */
@@ -596,6 +615,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .blog h2 {line-height:4.9375rem;letter-spacing:-.02em}
 .blog .cta {padding-inline:1.5rem;background:transparent;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px #dedede}
 .blog__header .cta {width:11.3125rem;margin-bottom:1rem}
+.blog .cta__icon--outgoing {position:static}
 .articles {display:grid;grid-template-columns:repeat(3,1fr);gap:3.125rem}
 .articles article {position:relative}
 .articles article+article::before {
@@ -615,7 +635,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .articles h3 {font-size:2rem;line-height:2.375rem;letter-spacing:-.02em;text-wrap:initial}
 .articles p {margin-top:1rem;width:21.75rem;text-wrap:initial}
 .articles .cta {position:absolute;right:0;bottom:.375rem;width:4.625rem;justify-content:center}
+.articles .cta__icon--incoming {left:calc(50% - .75rem)}
 .articles article:is(:hover,:focus-within) .article__cover img {transform:scale(1.045)}
+.articles article:hover .cta__icon--outgoing {transform:translateX(4rem)}
+.articles article:hover .cta__icon--incoming {transform:translateX(0)}
 
 @media (width < 1025px) {
   .blog {
@@ -634,9 +657,12 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .blog h2 {font-size:calc(72 * var(--u));line-height:1.1}
   .blog .cta {height:var(--height);font-size:var(--body);padding:0}
   .blog .cta__icon,.blog .cta__icon img {width:var(--icon);height:var(--icon)}
+  .blog .cta__icon--incoming {transform:translateX(-250%)}
   .blog__header .cta {
     margin:0;width:calc(181 * var(--u));padding-inline:calc(24 * var(--u));gap:calc(16 * var(--u));
   }
+  .blog__header .cta__icon--incoming {left:calc(24 * var(--u))}
+  .blog__header .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(40 * var(--u)))}
   .articles {grid-template-columns:100%;gap:calc(80 * var(--u))}
   .articles article+article::before {
     left:0;top:calc(-40 * var(--u));bottom:auto;width:100%;height:1px;
@@ -650,6 +676,11 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .articles h3 br {display:none}
   .articles p {margin-top:calc(16 * var(--u));width:calc(348 * var(--u))}
   .articles .cta {width:calc(74 * var(--u));bottom:0}
+  .articles .cta__icon--incoming {left:calc(50% - var(--icon) / 2)}
+  .blog .cta:is(:hover,:focus-visible) .cta__icon--outgoing,
+  .articles article:hover .cta__icon--outgoing {transform:translateX(250%)}
+  .blog .cta:is(:hover,:focus-visible) .cta__icon--incoming,
+  .articles article:hover .cta__icon--incoming {transform:none}
 }
 @media (width < 768px) {
   .blog {
@@ -798,7 +829,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   content:"";width:.375rem;height:.75rem;border:solid white;border-width:0 .125rem .125rem 0;
   transform:translateY(-.0625rem) rotate(45deg);
 }
-.consultation .cta {width:100%;justify-content:center}
+.consultation .cta {width:100%;justify-content:center;transition:background-color .25s}
+.consultation .cta:is(:hover,:focus-visible) {background:var(--blue-hover)}
 
 /* The CTA slides over the footer. Tall footers finish in normal flow. */
 main {position:relative;z-index:1;background:var(--paper)}
@@ -970,8 +1002,10 @@ html:has(.site-dialog[open]) {overflow:hidden}
 }
 .survey__actions img {width:1.5rem;height:1.5rem}
 .survey__next {background:var(--blue);color:white}
+.survey__next:hover {background:var(--blue-hover)}
 .survey__back {box-shadow:inset 0 0 0 1px #dedede}
 .survey__back img {transform:scaleX(-1)}
+.survey__back:hover {background:white}
 .survey__error {color:#ff860d;margin-right:auto;font-size:1rem}
 .survey__form {flex:1;width:100%;padding:0;background:transparent}
 .survey__form .survey__actions {margin-top:auto;padding-top:1.5rem}

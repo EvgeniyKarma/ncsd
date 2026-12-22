@@ -26,6 +26,11 @@
 button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles *)) .cta__icon img, .survey__actions button img {
   width:var(--btn-icon);height:var(--btn-icon);flex:none;
 }
+button.cta:where(:not(.articles *)) .cta__icon--outgoing {position:static}
+button.cta:where(:not(.articles *)) .cta__icon--incoming {left:var(--btn-pad);transform:translateX(-300%)}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(300%)}
+button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--btn-icon) + var(--btn-gap)))}
 .header .cta--compact {
   --btn-height:48px;--btn-pad:16px;--btn-gap:8px;
 }
@@ -42,6 +47,9 @@ button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles 
   .header {--bar:64px}
   .header .menu-toggle {font-size:var(--btn-text);padding-inline:var(--btn-pad);gap:var(--btn-gap);border-radius:8px}
   .header .menu-toggle__icon {width:var(--btn-icon);height:var(--btn-icon)}
+  .header .cta:is(:hover,:focus-visible) .cta__label,
+  .hero__action .cta:is(:hover,:focus-visible) .cta__label,
+  .hero__action .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:none}
 }
 @media (width < 768px) {
   .header {--bar:48px}
@@ -53,7 +61,10 @@ button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles 
 :is(.reviews,.pressure) .controls button {
   width:var(--stepper-width);height:var(--btn-height);padding:0 5px 0 0;
 }
-:is(.reviews,.pressure) .controls button::before {width:var(--btn-icon);height:var(--btn-icon)}
+:is(.reviews,.pressure) .controls button::before,
+:is(.reviews,.pressure) .controls button::after {width:var(--btn-icon);height:var(--btn-icon)}
+.controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
+.controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 
 .consult-host .consultation .cta {align-self:center;letter-spacing:-.02em}
 .consult-host form button[type=submit] {width:100%;justify-content:center}
@@ -101,35 +112,10 @@ button.cta:where(:not(.articles *)) .cta__icon, button.cta:where(:not(.articles 
     width:100%;justify-content:center;white-space:normal;line-height:1.2;
   }
   .service__actions button.cta .cta__label {text-wrap:balance;min-width:0}
-}
-
-/* Roll the label inside its mask while the arrow stays in place. */
-@media (hover:hover) {
-  :is(button.cta, .survey__actions button, .controls button):enabled {
-    background-image:linear-gradient(var(--blue-hover),var(--blue-hover));
-    background-repeat:no-repeat;
-    background-position:bottom;
-    background-origin:border-box;
-    background-size:100% 0%;
-    transition:background-size .3s ease-in, color .3s ease-in;
+  .service__actions button.cta .cta__icon--incoming {
+    position:static;order:-1;margin-right:calc(-1 * (var(--btn-icon) + var(--btn-gap)));
+    transform:translateX(-50vw);
   }
-  /* The entire previous button is rotated, including its background. */
-  .controls button.prev:enabled {background-position:top}
-  :is(button.cta, .survey__actions button, .controls button):enabled:hover,
-  .articles article:hover button.cta:enabled {
-    background-size:100% 100%;
-    border-color:transparent;
-    box-shadow:none;
-    color:white;
-  }
-  :is(button.cta, .survey__actions button):enabled:hover .nav__track {
-    transform:translateY(calc(-100% - var(--roll-gap)));
-  }
-  .cta--light .cta__icon, .survey__back img, .reviews .controls button::before {
-    transition:filter .3s ease-in;
-  }
-  .cta--light:enabled:hover .cta__icon, .articles article:hover .cta__icon,
-  .survey__back:enabled:hover img, .reviews .controls button:enabled:hover::before {
-    filter:brightness(0) invert(1);
-  }
+  .service__actions button.cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  .service__actions button.cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(50vw)}
 }
