@@ -123,10 +123,9 @@ const catalog = one('.catalog');
 const slots = all('.service-slot');
 const serviceCards = all('.service');
 
-const tabletStack = matchMedia('(768px <= width < 1025px)');
-const serviceMotion = matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
+const serviceMotion = matchMedia('(min-width: 1025px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
 
-// Use the slot in normal flow so even a covered card scrolls back to center.
+// Center a desktop service when its title is selected.
 for (const slot of slots) {
   slot.querySelector('h3 a').addEventListener('click', event => {
     if (!serviceMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -146,21 +145,10 @@ function updateServices() {
 
   const height = serviceCards[0].getBoundingClientRect().height;
   const center = (innerHeight - height) / 2;
-  const stack = tabletStack.matches;
-  const strip = stack ? parseFloat(getComputedStyle(serviceCards[0].querySelector('h3 a'), '::after').height) : 0;
-  const distances = slots.map(slot => slot.getBoundingClientRect().top - center);
   const maxShift = height * .12;
-
-  // Push earlier cards up only as the incoming card reaches their title strip.
-  let lift = 0;
-  for (let i = serviceCards.length - 1; i >= 0; i--) {
-    const distance = Math.max(0, distances[i]);
-    const card = serviceCards[i];
+  for (const card of serviceCards) {
+    const distance = Math.max(0, card.getBoundingClientRect().top - center);
     card.style.setProperty('--parallax', -Math.min(maxShift, distance * .09) + 'px');
-    if (stack) {
-      card.style.setProperty('--stack-shift', -lift + 'px');
-      lift += Math.max(0, strip - distance);
-    }
   }
 }
 

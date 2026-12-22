@@ -80,7 +80,7 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 @media (width < 768px) {
   .online .actions {gap:12px}
 }
-@media (768px <= width < 1240px) {
+@media (1025px <= width < 1240px) {
   .service__actions {
     --btn-height:48px;--btn-text:15px;--btn-icon:18px;
     --btn-gap:8px;gap:12px;
@@ -104,6 +104,15 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 @media (width < 440px) {
   .header .brand {--u:min(100vw / 440, (100vw - 136px) / 299);--inset:calc(16 * var(--u))}
 }
-@media (768px <= width < 940px) {
-  .service h3 {margin-bottom:3rem}
+@media (width < 1025px) {
+  .service__actions button.cta {
+    width:100%;justify-content:center;white-space:normal;line-height:1.2;
+  }
+  .service__actions button.cta .cta__label {text-wrap:balance;min-width:0}
+  .service__actions button.cta .cta__icon--incoming {
+    position:static;order:-1;margin-right:calc(-1 * (var(--btn-icon) + var(--btn-gap)));
+    transform:translateX(-50vw);
+  }
+  .service__actions button.cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
+  .service__actions button.cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(50vw)}
 }

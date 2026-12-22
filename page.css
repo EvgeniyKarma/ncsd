@@ -104,14 +104,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   /* Keep the centered card clear of the fixed menu in short desktop windows. */
   --card:clamp(30rem, 100dvh - 12rem, 40.5rem);
   --strip:4.375rem;
-  --pin:calc((100dvh - var(--card)) / 2);
-  --stride:calc(100dvh - var(--pin));
   padding-block:15.625rem;font-weight:400;
   scroll-margin-top:calc(-1 * var(--header-clearance));
-}
-/* Temporarily exclude the service stack while testing mobile scroll. */
-@media (width < 768px) {
-  .services {display:none}
 }
 .services .pair {display:grid;grid-template-columns:1fr 35rem;align-items:start}
 .services h2 {line-height:1.1;letter-spacing:-.02em;text-wrap:initial}
@@ -123,9 +117,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   display:flex;justify-content:space-between;position:relative;
   height:var(--card);padding:1.5rem;background:white;border-radius:var(--radius);
 }
-.service-slot {margin-top:7.5rem;scroll-margin-top:1.5rem}
+.service-slot {margin-top:2.5rem;scroll-margin-top:1.5rem}
 .services__heading+.service-slot {margin-top:4.375rem}
-.service-slot+.service-slot .service {box-shadow:0 -1.25rem 3.125rem #1717171a}
 .service__photo {position:relative;overflow:hidden;width:37.5rem;border-radius:.25rem}
 .service__photo::before {
   content:"";position:absolute;inset:0 0 auto;height:50rem;
@@ -156,20 +149,65 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .services h2.revealed+p {animation:lift .7s ease-out .12s both}
 
 }
-@media (768px <= width < 1025px) and (prefers-reduced-motion:no-preference) and (max-aspect-ratio:20/7) {
-  /* The heading scrolls normally. The next slot reaches the bottom edge
-     exactly when the current card reaches the center of the viewport. */
-  .catalog {display:grid;row-gap:4.375rem;isolation:isolate}
-  .catalog .service-slot {
-    grid-area:2/1;pointer-events:none;
-    margin-top:calc(var(--index) * var(--stride));
-    min-height:var(--stride);
-    scroll-margin-top:calc(var(--pin) - var(--header-clearance));
+@media (width < 1025px) {
+  .services {
+    --u:calc(100vw / 1024);
+    --edge:calc(40 * var(--u));
+    --radius:calc(8 * var(--u));
+    --inset:calc(24 * var(--u));
+    --body:calc(18 * var(--u));
+    padding-block:calc(180 * var(--u));
   }
-  .service {
-    position:sticky;top:var(--pin);pointer-events:auto;
-    transform:translateY(var(--stack-shift,0px));
+  .services .pair {grid-template-columns:100%;gap:calc(50 * var(--u))}
+  .services h2 {font-size:calc(72 * var(--u));line-height:calc(79 * var(--u))}
+  .services .pair p {margin:0;width:calc(432 * var(--u))}
+  .services .pair br {display:none}
+  .services p,.service h3 {font-size:var(--body);line-height:calc(23 * var(--u))}
+  .service-slot {margin-top:calc(40 * var(--u))}
+  .services__heading+.service-slot {margin-top:calc(80 * var(--u))}
+  .service {flex-direction:column;height:auto;padding:var(--inset)}
+  .service__copy {display:contents}
+  .service h3 {order:-1;margin-bottom:var(--inset)}
+  .service h3 a {gap:calc(24 * var(--u))}
+  .service h3 a::before {width:calc(12 * var(--u));height:calc(12 * var(--u));border-radius:calc(2 * var(--u))}
+  .service h3 a::after {display:none}
+  .service__photo {
+    width:100%;aspect-ratio:896/600;border-radius:calc(4 * var(--u));
+    background:var(--art) center var(--crop) / cover no-repeat;
   }
+  .service__photo::before {content:none}
+  #service1 {--crop:43.6%}
+  #service2 {--crop:10.3%}
+  #service3 {--crop:18%}
+  #service4 {--crop:8.3%}
+  #service5 {--crop:9.6%}
+  #service6 {--crop:25.1%}
+  .service .service__lead {margin-block:calc(40 * var(--u));font-size:calc(32 * var(--u));line-height:calc(38 * var(--u))}
+  .service__lead+p {width:calc(560 * var(--u))}
+  .service__actions {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-top:calc(40 * var(--u));gap:calc(22 * var(--u));
+  }
+}
+@media (width < 768px) {
+  .services {
+    --u:calc(100vw / 440);
+    --edge:calc(16 * var(--u));--inset:var(--edge);--body:var(--edge);
+    padding-block:calc(100 * var(--u));
+  }
+  .services .pair {gap:calc(24 * var(--u))}
+  .services h2 {font-size:calc(32 * var(--u));line-height:calc(38 * var(--u))}
+  .services p,.service h3 {line-height:calc(21 * var(--u))}
+  .services .pair p,.service__lead+p {width:100%}
+  .services__heading+.service-slot {margin-top:calc(40 * var(--u))}
+  .service__photo {aspect-ratio:1}
+  #service1 {--crop:65%}
+  #service2 {--crop:8%}
+  #service3 {--crop:24%}
+  #service4,#service5,#service6 {--crop:0%}
+  .service .service__lead {font-size:calc(24 * var(--u));line-height:calc(29 * var(--u));margin-bottom:calc(24 * var(--u))}
+  .service__actions .cta--light {--btn-height:58px}
+  .service__actions {grid-template-columns:100%;gap:12px;--btn-height:56px;--btn-icon:24px}
 }
 
 /* Online consultation and quiz */
@@ -466,7 +504,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     --play:calc(52 * var(--u));--play-x:calc(12 * var(--u));--play-y:var(--play-x);
     padding-block:calc(100 * var(--u));font-size:calc(16 * var(--u));
   }
-  .reviews h2 {margin-block:calc(40 * var(--u));font-size:calc(32 * var(--u));line-height:1.2}
+  .reviews h2 {margin-block:calc(40 * var(--u));font-size:calc(32 * var(--u));line-height:calc(38 * var(--u));line-height:1.2}
   .reviews__track {--card-width:calc(360 * var(--u))}
   .review__cover::after {height:calc(150 * var(--u))}
   .review__name {font-size:calc(20 * var(--u))}
