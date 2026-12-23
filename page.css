@@ -243,7 +243,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .banner .cta {width:max-content;padding-inline:1.5rem;letter-spacing:-.02em}
 .banner .cta__icon--outgoing {position:static}
 .banner .cta--light img {filter:none}
-.banner .cta--outline {border:1px solid white}
+.online .cta--outline {border:1px solid #ffffff33}
 
 /* About */
 .about {display:grid;gap:10rem;padding-block:15.625rem;font-weight:400}
