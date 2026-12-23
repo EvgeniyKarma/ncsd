@@ -140,7 +140,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .service__lead+p {width:35rem}
 .service__actions {display:flex;justify-content:space-between;gap:1.375rem;margin-top:auto}
 .service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
-.service__actions .cta--details {--btn-gap:8px;background:transparent;color:var(--blue)}
+.cta--details {background:transparent;color:var(--blue)}
+.service__actions .cta--details {--btn-gap:8px}
 .service__actions .cta__icon--outgoing {position:static}
 
 @media (prefers-reduced-motion:no-preference) {
@@ -249,33 +250,19 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .statement h2 {line-height:4.9375rem;letter-spacing:-.024em}
 .statement .pair {align-items:start;margin:3.125rem 0;gap:5rem}
 .statement p {flex:1}
-.statement .cta {width:max-content;padding-inline:1.5rem;letter-spacing:-.02em}
-.statement .cta__icon--outgoing {position:static}
-
-/* Each track ends at its folder's bottom edge in the completed stack. */
-.facts {
-  --step:25rem;
-  --overlap-step:10rem;
-  --stack-height:calc(20rem + 3 * var(--overlap-step));
-  --stop:max(var(--header-clearance), calc(50dvh - var(--stack-height) / 2));
-  display:grid;grid-template-rows:100%;isolation:isolate;
-  height:calc(20rem + 3 * var(--step));
-}
-.folder-track {
-  grid-area:1/1;width:35rem;
-  margin-left:calc(var(--i) * 26.625rem);
-  margin-top:calc(var(--i) * var(--step));
-  margin-bottom:calc((3 - var(--i)) * var(--overlap-step));
-}
-.folder {
-  position:sticky;top:calc(var(--stop) + var(--i) * var(--overlap-step));
-  display:flex;flex-direction:column-reverse;gap:.625rem;
-  height:20rem;padding:1.5rem;background:url(assets/folder.svg?v=3) center/100% 100% no-repeat;
-}
+.statement .cta {--btn-pad:0px;letter-spacing:-.02em}
+.facts {display:grid}
+.folder {display:flex;flex-direction:column-reverse;gap:.625rem}
 .folder dd {font-size:7.5rem;line-height:.9;letter-spacing:-.08em;white-space:nowrap}
-@media (prefers-reduced-motion:reduce) {
-  .facts {--step:var(--overlap-step)}
-  .folder {position:relative;top:auto}
+@media (width >= 1025px) {
+  .facts {grid-template-columns:repeat(3,minmax(0,1fr));gap:10rem 5rem}
+  .folder-track:nth-child(3) {grid-column:2}
+  .folder-track::before {content:"";display:block;height:1px;background:#dedede;transform-origin:left}
+  .folder {padding-top:1.5rem}
+}
+@media (width >= 1025px) and (prefers-reduced-motion:no-preference) {
+  .folder-track.ready::before {transform:scaleX(0);transition:transform .8s var(--ease)}
+  .folder-track.ready.revealed::before {transform:scaleX(1)}
 }
 
 .director img {width:100%;height:46.6875rem;object-fit:cover;object-position:top;border-radius:.5rem}
@@ -320,17 +307,11 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .statement>span::before {width:calc(12 * var(--u));height:calc(12 * var(--u));border-radius:calc(2 * var(--u))}
   .statement h2 {font-size:calc(72 * var(--u));line-height:1.1;letter-spacing:-.02em}
   .statement .pair {margin:calc(50 * var(--u)) 0;gap:calc(80 * var(--u))}
-  .statement .cta {
-    padding-inline:var(--pad);height:calc(64 * var(--u));font-size:var(--body);gap:calc(16 * var(--u));
-  }
-  .statement .cta__icon,.statement .cta__icon img {width:var(--icon);height:var(--icon)}
-  .statement .cta__icon--incoming {left:var(--pad);transform:translateX(-250%)}
-  .statement .cta:is(:hover,:focus-visible) .cta__icon--incoming {transform:none}
-  .statement .cta:is(:hover,:focus-visible) .cta__icon--outgoing {transform:translateX(250%)}
-  .statement .cta:is(:hover,:focus-visible) .cta__label {transform:translateX(calc(var(--icon) + 16 * var(--u)))}
+  .statement .cta {--btn-gap:8px}
 
   /* The design shows the final stack. Each new folder travels one extra gap. */
   .facts {
+    grid-template-rows:100%;isolation:isolate;
     --folder-height:calc(320 * var(--u));
     --overlap-step:calc(160 * var(--u));
     --middle-gap:calc(160 * var(--u));
@@ -340,6 +321,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     height:calc(var(--stack-height) + 3 * var(--travel));
   }
   .folder-track {
+    grid-area:1/1;
     --final:calc(var(--i) * var(--overlap-step) + var(--offset, 0px));
     width:calc(560 * var(--u));margin-left:0;
     margin-top:calc(var(--final) + var(--i) * var(--travel));
@@ -348,7 +330,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .folder-track:nth-child(even) {justify-self:end}
   .folder-track:nth-child(n+3) {--offset:var(--middle-gap)}
   .folder {
-    top:calc(var(--stop) + var(--final));
+    position:sticky;top:calc(var(--stop) + var(--final));
+    background:url(assets/folder.svg?v=3) center/100% 100% no-repeat;
     height:var(--folder-height);padding:var(--pad);gap:calc(10 * var(--u));
   }
   .folder dd {font-size:calc(120 * var(--u))}
@@ -364,7 +347,6 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   }
   .statement h2 {font-size:calc(32 * var(--u));line-height:1.2}
   .statement .pair {display:grid;gap:calc(24 * var(--u));margin:calc(24 * var(--u)) 0 var(--gap)}
-  .statement .cta {height:max(44px, 52 * var(--u))}
   .facts {
     --folder-height:calc(233 * var(--u));
     --overlap-step:calc(180 * var(--u));
@@ -381,7 +363,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 }
 @media (width < 1025px) and (prefers-reduced-motion:reduce) {
   .facts {--travel:0px}
-  .folder {top:auto}
+  .folder {position:relative;top:auto}
 }
 
 /* Video reviews */

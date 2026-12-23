@@ -47,14 +47,8 @@ main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-heigh
 .about {gap:7.5rem}
 .statement,.director {grid-template-columns:26.25rem 55rem;gap:3.75rem}
 .statement .pair {margin:2.5rem 0;gap:2.5rem}
-.facts {
-  --folder:16.42857rem;--step:calc(var(--folder) + 3.75rem);--overlap-step:8.214285rem;
-  --stack-height:calc(var(--folder) + 3 * var(--overlap-step));
-  height:calc(var(--folder) + 3 * var(--step));
-}
-.folder-track {width:28.75rem;margin-left:calc(var(--i) * 18.60417rem)}
-.folder {height:var(--folder)}
-.folder dd {font-size:5rem}
+.facts {grid-template-columns:26.25rem 1fr 1fr;gap:7.5rem 3.75rem}
+.folder dd {font-size:5.625rem}
 .director img {height:35rem}
 .director figcaption {min-height:35.125rem}
 .director blockquote {width:100%;font-size:3.125rem}
