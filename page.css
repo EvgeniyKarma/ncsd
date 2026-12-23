@@ -250,7 +250,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .statement h2 {line-height:4.9375rem;letter-spacing:-.024em}
 .statement .pair {align-items:start;margin:3.125rem 0;gap:5rem}
 .statement p {flex:1}
-.statement .cta {--btn-pad:0px;letter-spacing:-.02em}
+.statement .cta {min-width:286px;border:1px solid #dedede;background:transparent;letter-spacing:-.02em}
+.statement .cta img {filter:none}
 .facts {display:grid}
 .folder {display:flex;flex-direction:column-reverse;gap:.625rem}
 .folder dd {font-size:7.5rem;line-height:.9;letter-spacing:-.08em;white-space:nowrap}
@@ -307,7 +308,6 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .statement>span::before {width:calc(12 * var(--u));height:calc(12 * var(--u));border-radius:calc(2 * var(--u))}
   .statement h2 {font-size:calc(72 * var(--u));line-height:1.1;letter-spacing:-.02em}
   .statement .pair {margin:calc(50 * var(--u)) 0;gap:calc(80 * var(--u))}
-  .statement .cta {--btn-gap:8px}
 
   /* The design shows the final stack. Each new folder travels one extra gap. */
   .facts {
@@ -345,6 +345,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
     --space:calc(100 * var(--u));--gap:calc(40 * var(--u));
     --body:calc(16 * var(--u));--pad:var(--edge);--icon:calc(20 * var(--u));
   }
+  .statement .cta {min-width:240px;--btn-height:54px}
   .statement h2 {font-size:calc(32 * var(--u));line-height:1.2}
   .statement .pair {display:grid;gap:calc(24 * var(--u));margin:calc(24 * var(--u)) 0 var(--gap)}
   .facts {
