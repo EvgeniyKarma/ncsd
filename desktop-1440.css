@@ -52,10 +52,7 @@ main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-heigh
 .director img {height:35rem}
 .director figcaption {min-height:35.125rem}
 .director blockquote {width:100%;font-size:3.125rem}
-.reviews h2 {margin-bottom:3.75rem}
-.reviews__track {
-  transform:translateX(max(85rem - 100%, var(--slide,0) * (-1 * var(--card-width) - var(--gap))));
-}
+.reviews {--card-width:20rem;--card-height:26.6875rem;--play:3rem;--fade:10rem}
 
 .steps {padding-block:12.5rem}
 .steps h2 {margin-bottom:6.25rem}

@@ -9,7 +9,7 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=10">
-  <link rel="stylesheet" href="./page.css?v=71">
+  <link rel="stylesheet" href="./page.css?v=72">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
@@ -122,8 +122,8 @@
   <link rel="stylesheet" href="./online-responsive.css?v=2">
   <link rel="stylesheet" href="./hero-responsive.css?v=3">
   <link rel="stylesheet" href="./controls.css?v=9">
-  <link rel="stylesheet" href="./desktop-1440.css?v=2" media="(1025px <= width < 1680px)">
-  <script src="./page.js?v=59" defer></script>
+  <link rel="stylesheet" href="./desktop-1440.css?v=3" media="(1025px <= width < 1680px)">
+  <script src="./page.js?v=60" defer></script>
   <script src="./service-menu.js?v=3" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -393,10 +393,19 @@
   </section>
   <section class="reviews pad" id="reviews" aria-labelledby="reviews-title">
     <span class="reviews__label">Отзывы клиентов</span>
-    <h2 id="reviews-title" data-compact-breaks="4">
-      <span class="heading-line" style="--row:0"><span>Они изменили свою жизнь —</span></span>
-      <span class="heading-line" style="--row:1"><span>сможете и вы</span></span>
-    </h2>
+    <div class="reviews__header">
+      <h2 id="reviews-title" data-compact-breaks="3" data-mobile-breaks="4">
+        <span class="heading-line" style="--row:0"><span>Они изменили свою жизнь —</span></span>
+        <span class="heading-line" style="--row:1"><span>сможете и вы</span></span>
+      </h2>
+      <div class="reviews__actions">
+        <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Больше отзывов</span></button>
+        <div class="controls">
+          <button type="button" class="prev" disabled aria-label="Предыдущий отзыв"></button>
+          <button type="button" class="next" aria-label="Следующий отзыв"></button>
+        </div>
+      </div>
+    </div>
     <div class="reviews__window">
       <div class="reviews__track">
         <div class="review">
@@ -404,7 +413,7 @@
             <span class="review__cover"><img src="./assets/reviews/1.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Алексей</span>
-              <span class="review__debt">Сумма списанного долга <span>1,8 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>1,8 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Алексей" src="./assets/reviews/1.mp4"></video>
@@ -414,7 +423,7 @@
             <span class="review__cover"><img src="./assets/reviews/2.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Татьяна</span>
-              <span class="review__debt">Сумма списанного долга <span>2 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>2 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Татьяна" src="./assets/reviews/2.mp4"></video>
@@ -424,7 +433,7 @@
             <span class="review__cover"><img src="./assets/reviews/3.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Ксения</span>
-              <span class="review__debt">Сумма списанного долга <span>1,5 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>1,5 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Ксения" src="./assets/reviews/3.mp4"></video>
@@ -434,7 +443,7 @@
             <span class="review__cover"><img src="./assets/reviews/4.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Ольга</span>
-              <span class="review__debt">Сумма списанного долга <span>3,6 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>3,6 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Ольга" src="./assets/reviews/4.mp4"></video>
@@ -444,7 +453,7 @@
             <span class="review__cover"><img src="./assets/reviews/5.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Наталья</span>
-              <span class="review__debt">Сумма списанного долга <span>1 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>1 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Наталья" src="./assets/reviews/5.mp4"></video>
@@ -454,21 +463,14 @@
             <span class="review__cover"><img src="./assets/reviews/6.webp" loading="lazy" alt="" width="1086" height="1448"></span>
             <span class="review__caption">
               <span class="review__name">Юлия</span>
-              <span class="review__debt">Сумма списанного долга <span>2,6 млн. руб.</span></span>
+              <span class="review__debt">Списано <span>2,6 млн. руб.</span></span>
             </span>
           </button>
           <video hidden controls playsinline preload="none" aria-label="Видеоотзыв — Юлия" src="./assets/reviews/6.mp4"></video>
         </div>
       </div>
     </div>
-    <div class="reviews__scale" role="progressbar" aria-label="Позиция в отзывах" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"></div>
-    <div class="reviews__footer">
-      <div class="controls">
-        <button type="button" class="prev" disabled aria-label="Предыдущий отзыв"></button>
-        <button type="button" class="next" aria-label="Следующий отзыв"></button>
-      </div>
-      <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Больше отзывов</span></button>
-    </div>
+    <div class="reviews__scale" role="progressbar" aria-label="Позиция в отзывах" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"></div>
   </section>
   <section class="banner quiz" id="quiz" aria-labelledby="quiz-title">
     <img class="banner__photo" src="./assets/quiz-2050.webp"

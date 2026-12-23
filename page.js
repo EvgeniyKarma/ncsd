@@ -198,6 +198,7 @@ function initReviews() {
   const prev = one('.reviews .prev');
   const next = one('.reviews .next');
   const compact = matchMedia('(width < 1025px)');
+  const phone = matchMedia('(width < 768px)');
   let visible;
   let last;
   let activeVideo;
@@ -250,13 +251,13 @@ function initReviews() {
   prev.onclick = () => { closeVideo(); showSlide(index - 1); };
   next.onclick = () => { closeVideo(); showSlide(index + 1); };
   function layout() {
-    visible = compact.matches ? 1 : smallDesktop.matches ? 2 : 3;
+    visible = phone.matches ? 1 : compact.matches ? 2 : 4;
     last = cards.length - visible;
     scale.setAttribute('aria-valuemax', last + 1);
     showSlide(activeVideo ? cards.indexOf(activeVideo.parentElement) : index);
   }
   compact.addEventListener('change', layout);
-  smallDesktop.addEventListener('change', layout);
+  phone.addEventListener('change', layout);
   layout();
 
   // Only handle horizontal swipes on covers, leaving native video controls alone.
