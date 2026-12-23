@@ -138,11 +138,14 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .service h3 a:is(:hover,:focus-visible) {color:var(--blue)}
 .service .service__lead {font-weight:500;font-size:2rem;line-height:1.2;margin-bottom:2.5rem}
 .service__lead+p {width:35rem}
-.service__actions {display:flex;justify-content:space-between;gap:1.375rem;margin-top:auto}
+.service__actions {display:flex;gap:16px;margin-top:auto}
 .service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
-.cta--details {background:transparent;color:var(--blue)}
-.service__actions .cta--details {--btn-gap:8px}
+.service__actions .cta--light,.statement .cta {border:1px solid #dedede;background:transparent}
+.service__actions .cta--light img,.statement .cta img {filter:none}
 .service__actions .cta__icon--outgoing {position:static}
+@media (width >= 1240px) {
+  .service__actions .cta--light {min-width:185px}
+}
 
 @media (prefers-reduced-motion:no-preference) {
   .services h2.ready+p {opacity:0}
@@ -185,8 +188,8 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .service .service__lead {margin-block:calc(40 * var(--u));font-size:calc(32 * var(--u));line-height:calc(38 * var(--u))}
   .service__lead+p {width:calc(560 * var(--u))}
   .service__actions {
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    margin-top:calc(40 * var(--u));gap:calc(22 * var(--u));
+    display:grid;grid-template-columns:calc(50% - 9px) 1fr;
+    margin-top:calc(40 * var(--u));
   }
 }
 @media (width < 768px) {
@@ -206,6 +209,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   #service3 {--crop:24%}
   #service4,#service5,#service6 {--crop:0%}
   .service .service__lead {font-size:calc(24 * var(--u));line-height:calc(29 * var(--u));margin-bottom:calc(24 * var(--u))}
+  .service__actions .cta--light {--btn-height:58px}
   .service__actions {grid-template-columns:100%;gap:12px;--btn-height:56px;--btn-icon:24px}
 }
 
@@ -250,8 +254,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .statement h2 {line-height:4.9375rem;letter-spacing:-.024em}
 .statement .pair {align-items:start;margin:3.125rem 0;gap:5rem}
 .statement p {flex:1}
-.statement .cta {min-width:286px;border:1px solid #dedede;background:transparent;letter-spacing:-.02em}
-.statement .cta img {filter:none}
+.statement .cta {min-width:286px;letter-spacing:-.02em}
 .facts {display:grid}
 .folder {display:flex;flex-direction:column-reverse;gap:.625rem}
 .folder dd {font-size:7.5rem;line-height:.9;letter-spacing:-.08em;white-space:nowrap}

@@ -93,7 +93,7 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 @media (1025px <= width < 1240px) {
   .service__actions {
     --btn-height:48px;--btn-text:15px;--btn-icon:18px;
-    --btn-gap:8px;gap:12px;
+    --btn-gap:8px;
   }
 }
 @media (width < 768px) {
