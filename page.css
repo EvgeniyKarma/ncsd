@@ -138,11 +138,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .service h3 a:is(:hover,:focus-visible) {color:var(--blue)}
 .service .service__lead {font-weight:500;font-size:2rem;line-height:1.2;margin-bottom:2.5rem}
 .service__lead+p {width:35rem}
-.service__actions {display:flex;gap:1.375rem;margin-top:auto}
+.service__actions {display:flex;justify-content:space-between;gap:1.375rem;margin-top:auto}
 .service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
-.service__actions .cta--light {box-shadow:inset 0 0 0 1px #dedede}
+.service__actions .cta--details {--btn-gap:8px;background:transparent;color:var(--blue)}
 .service__actions .cta__icon--outgoing {position:static}
-.service__actions .cta--light img {filter:none}
 
 @media (prefers-reduced-motion:no-preference) {
   .services h2.ready+p {opacity:0}
@@ -206,7 +205,6 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   #service3 {--crop:24%}
   #service4,#service5,#service6 {--crop:0%}
   .service .service__lead {font-size:calc(24 * var(--u));line-height:calc(29 * var(--u));margin-bottom:calc(24 * var(--u))}
-  .service__actions .cta--light {--btn-height:58px}
   .service__actions {grid-template-columns:100%;gap:12px;--btn-height:56px;--btn-icon:24px}
 }
 
