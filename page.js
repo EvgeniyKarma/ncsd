@@ -5,7 +5,7 @@ const one = selector => document.querySelector(selector);
 for (const button of all('[data-action]')) {
   for (const arrow of all('.hero__action .cta__icon')) {
     const copy = arrow.cloneNode(true);
-    if (button.matches(':is(.banner,.statement,.service__actions) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    if (button.matches(':is(.banner,.statement,.service__actions,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
     button.append(copy);
   }
 }

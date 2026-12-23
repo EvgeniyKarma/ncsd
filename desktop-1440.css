@@ -65,18 +65,16 @@ main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-heigh
 @media (prefers-reduced-motion:no-preference) {
   .steps.ready .steps__stage {top:calc(50dvh - 17.71875rem)}
 }
-.blog__header {margin-block:2.3125rem 3.75rem}
-.blog__header .cta {margin-bottom:0}
-.articles {gap:5rem}
-.articles article+article::before {left:-2.5rem;bottom:0}
+.blog__header {margin-top:2.3125rem}
+.article__cover {margin-bottom:1.25rem}
+.articles h3 br {display:none}
 .articles h3 {font-size:1.5rem;line-height:1.8125rem;width:20rem}
 .articles p {margin-top:.75rem;width:20rem}
 .articles .cta {width:3.375rem;height:3.375rem;bottom:0;padding:0}
 .articles .cta__icon,.articles .cta__icon img {width:1.25rem;height:1.25rem}
 .articles .cta__icon--incoming {left:calc(50% - .625rem)}
-.articles article:first-child .article__cover img {width:28.625rem}
-.articles article:nth-child(2) .article__cover img {top:-3.875rem}
-.articles article:nth-child(3) .article__cover img {top:-6.25rem}
+.articles article:first-child .article__cover img {left:-2.375rem;width:28.625rem}
+.articles article:nth-child(2) .article__cover img {top:-3.9375rem}
 .answer p {width:37.5rem}
 .final .consultation {width:38.75rem}
 .final .consultation h2 {font-size:2.25rem;line-height:2.5rem}
