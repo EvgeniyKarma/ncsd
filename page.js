@@ -320,6 +320,26 @@ footer.addEventListener('focusin', event => {
   }
 });
 
+// Track distance from the last turning point, ignoring elastic overscroll.
+const menuToggle = header.querySelector('.menu-toggle');
+let lastY = 0;
+let turningY = 0;
+let goingDown = false;
+function updateHeader() {
+  const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+  if (y !== lastY && (y > lastY) !== goingDown) {
+    turningY = lastY;
+    goingDown = y > lastY;
+  }
+  lastY = y;
+  if (y <= 8 || menuToggle.getAttribute('aria-expanded') === 'true') {
+    turningY = y;
+    header.classList.remove('is-hidden');
+  } else if (Math.abs(y - turningY) >= 8) {
+    header.classList.toggle('is-hidden', goingDown);
+  }
+}
+
 function updateConsultation() {
   const {top, height} = finalSlot.getBoundingClientRect();
   const viewport = finalScene.clientHeight;
@@ -344,6 +364,7 @@ function updateScroll() {
     family.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
     previousOffset = offset;
   }
+  updateHeader();
   updateConsultation();
   updateBannerPhotos();
   updateServices();

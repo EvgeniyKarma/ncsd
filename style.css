@@ -31,7 +31,9 @@ html{--header-clearance:7rem;scroll-padding-top:var(--header-clearance)}
   font-weight:400;pointer-events:none;
   transition:transform .5s var(--ease)
 }
-.header[inert]{transform:translateY(calc(-100% - 1.5rem - 1px))}
+.header[inert],.header.is-hidden:not(:has(:focus-visible)){
+  transform:translateY(calc(-100% - var(--inset, 1.5rem) - 1px))
+}
 .header>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:1.25rem;height:4rem;padding:.5rem 1.25rem;background:#fff;color:var(--ink);border-radius:var(--radius)}
 .brand__name{display:flex;align-items:center;gap:.625rem;font-size:2rem;line-height:1;letter-spacing:-.03em;white-space:nowrap}
