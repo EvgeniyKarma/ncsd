@@ -2,10 +2,10 @@ const all = selector => [...document.querySelectorAll(selector)];
 const one = selector => document.querySelector(selector);
 
 // Reuse the two simultaneous arrow tracks of the first screen.
-for (const button of all('[data-action]')) {
+for (const button of all('.cta[data-action]')) {
   for (const arrow of all('.hero__action .cta__icon')) {
     const copy = arrow.cloneNode(true);
-    if (button.matches(':is(.banner,.statement,.service__actions,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    if (button.matches(':is(.banner,.statement,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
     button.append(copy);
   }
 }
@@ -326,7 +326,7 @@ const header = one('.header');
 const footerStart = one('#contacts');
 const footer = one('footer');
 // Use the same masked roll as the header, including for social icons.
-for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a')) {
+for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a, .service__more')) {
   const mask = document.createElement('span');
   const track = document.createElement('span');
   const copy = document.createElement('span');
