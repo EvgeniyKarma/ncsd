@@ -146,12 +146,13 @@ function updateServices() {
   const bounds = catalog.getBoundingClientRect();
   if (bounds.top > innerHeight || bounds.bottom < 0) return;
   const compact = innerWidth < 1025;
+  const photoTravel = innerWidth < 768 ? .0432 : .1008;
   const targets = compact ? servicePhotos : serviceCards;
   const rects = targets.map(target => target.getBoundingClientRect());
   rects.forEach(({top, height}, i) => {
     if (top > innerHeight || top < -height) return;
     const distance = Math.max(0, top - (innerHeight - height) / 2);
-    const shift = compact ? height * .1008 * distance * 2 / (innerHeight + height)
+    const shift = compact ? height * photoTravel * distance * 2 / (innerHeight + height)
       : Math.min(height * .12, distance * .09);
     serviceCards[i].style.setProperty('--parallax', -shift + 'px');
   });

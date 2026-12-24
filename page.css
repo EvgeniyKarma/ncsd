@@ -208,11 +208,13 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .services .pair p,.service__lead+p {width:100%}
   .services__heading+.service-slot {margin-top:calc(40 * var(--u))}
   .service__photo {aspect-ratio:1}
-  .service__photo::before {background-position:center min(100%, var(--crop) * 1.5625)}
-  #service1 {--crop:65%}
-  #service2 {--crop:8%}
-  #service3 {--crop:24%}
-  #service4,#service5,#service6 {--crop:0%}
+  .service__photo::before {
+    height:108%;
+    background-position:center var(--crop);
+  }
+  #service1 {--crop:55%}
+  #service3 {--crop:15%}
+  #service2,#service4,#service5,#service6 {--crop:0%}
   .service .service__lead {font-size:calc(24 * var(--u));line-height:calc(29 * var(--u));margin-bottom:calc(24 * var(--u))}
   .service__actions .cta--light {--btn-height:58px}
   .service__actions {grid-template-columns:100%;gap:12px;--btn-height:56px;--btn-icon:24px}
@@ -246,6 +248,9 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   }
   @media (width < 1025px) and (prefers-reduced-motion:no-preference) {
     .service__photo {view-timeline-name:--card-pan;--pan-start:-9%}
+  }
+  @media (width < 768px) and (prefers-reduced-motion:no-preference) {
+    .service__photo {--pan-start:-4%}
   }
 }
 
