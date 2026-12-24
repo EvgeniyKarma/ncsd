@@ -48,7 +48,8 @@
     --button:calc(52 * var(--u));
     padding:calc(100 * var(--u)) var(--pad) 0;
   }
-  .online {--photo-unit:calc(100dvh / 956)}
+  /* Browser chrome can resize the section without zooming the photograph. */
+  .online {--photo-unit:clamp(100svh / 956, 100vw / 480, 100svh / 910)}
   .online .banner__photo {left:calc(50% - 1285 * var(--photo-unit));width:calc(1830 * var(--photo-unit))}
   .online .banner__copy {width:calc(408 * var(--u));gap:calc(24 * var(--u))}
   .online h2 {font-size:calc(32 * var(--u));line-height:1.2}
@@ -71,18 +72,18 @@
 }
 
 @media (width < 768px) and (orientation:portrait) and (min-aspect-ratio:1/2) {
-  .online {padding-top:max(76px, 11svh);--photo-unit:calc(100dvh / 910);}
+  .online {padding-top:max(76px, 11svh);}
   .online .banner__copy {gap:calc(18 * var(--u))}
   .online .banner__copy > .cta {margin-top:calc(6 * var(--u))}
 }
 
 @media (width < 360px) and (orientation:portrait) {
-  .online {--photo-unit:calc(100dvh / 850)}
+  .online {--photo-unit:calc(100svh / 850)}
 }
 
-/* Keep the device clear of the second button when the actions wrap. */
+/* Keep the device clear of the action on short screens. */
 @media (width < 425px) and (orientation:portrait) {
-  .online .banner__photo {margin-left:clamp(0px, 350px - 47dvh, 18vw)}
+  .online .banner__photo {margin-left:clamp(0px, 350px - 47svh, 18vw)}
 }
 
 /* Quiz: keep the face to the right of the copy as the crop changes. */
