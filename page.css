@@ -227,6 +227,11 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .banner::before {z-index:-2;backdrop-filter:blur(1.5rem);mask-image:linear-gradient(to right,black 63%,transparent)}
 .banner::after {background:linear-gradient(to right,var(--ink),transparent)}
 .banner__copy {width:48.5rem;display:grid;gap:var(--edge)}
+@media (width >= 1025px) {
+  .online .banner__copy {width:59rem}
+  .online h2 {letter-spacing:-.02em}
+  .banner.online p {width:35.0625rem;text-wrap:wrap}
+}
 .quiz .banner__copy {margin-left:.25rem}
 .banner h2 {line-height:1.1;letter-spacing:-.024em}
 .heading-line {display:block;overflow:hidden}

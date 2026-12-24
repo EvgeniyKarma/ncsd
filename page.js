@@ -320,18 +320,26 @@ footer.addEventListener('focusin', event => {
 });
 
 // Track distance from the last turning point, ignoring elastic overscroll.
-const menuToggle = header.querySelector('.menu-toggle');
+const desktopHeader = matchMedia('(width >= 1025px)');
 let lastY = 0;
 let turningY = 0;
 let goingDown = false;
+desktopHeader.addEventListener('change', () => {
+  lastY = turningY = scrollY;
+  header.classList.remove('is-hidden');
+  header.inert = false;
+  scheduleScroll();
+});
+
 function updateHeader() {
+  if (!desktopHeader.matches) return;
   const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
   if (y !== lastY && (y > lastY) !== goingDown) {
     turningY = lastY;
     goingDown = y > lastY;
   }
   lastY = y;
-  if (y <= 8 || menuToggle.getAttribute('aria-expanded') === 'true') {
+  if (y <= 8) {
     turningY = y;
     header.classList.remove('is-hidden');
   } else if (Math.abs(y - turningY) >= 8) {
@@ -343,8 +351,10 @@ function updateConsultation() {
   const {top, height} = finalSlot.getBoundingClientRect();
   const viewport = finalScene.clientHeight;
   // The sticky footer sits behind the CTA until its lower edge enters the viewport.
-  const footerVisible = Math.round(footerStart.getBoundingClientRect().top) < viewport;
-  if (header.inert !== footerVisible) header.inert = footerVisible;
+  if (desktopHeader.matches) {
+    const footerVisible = Math.round(footerStart.getBoundingClientRect().top) < viewport;
+    if (header.inert !== footerVisible) header.inert = footerVisible;
+  }
   const travel = (viewport + height) / 2 - 100;
   const progress = Math.min(1, Math.max(0, (viewport - top - 100) / travel));
   if (finalScene.style.getPropertyValue('--progress') !== String(progress)) {

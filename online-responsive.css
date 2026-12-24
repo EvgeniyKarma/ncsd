@@ -18,9 +18,9 @@
   }
   .online::before {width:56.45%;backdrop-filter:blur(calc(50 * var(--u)));mask-image:linear-gradient(to right,black 48%,transparent)}
   .online::after {width:56.45%}
-  .online .banner__copy {width:calc(776 * var(--u));gap:calc(40 * var(--u))}
+  .online .banner__copy {width:calc(944 * var(--u));gap:calc(40 * var(--u))}
   .online h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
-  .online p {font-size:var(--body);width:calc(665 * var(--u));text-wrap:wrap}
+  .online p {font-size:var(--body);width:calc(561 * var(--u));text-wrap:wrap}
   .online .actions {gap:calc(24 * var(--u))}
   :is(.online,.quiz) .cta {
     height:max(44px,var(--button));padding-inline:var(--pad);gap:var(--gap);
@@ -37,11 +37,11 @@
   .online .actions {align-items:center}
   .online .cta--outline {--btn-height:54px}
 }
-@media (width < 390px) {
-  .online .actions {--btn-pad:10px;--btn-gap:8px}
+@media (width < 436px) {
+  .online .actions {--btn-pad:9px;--btn-gap:8px}
 }
-@media (width < 350px) {
-  .online .actions {--btn-pad:7px;--btn-gap:6px;--btn-icon:16px}
+@media (width < 400px) {
+  .online .actions {--btn-pad:8px;--btn-gap:6px;--btn-icon:16px}
 }
 
 @media (width < 768px), (width < 1025px) and (min-aspect-ratio:7/5) {
@@ -69,8 +69,9 @@
     --photo-width:max(120vw, 152svh);
     padding: max(76px, 20svh) calc(32 * var(--u)) 0;
   }
+  .online {padding-top:max(100px, 20svh)}
   .online .banner__photo {
-    width:var(--photo-width);left:calc(74% - .7 * var(--photo-width));
+    width:var(--photo-width);left:calc(max(74%, min(82%, 450px)) - .7 * var(--photo-width));
     top:calc(52% - .36 * var(--photo-width));
   }
   .online::before,.online::after {display:block;width:65%}
@@ -79,9 +80,15 @@
 }
 
 @media (width < 768px) and (orientation:portrait) and (min-aspect-ratio:1/2) {
-  .online {padding-top:max(64px, 11svh);--photo-unit:calc(100svh / 910);}
+  .online {padding-top:max(76px, 11svh);--photo-unit:calc(100svh / 910);}
   .online .banner__copy {gap:calc(18 * var(--u))}
   .online .actions {margin-top:calc(6 * var(--u))}
+}
+
+@media (width < 360px) and (orientation:portrait) {
+  .online .actions {--btn-height:44px;--btn-pad:12px;--btn-icon:20px}
+  .online .cta--outline {--btn-height:44px}
+  .online {--photo-unit:calc(100svh / 850)}
 }
 
 /* Quiz: keep the face to the right of the copy as the crop changes. */
