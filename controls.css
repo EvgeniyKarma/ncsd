@@ -17,7 +17,7 @@
 }
 
 .survey__actions button,
-:is(.hero__action,.pressure,.service__actions,.banner,.statement,.blog__header,.consult-host) .cta {
+:is(.hero__action,.pressure,.service__actions,.banner,.statement,.consult-host) .cta {
   flex:none;border-radius:8px;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
   font-size:var(--btn-text);gap:var(--btn-gap);
 }
