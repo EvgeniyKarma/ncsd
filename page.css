@@ -143,21 +143,21 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .service__actions {display:flex;gap:16px;margin-top:auto}
 .service__actions .cta {padding-inline:1.5rem;letter-spacing:-.02em}
 .service__actions .cta__icon--outgoing {position:static}
-:is(.service__more,.about__more) {
+:is(.service__more,.about__more,.online__more) {
   display:flex;align-items:center;align-self:flex-start;gap:8px;
   margin-top:20px;padding:0;background:none;color:var(--blue);
   font-size:18px;font-weight:400;line-height:1;letter-spacing:-.02em;
 }
-:is(.service__more,.about__more)::after {
+:is(.service__more,.about__more,.online__more)::after {
   content:"";width:24px;height:24px;background:currentColor;
   mask:url(assets/arrow-blue.svg) center/contain no-repeat;
 }
-:is(.service__more,.about__more):is(:hover,:focus-visible) .nav__track {
+:is(.service__more,.about__more,.online__more):is(:hover,:focus-visible) .nav__track {
   transform:translateY(calc(-100% - var(--roll-gap)));
 }
 @media (width < 768px) {
-  :is(.service__more,.about__more) {font-size:16px}
-  :is(.service__more,.about__more)::after {width:20px;height:20px}
+  :is(.service__more,.about__more,.online__more) {font-size:16px}
+  :is(.service__more,.about__more,.online__more)::after {width:20px;height:20px}
 }
 
 @media (prefers-reduced-motion:no-preference) {
@@ -296,7 +296,13 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .banner .cta {width:max-content;padding-inline:1.5rem;letter-spacing:-.02em}
 .banner .cta__icon--outgoing {position:static}
 .banner .cta--light img {filter:none}
-.online .cta--outline {border:1px solid #ffffff33}
+@media (1025px <= width < 1680px) {
+  .online .banner__copy {width:38.75rem}
+  .banner.online p {width:35.375rem}
+}
+.online__description {display:grid;gap:20px}
+.online__more {margin:0;justify-self:start;color:#858585}
+.online__more:is(:hover,:focus-visible) {color:white}
 
 /* About */
 .about {display:grid;gap:12.5rem;padding-block:15.625rem 20.5625rem;font-weight:400}

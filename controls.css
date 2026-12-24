@@ -88,11 +88,8 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 }
 .review__caption {background-size:var(--btn-height) var(--btn-height)}
 /* Keep the padding on each action, even when the pair needs a second row. */
-.online .actions, .service__actions {flex-wrap:wrap}
+.service__actions {flex-wrap:wrap}
 .online .banner__copy {min-width:0}
-@media (width < 768px) {
-  .online .actions {gap:12px}
-}
 @media (1025px <= width < 1240px) {
   .service__actions {
     --btn-height:48px;--btn-text:15px;--btn-icon:18px;
@@ -112,15 +109,7 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
   .survey__form button[type=submit] {font-size:14px;padding-inline:8px}
 }
 
-/* The action row can use the space beyond the narrow text column. */
-@media (width >= 1025px), (min-aspect-ratio:7/5) {
-  .online .actions {width:max-content;max-width:calc(100vw - 80px)}
-}
-@media (width < 768px) and (max-aspect-ratio:7/5) {
-  .online .actions {width:calc(100vw - 2 * var(--pad))}
-}
 @media (width < 390px) {
-  .online .actions {margin-top:0}
   .online .banner__copy {gap:16px}
 }
 @media (width < 440px) {
