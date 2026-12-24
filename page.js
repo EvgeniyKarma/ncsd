@@ -122,6 +122,8 @@ function initQuestions(motion) {
 const catalog = one('.catalog');
 const slots = all('.service-slot');
 const serviceCards = all('.service');
+const servicePhotos = all('.service__photo');
+const nativePan = CSS.supports('(animation-timeline:scroll(root)) and (view-timeline-name:--card-pan) and (animation-range:cover 0% cover 50%)');
 
 const serviceMotion = matchMedia('(min-width: 1025px) and (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 20/7)');
 
@@ -138,18 +140,21 @@ for (const slot of slots) {
   });
 }
 
+// Fallback for browsers without scroll-driven animations.
 function updateServices() {
-  if (!serviceMotion.matches) return;
+  if (reducedMotion.matches) return;
   const bounds = catalog.getBoundingClientRect();
   if (bounds.top > innerHeight || bounds.bottom < 0) return;
-
-  const height = serviceCards[0].getBoundingClientRect().height;
-  const center = (innerHeight - height) / 2;
-  const maxShift = height * .12;
-  for (const card of serviceCards) {
-    const distance = Math.max(0, card.getBoundingClientRect().top - center);
-    card.style.setProperty('--parallax', -Math.min(maxShift, distance * .09) + 'px');
-  }
+  const compact = innerWidth < 1025;
+  const targets = compact ? servicePhotos : serviceCards;
+  const rects = targets.map(target => target.getBoundingClientRect());
+  rects.forEach(({top, height}, i) => {
+    if (top > innerHeight || top < -height) return;
+    const distance = Math.max(0, top - (innerHeight - height) / 2);
+    const shift = compact ? height * .1008 * distance * 2 / (innerHeight + height)
+      : Math.min(height * .12, distance * .09);
+    serviceCards[i].style.setProperty('--parallax', -shift + 'px');
+  });
 }
 
 const banners = all('.banner').map(section => ({section, photo:section.querySelector('.banner__photo')}));
@@ -391,18 +396,22 @@ function updateConsultation() {
 let frame;
 let previousOffset;
 
-function updateScroll() {
-  frame = null;
+function updateLegacyPan() {
   const travel = Math.min(scene.clientHeight, Math.max(0, -hero.getBoundingClientRect().top));
   const offset = reducedMotion.matches ? 0 : -0.1 * travel;
   if (offset !== previousOffset) {
     family.style.transform = offset ? `translate3d(0, ${offset}px, 0)` : '';
     previousOffset = offset;
   }
+  updateServices();
+}
+
+function updateScroll() {
+  frame = null;
+  if (!nativePan) updateLegacyPan();
   updateHeader();
   updateConsultation();
   updateBannerPhotos();
-  updateServices();
   highlightStage();
 }
 

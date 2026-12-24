@@ -16,8 +16,6 @@
     width:calc(2220 * var(--photo-unit));height:auto;
     left:calc(74% - 1554 * var(--photo-unit));top:0;
   }
-  .online::before {width:56.45%;backdrop-filter:blur(calc(50 * var(--u)));mask-image:linear-gradient(to right,black 48%,transparent)}
-  .online::after {width:56.45%}
   .online .banner__copy {width:calc(944 * var(--u));gap:calc(40 * var(--u))}
   .online h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
   .online p {font-size:var(--body);width:calc(561 * var(--u));text-wrap:wrap}
@@ -51,7 +49,6 @@
   }
   .online {--photo-unit:calc(100dvh / 956)}
   .online .banner__photo {left:calc(50% - 1285 * var(--photo-unit));width:calc(1830 * var(--photo-unit))}
-  .online::before,.online::after {display:none}
   .online .banner__copy {width:calc(408 * var(--u));gap:calc(24 * var(--u))}
   .online h2 {font-size:calc(32 * var(--u));line-height:1.2}
   .online p {width:100%}
@@ -69,7 +66,6 @@
     width:var(--photo-width);left:calc(max(74%, min(82%, 450px)) - .7 * var(--photo-width));
     top:calc(52% - .36 * var(--photo-width));
   }
-  .online::before,.online::after {display:block;width:65%}
   .online .banner__copy {gap:calc(16 * var(--u))}
   .online .actions {margin-top:calc(8 * var(--u))}
 }
@@ -99,8 +95,6 @@
     width:var(--photo-width);height:auto;
     left:calc(65% - .606 * var(--photo-width));top:-6.3svh;
   }
-  .quiz::before {display:none}
-  .quiz::after {width:68.55%}
   .quiz .banner__copy {margin:0;width:calc(487 * var(--u));gap:calc(40 * var(--u))}
   .quiz h2 {font-size:calc(72 * var(--u));letter-spacing:-.02em}
   .quiz p {width:calc(409 * var(--u));font-size:var(--body);text-wrap:wrap}
@@ -111,7 +105,6 @@
     padding-top:max(74px, 100 * var(--u));
   }
   .quiz .banner__photo {left:calc(58% - .6075 * var(--photo-width));top:0}
-  .quiz::after {width:100%}
   .quiz .banner__copy {width:calc(276 * var(--u));gap:calc(24 * var(--u))}
   .quiz h2 {font-size:calc(32 * var(--u));line-height:1.2}
   .quiz p {width:calc(232 * var(--u))}

@@ -40,9 +40,7 @@ main h2 {font-size:3.4375rem}
 #service3 .service__photo::before {top:-2.5rem}
 #service4 .service__photo::before {top:-.6875rem}
 .online .banner__photo {left:-27.375rem;top:-22.4375rem}
-.online::before,.online::after {width:59.375rem}
 .quiz .banner__photo {left:-1.875rem;top:-8.75rem;width:98.25rem;height:73.6875rem}
-.quiz::before,.quiz::after {width:56.25rem}
 main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-height:3.8125rem}
 .about {gap:7.5rem}
 .statement,.director {grid-template-columns:26.25rem 55rem;gap:3.75rem}

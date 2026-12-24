@@ -128,8 +128,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 @media (prefers-reduced-motion:no-preference) {
   .service__photo::before {transform:translateY(var(--parallax,0px))}
 }
-#service1 .service__photo::before {left:-1.125rem;top:-8.125rem;height:51.5rem}
-#service3 .service__photo::before {top:-1.625rem}
+@media (width >= 1025px) {
+  #service1 .service__photo::before {left:-1.125rem;top:-8.125rem;height:51.5rem}
+  #service3 .service__photo::before {top:-1.625rem}
+}
 .service__copy {display:flex;flex-direction:column;width:57.5rem}
 .service h3 {margin-bottom:5rem}
 .service h3 a {display:flex;align-items:center;gap:1.5rem;transition:color .2s}
@@ -176,9 +178,11 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .service h3 a::after {display:none}
   .service__photo {
     width:100%;aspect-ratio:896/600;border-radius:calc(4 * var(--u));
-    background:var(--art) center var(--crop) / cover no-repeat;
   }
-  .service__photo::before {content:none}
+  .service__photo::before {
+    /* Compensate for the extra travel so the resting 3:4 crop stays unchanged. */
+    height:112%;margin:0;background-position:center calc(var(--crop) * 1.138);
+  }
   #service1 {--crop:43.6%}
   #service2 {--crop:10.3%}
   #service3 {--crop:18%}
@@ -204,6 +208,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .services .pair p,.service__lead+p {width:100%}
   .services__heading+.service-slot {margin-top:calc(40 * var(--u))}
   .service__photo {aspect-ratio:1}
+  .service__photo::before {background-position:center min(100%, var(--crop) * 1.5625)}
   #service1 {--crop:65%}
   #service2 {--crop:8%}
   #service3 {--crop:24%}
@@ -211,6 +216,37 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   .service .service__lead {font-size:calc(24 * var(--u));line-height:calc(29 * var(--u));margin-bottom:calc(24 * var(--u))}
   .service__actions .cta--light {--btn-height:58px}
   .service__actions {grid-template-columns:100%;gap:12px;--btn-height:56px;--btn-icon:24px}
+}
+
+/* Drive photos from the scroll position without reading layout on each frame. */
+@keyframes hero-pan {
+  from {transform:translateY(0)}
+  to {transform:translateY(-10dvh)}
+}
+@keyframes service-pan {
+  from {transform:translateY(var(--pan-start))}
+  to {transform:translateY(0)}
+}
+@supports (animation-timeline:scroll(root)) and (view-timeline-name:--card-pan) and (animation-range:cover 0% cover 50%) {
+  @media (prefers-reduced-motion:no-preference) {
+    .hero__family {
+      animation:hero-pan linear both;
+      animation-timeline:scroll(root);
+      animation-range:0px 100dvh;
+    }
+    .service {
+      view-timeline-name:--card-pan;
+      --pan-start:max(-.12 * var(--card), -.045 * (100dvh + var(--card)));
+    }
+    .service__photo::before {
+      animation:service-pan linear both;
+      animation-timeline:--card-pan;
+      animation-range:cover 0% cover 50%;
+    }
+  }
+  @media (width < 1025px) and (prefers-reduced-motion:no-preference) {
+    .service__photo {view-timeline-name:--card-pan;--pan-start:-9%}
+  }
 }
 
 /* Online consultation and quiz */
@@ -223,9 +259,6 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .banner__photo {position:absolute;z-index:-3;object-fit:cover}
 .online .banner__photo {left:-9.375rem;top:-18.3125rem;width:138.75rem;height:104.0625rem}
 .quiz .banner__photo {left:0;top:-12.8125rem;width:128.125rem;height:96.125rem}
-.banner::before,.banner::after {content:"";position:absolute;inset:0 auto 0 0;width:75rem;z-index:-1}
-.banner::before {z-index:-2;backdrop-filter:blur(1.5rem);mask-image:linear-gradient(to right,black 63%,transparent)}
-.banner::after {background:linear-gradient(to right,var(--ink),transparent)}
 .banner__copy {width:48.5rem;display:grid;gap:var(--edge)}
 @media (width >= 1025px) {
   .online .banner__copy {width:59rem}
