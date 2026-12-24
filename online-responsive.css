@@ -34,16 +34,10 @@
 }
 
 @media (width < 768px) {
+  .online {height:100dvh}
   .online .actions {align-items:center}
   .online .cta--outline {--btn-height:54px}
 }
-@media (width < 436px) {
-  .online .actions {--btn-pad:9px;--btn-gap:8px}
-}
-@media (width < 400px) {
-  .online .actions {--btn-pad:8px;--btn-gap:6px;--btn-icon:16px}
-}
-
 @media (width < 768px), (width < 1025px) and (min-aspect-ratio:7/5) {
   .online,.quiz {
     --u:min(100vw / 440, 100svh / 800);
@@ -55,6 +49,7 @@
     --button:calc(52 * var(--u));
     padding:calc(100 * var(--u)) var(--pad) 0;
   }
+  .online {--photo-unit:calc(100dvh / 956)}
   .online .banner__photo {left:calc(50% - 1285 * var(--photo-unit));width:calc(1830 * var(--photo-unit))}
   .online::before,.online::after {display:none}
   .online .banner__copy {width:calc(408 * var(--u));gap:calc(24 * var(--u))}
@@ -80,15 +75,18 @@
 }
 
 @media (width < 768px) and (orientation:portrait) and (min-aspect-ratio:1/2) {
-  .online {padding-top:max(76px, 11svh);--photo-unit:calc(100svh / 910);}
+  .online {padding-top:max(76px, 11svh);--photo-unit:calc(100dvh / 910);}
   .online .banner__copy {gap:calc(18 * var(--u))}
   .online .actions {margin-top:calc(6 * var(--u))}
 }
 
 @media (width < 360px) and (orientation:portrait) {
-  .online .actions {--btn-height:44px;--btn-pad:12px;--btn-icon:20px}
-  .online .cta--outline {--btn-height:44px}
-  .online {--photo-unit:calc(100svh / 850)}
+  .online {--photo-unit:calc(100dvh / 850)}
+}
+
+/* Keep the device clear of the second button when the actions wrap. */
+@media (width < 425px) and (orientation:portrait) {
+  .online .banner__photo {margin-left:clamp(0px, 350px - 47dvh, 18vw)}
 }
 
 /* Quiz: keep the face to the right of the copy as the crop changes. */

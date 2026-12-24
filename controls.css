@@ -55,6 +55,9 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
   .header {--bar:48px}
 }
 
+.reviews .controls button:disabled::after {content:none}
+.reviews .controls button:disabled::before {transition:none}
+
 /* Keep the two slide controls and their separator aligned. */
 :is(.reviews,.pressure) .controls {border-radius:8px;align-self:center}
 :is(.reviews,.pressure) .controls::after {height:var(--btn-icon);top:50%;transform:translateY(-50%)}
@@ -63,7 +66,7 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 }
 :is(.reviews,.pressure) .controls button::before,
 :is(.reviews,.pressure) .controls button::after {width:var(--btn-icon);height:var(--btn-icon)}
-.controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
+.controls button::after {transform:translateX(-300%)}
 .controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 
 .consult-host .consultation .cta {align-self:center;letter-spacing:-.02em}
@@ -117,7 +120,7 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
   .online .actions {width:calc(100vw - 2 * var(--pad))}
 }
 @media (width < 390px) {
-  .online .actions {gap:6px;margin-top:0}
+  .online .actions {margin-top:0}
   .online .banner__copy {gap:16px}
 }
 @media (width < 440px) {
