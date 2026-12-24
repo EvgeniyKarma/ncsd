@@ -295,7 +295,7 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
 .online__more:is(:hover,:focus-visible) {color:white}
 
 /* About */
-.about {display:grid;gap:12.5rem;padding-block:15.625rem 20.5625rem;font-weight:400}
+.about {display:grid;gap:12.5rem;padding-block:15.625rem 10.28125rem;font-weight:400}
 .about,.about p,.about figcaption {font-size:1.125rem;line-height:1.4375rem;letter-spacing:-.02em}
 .statement,.director {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.75rem}
 .statement {grid-template-columns:25.9375rem 1fr}
@@ -439,6 +439,10 @@ a:focus-visible {outline:.15rem solid var(--blue);outline-offset:.25rem}
   display:grid;place-items:center;width:48px;height:48px;
   background:white;border:1px solid #dedede;border-radius:8px;
   overflow:hidden;pointer-events:auto;touch-action:manipulation;
+}
+@media (width >= 1025px) {
+  .reviews {padding-top:7.8125rem}
+  .reviews .controls button {width:64px;height:64px}
 }
 .reviews .prev {left:24px;transform:rotate(180deg)}
 .reviews .next {right:24px}
