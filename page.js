@@ -206,7 +206,9 @@ function updateBannerPhotos() {
   for (const banner of banners) {
     const {top, height} = banner.section.getBoundingClientRect();
     if (top > innerHeight || top < -height) continue;
-    const distance = (innerHeight - height) / 2 - top;
+    // On phones, the Online banner is sized to the small viewport.
+    const fixedHeight = banner.section.matches('.online') && innerWidth < 768;
+    const distance = fixedHeight ? -top : (innerHeight - height) / 2 - top;
     const limit = height * .18;
     const shift = reducedMotion.matches ? 0 : Math.max(-limit, Math.min(limit, distance * .08));
     if (banner.lastShift === shift) continue;

@@ -32,7 +32,6 @@
 }
 
 @media (width < 768px) {
-  .online {height:100dvh}
   .online .cta {--btn-height:54px}
   .online__description {gap:calc(24 * var(--u))}
   .online .banner__copy > .cta {margin-top:calc(16 * var(--u))}
@@ -48,7 +47,7 @@
     --button:calc(52 * var(--u));
     padding:calc(100 * var(--u)) var(--pad) 0;
   }
-  /* Browser chrome can resize the section without zooming the photograph. */
+  /* Use the same stable viewport height for the section and its photograph. */
   .online {--photo-unit:clamp(100svh / 956, 100vw / 480, 100svh / 910)}
   .online .banner__photo {left:calc(50% - 1285 * var(--photo-unit));width:calc(1830 * var(--photo-unit))}
   .online .banner__copy {width:calc(408 * var(--u));gap:calc(24 * var(--u))}
