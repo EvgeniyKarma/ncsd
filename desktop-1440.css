@@ -80,8 +80,14 @@ main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-heigh
 .final .consultation h2 {font-size:2.25rem;line-height:2.5rem}
 .final .consultation p {width:31.875rem;line-height:1.4375rem}
 .final .consent label {line-height:1.3125rem}
-footer {font-size:1rem;line-height:1.3125rem}
+footer {
+  /* Once the legal row reaches its minimum gap, share the remaining space. */
+  --footer-gap:clamp(1.5rem, (100dvh - 30.75rem) / 3, 3.75rem);
+  display:flex;flex-direction:column;min-height:100dvh;padding-top:var(--footer-gap);
+  font-size:1rem;line-height:1.3125rem;
+}
 footer .brand {gap:1.21875rem}
 .footer__info p {width:21.25rem}
-footer nav {row-gap:3.75rem}
-.footer__legal {margin-top:12.1875rem}
+.footer__body {margin-top:var(--footer-gap)}
+footer nav {row-gap:var(--footer-gap)}
+.footer__legal {margin-top:auto;padding-top:1.5rem;align-items:end}
