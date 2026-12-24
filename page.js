@@ -153,17 +153,43 @@ function updateServices() {
 }
 
 const banners = all('.banner').map(section => ({section, photo:section.querySelector('.banner__photo')}));
-const revealObserver = new IntersectionObserver(entries => {
+function revealOnce(entries, observer) {
   for (const {target, isIntersecting} of entries) {
     if (!isIntersecting) continue;
     target.classList.add('revealed');
-    revealObserver.unobserve(target);
+    observer.unobserve(target);
   }
-}, {threshold:.15});
-for (const target of all('.services h2, .banner h2, #steps-title, .steps__art, .statement h2, .folder-track, .director, .director blockquote, #reviews-title, .reviews__window, #blog-title, .articles article, #faq-title')) {
+}
+
+const revealObserver = new IntersectionObserver(revealOnce, {threshold:.15});
+for (const target of all('.steps__art, .folder-track, .director, .reviews__window, .articles article')) {
   target.classList.add('ready');
   revealObserver.observe(target);
 }
+
+// Keep the service description on its original cue as the heading starts earlier.
+const serviceHeading = one('.services h2');
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  serviceHeading.classList.add('show-description');
+  observer.disconnect();
+}, {threshold:.15}).observe(serviceHeading);
+
+const headings = all('.services h2, .banner h2, #steps-title, .statement h2, .director blockquote, #reviews-title, #blog-title, #faq-title');
+const phoneHeadings = matchMedia('(width < 768px)');
+let headingObserver;
+function observeHeadings() {
+  headingObserver?.disconnect();
+  const lead = phoneHeadings.matches ? 80 : 120;
+  headingObserver = new IntersectionObserver(revealOnce, {rootMargin:`0px 0px ${lead}px 0px`});
+  for (const heading of headings) {
+    if (heading.classList.contains('revealed')) continue;
+    heading.classList.add('ready');
+    headingObserver.observe(heading);
+  }
+}
+observeHeadings();
+phoneHeadings.addEventListener('change', observeHeadings);
 
 function updateBannerPhotos() {
   for (const banner of banners) {
