@@ -8,9 +8,6 @@
     --question:calc(72 * var(--u));
     --leading:1.1;
     --track:calc(300 * var(--u));
-    --button:calc(61 * var(--u));
-    --height:calc(64 * var(--u));
-    --divider:calc(24 * var(--u));
     height:100svh;
   }
   .pressure__copy {width:calc(944 * var(--u));gap:var(--gap)}
@@ -25,16 +22,7 @@
     animation-delay:calc(2 * var(--line-stagger));
   }
   .pressure .progress {width:var(--track);height:44px;margin-block:-22px}
-  .pressure .controls::after {height:var(--divider);top:50%;transform:translateY(-50%)}
-  .pressure .controls button {
-    width:max(44px,var(--button));height:max(44px,var(--height));
-    padding-right:calc(5 * var(--u));touch-action:manipulation;
-  }
-  .pressure .controls button::before,.pressure .controls button::after {
-    width:calc(24 * var(--u));height:calc(24 * var(--u));
-  }
-  .pressure .controls button:not(:hover,:focus-visible)::after {transform:translateX(-300%)}
-  .pressure .controls button:is(:hover,:focus-visible)::before {transform:translateX(300%)}
+
 }
 @media (width < 768px), (width < 1025px) and (height < 600px) {
   .pressure {
@@ -44,11 +32,12 @@
     --question:calc(32 * var(--u));
     --leading:1.2;
     --track:calc(240 * var(--u));
-    --button:calc(57 * var(--u));
-    --height:calc(50 * var(--u));
-    --divider:calc(22 * var(--u));
   }
   .pressure__copy {width:calc(408 * var(--u))}
+}
+
+@media (width < 768px) {
+  .pressure .cta {--btn-height:54px}
 }
 
 /* Leave room for the fixed navigation on short landscape screens. */

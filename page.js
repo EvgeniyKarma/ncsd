@@ -5,7 +5,7 @@ const one = selector => document.querySelector(selector);
 for (const button of all('.cta[data-action]')) {
   for (const arrow of all('.hero__action .cta__icon')) {
     const copy = arrow.cloneNode(true);
-    if (button.matches(':is(.banner,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    if (button.matches(':is(.banner,.blog,.pressure) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
     button.append(copy);
   }
 }
@@ -55,6 +55,7 @@ function initQuestions(motion) {
   const questionArea = one('.questions');
   const questions = all('.questions p');
   const progress = one('.progress');
+  const consultation = one('#consult-dialog');
   const timer = progress.firstElementChild.animate(
     [{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }],
     { duration:3000, fill:'both' }
@@ -67,7 +68,7 @@ function initQuestions(motion) {
 
   function syncTimer() {
     progress.setAttribute('aria-label', paused ? 'Включить смену ситуаций' : 'Приостановить смену ситуаций');
-    if (visible && !paused && !hovering && !document.hidden) timer.play();
+    if (visible && !paused && !hovering && !consultation.open && !document.hidden) timer.play();
     else timer.pause();
   }
 
@@ -93,17 +94,17 @@ function initQuestions(motion) {
     syncTimer();
   }
 
-  // The fill itself is the clock, so a manual step also restarts the full interval.
+  // The progress bar is the clock for the current question.
   timer.onfinish = () => change(1);
-  section.querySelector('.prev').onclick = () => change(-1);
-  section.querySelector('.next').onclick = () => change(1);
+  section.querySelector('.cta').addEventListener('click', () => timer.pause());
+  consultation.addEventListener('close', syncTimer);
   questionArea.addEventListener('pointerenter', event => {
     if (event.pointerType === 'mouse') { hovering = true; syncTimer(); }
   });
   questionArea.addEventListener('pointerleave', () => { hovering = false; syncTimer(); });
   progress.onclick = () => { paused = !paused; syncTimer(); };
   section.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.target !== progress || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     change(event.key === 'ArrowRight' ? 1 : -1);
   });
