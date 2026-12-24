@@ -5,7 +5,7 @@ const one = selector => document.querySelector(selector);
 for (const button of all('.cta[data-action]')) {
   for (const arrow of all('.hero__action .cta__icon')) {
     const copy = arrow.cloneNode(true);
-    if (button.matches(':is(.banner,.statement,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
+    if (button.matches(':is(.banner,.blog) .cta--light')) copy.querySelector('img').src = './assets/arrow-dark.svg';
     button.append(copy);
   }
 }
@@ -34,13 +34,17 @@ function responsiveLines(selector, media, key) {
     const lines = makeLines(element.dataset[key]);
     const mobile = element.dataset.mobileBreaks && matchMedia('(width < 768px)');
     const mobileLines = mobile && makeLines(element.dataset.mobileBreaks);
+    const desktop = element.dataset.desktopBreaks && matchMedia('(1025px <= width < 1680px)');
+    const desktopLines = desktop && makeLines(element.dataset.desktopBreaks);
     const layout = () => {
       const compactLines = mobile?.matches ? mobileLines : lines;
-      element.replaceChildren(...(query.matches ? compactLines : original));
+      const wideLines = desktop?.matches ? desktopLines : original;
+      element.replaceChildren(...(query.matches ? compactLines : wideLines));
     };
     mobile?.addEventListener('change', layout);
     query.addEventListener('change', layout);
-    if (query.matches) layout();
+    desktop?.addEventListener('change', layout);
+    if (query.matches || desktop?.matches) layout();
   }
 }
 responsiveLines('[data-compact-breaks]', '(width < 1025px)', 'compactBreaks');
@@ -326,7 +330,7 @@ const header = one('.header');
 const footerStart = one('#contacts');
 const footer = one('footer');
 // Use the same masked roll as the header, including for social icons.
-for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a, .service__more')) {
+for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a, .service__more, .about__more')) {
   const mask = document.createElement('span');
   const track = document.createElement('span');
   const copy = document.createElement('span');

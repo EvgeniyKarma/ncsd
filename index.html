@@ -9,7 +9,7 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=11">
-  <link rel="stylesheet" href="./page.css?v=81">
+  <link rel="stylesheet" href="./page.css?v=82">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
@@ -122,8 +122,8 @@
   <link rel="stylesheet" href="./online-responsive.css?v=6">
   <link rel="stylesheet" href="./hero-responsive.css?v=3">
   <link rel="stylesheet" href="./controls.css?v=11">
-  <link rel="stylesheet" href="./desktop-1440.css?v=6" media="(1025px <= width < 1680px)">
-  <script src="./page.js?v=69" defer></script>
+  <link rel="stylesheet" href="./desktop-1440.css?v=7" media="(1025px <= width < 1680px)">
+  <script src="./page.js?v=70" defer></script>
   <script src="./service-menu.js?v=3" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -342,17 +342,16 @@
     <div class="statement">
       <span>О компании</span>
       <div>
-        <h2 data-compact-breaks="2 5 7 10">
-          <span class="heading-line" style="--row:0"><span>Независимый центр списания</span></span>
-          <span class="heading-line" style="--row:1"><span>долгов — команда</span></span>
-          <span class="heading-line" style="--row:2"><span>профессионалов, которым можно</span></span>
-          <span class="heading-line" style="--row:3"><span>доверить свое дело</span></span>
+        <h2 data-compact-breaks="2 5 7 10" data-desktop-breaks="4 8">
+          <span class="heading-line" style="--row:0"><span>Независимый центр списания долгов —</span></span>
+          <span class="heading-line" style="--row:1"><span>команда профессионалов, которым</span></span>
+          <span class="heading-line" style="--row:2"><span>можно доверить свое дело</span></span>
         </h2>
         <div class="pair">
           <p>Мы помогаем людям, которые попали в сложную финансовую ситуацию, найти из нее выход и снова почувствовать вкус нормальной жизни.</p>
           <p>Объясняем варианты простыми словами, вместе выбираем дальнейшую стратегию и сопровождаем вас на каждом этапе.</p>
         </div>
-        <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Подробнее о компании</span></button>
+        <button type="button" class="about__more" data-action="placeholder">Подробнее</button>
       </div>
     </div>
     <div class="facts">
@@ -370,11 +369,15 @@
       </div>
     </div>
     <figure class="director">
-      <img src="./assets/director-1120.webp" width="1792" height="2400" alt="" loading="lazy"
-        srcset="./assets/director-560.webp 560w, ./assets/director-1120.webp 1120w, ./assets/director-1792.webp 1792w"
-        sizes="(width < 1025px) 93vw, 29.167vw">
+      <picture>
+        <source media="(min-width: 768px)" srcset="./assets/director-wide-960.webp 960w, ./assets/director-wide-1920.webp 1920w"
+          sizes="(width < 1025px) 92.2vw, (width < 1680px) 45.14vw, 46.36vw" width="1920" height="1440">
+        <img src="./assets/director-1120.webp" width="1792" height="2400" alt="" loading="lazy"
+          srcset="./assets/director-560.webp 560w, ./assets/director-1120.webp 1120w, ./assets/director-1792.webp 1792w"
+          sizes="93vw">
+      </picture>
       <figcaption>
-        <blockquote data-tablet-breaks="5 10 13 15 18">
+        <blockquote data-tablet-breaks="6 12 15 19">
           <span class="heading-line" style="--row:0"><span>«Наша цель — помочь вам</span></span>
           <span class="heading-line" style="--row:1"><span>избавиться от долгов и снова</span></span>
           <span class="heading-line" style="--row:2"><span>обрести контроль над собственной</span></span>

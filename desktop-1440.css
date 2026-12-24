@@ -43,13 +43,12 @@ main h2 {font-size:3.4375rem}
 .quiz .banner__photo {left:-1.875rem;top:-8.75rem;width:98.25rem;height:73.6875rem}
 main :is(.banner,.services,.statement,.reviews,.steps,.blog,.faq) h2 {line-height:3.8125rem}
 .about {gap:7.5rem}
-.statement,.director {grid-template-columns:26.25rem 55rem;gap:3.75rem}
-.statement .pair {margin:2.5rem 0;gap:2.5rem}
-.facts {grid-template-columns:26.25rem 1fr 1fr;gap:7.5rem 3.75rem}
-.folder dd {font-size:5.625rem}
-.director img {height:35rem}
-.director figcaption {min-height:35.125rem}
-.director blockquote {width:100%;font-size:3.125rem}
+.statement {grid-template-columns:18.4375rem 1fr}
+.statement .pair {margin:3.125rem 0}
+.folder dd {font-size:4.5rem;letter-spacing:-.06em}
+.director blockquote {font-size:2.375rem;margin-bottom:2.5rem}
+.ratings {flex-wrap:wrap;row-gap:1.5rem}
+.ratings p {width:100%}
 .reviews {--card-width:20rem;--card-height:26.6875rem;--play:3rem;--fade:10rem}
 
 .steps {padding-block:12.5rem}
