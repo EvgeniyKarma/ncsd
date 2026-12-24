@@ -5,7 +5,6 @@
   --btn-pad:24px;
   --btn-gap:16px;
   --btn-icon:24px;
-  --stepper-width:61px;
 }
 @media (width < 768px) {
   :root {
@@ -14,12 +13,11 @@
     --btn-pad:16px;
     --btn-gap:12px;
     --btn-icon:20px;
-    --stepper-width:50px;
   }
 }
 
 .survey__actions button,
-:is(.hero__action,.pressure,.service__actions,.banner,.statement,.reviews,.blog__header,.consult-host) .cta {
+:is(.hero__action,.pressure,.service__actions,.banner,.statement,.blog__header,.consult-host) .cta {
   flex:none;border-radius:8px;width:max-content;height:var(--btn-height);padding:0 var(--btn-pad);
   font-size:var(--btn-text);gap:var(--btn-gap);
 }
@@ -54,20 +52,6 @@ button.cta:where(:not(.articles *)):is(:hover,:focus-visible) .cta__label {trans
 @media (width < 768px) {
   .header {--bar:48px}
 }
-
-.reviews .controls button:disabled::after {content:none}
-.reviews .controls button:disabled::before {transition:none}
-
-/* Keep the two slide controls and their separator aligned. */
-.reviews .controls {border-radius:8px;align-self:center}
-.reviews .controls::after {height:var(--btn-icon);top:50%;transform:translateY(-50%)}
-.reviews .controls button {
-  width:var(--stepper-width);height:var(--btn-height);padding:0 5px 0 0;
-}
-.reviews .controls button::before,
-.reviews .controls button::after {width:var(--btn-icon);height:var(--btn-icon)}
-.controls button::after {transform:translateX(-300%)}
-.controls button:enabled:is(:hover,:focus-visible)::before {transform:translateX(300%)}
 
 .consult-host .consultation .cta {align-self:center;letter-spacing:-.02em}
 .consult-host form button[type=submit] {width:100%;justify-content:center}

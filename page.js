@@ -242,8 +242,13 @@ function initReviews() {
 
   function showSlide(position) {
     index = Math.max(0, Math.min(position, last));
+    const focused = document.activeElement;
+    const transferFocus = focused === prev || focused === next;
     prev.disabled = index === 0;
     next.disabled = index === last;
+    if (transferFocus && focused.disabled) {
+      (focused === prev ? next : prev).focus({preventScroll:true});
+    }
     track.style.setProperty('--slide', index);
     // Start with one segment filled, as on the mockup.
     const progress = (1 + (cards.length - 1) * index / last) / cards.length;
@@ -331,7 +336,7 @@ const header = one('.header');
 const footerStart = one('#contacts');
 const footer = one('footer');
 // Use the same masked roll as the header, including for social icons.
-for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a, .service__more, .about__more, .online__more')) {
+for (const link of all('footer a:not(.brand), footer button, .service-menu__panel a, .service__more, .about__more, .online__more, .reviews__more')) {
   const mask = document.createElement('span');
   const track = document.createElement('span');
   const copy = document.createElement('span');

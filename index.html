@@ -9,36 +9,11 @@
   <link rel="preload" href="./onest/WOFF/OnestMedium1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="./onest/WOFF/OnestRegular1602-hint.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./style.css?v=11">
-  <link rel="stylesheet" href="./page.css?v=84">
+  <link rel="stylesheet" href="./page.css?v=85">
   <style>
     h1, h2, h3, .questions p, .director blockquote, .answer button, .footer__contacts {
       font-weight: 500;
     }
-    .reviews .controls {
-      --stroke: #3b3b3b;
-      position: relative;
-      gap: 0;
-      border-radius: var(--radius);
-      box-shadow: inset 0 0 0 1px var(--stroke);
-    }
-    .reviews .controls { --stroke: #dedede; }
-    .controls::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 1.25rem;
-      width: 1px;
-      height: 1.5rem;
-      background: var(--stroke);
-      pointer-events: none;
-    }
-    .controls button {
-      width: 3.8125rem;
-      padding-right: .3125rem;
-      border: 0;
-      border-radius: 0 var(--radius) var(--radius) 0;
-    }
-    .controls button:disabled { opacity: 1; }
     @media (width >= 1025px) {
     .header::before {
       content: "";
@@ -121,9 +96,9 @@
   <link rel="stylesheet" href="./pressure-responsive.css?v=2">
   <link rel="stylesheet" href="./online-responsive.css?v=7">
   <link rel="stylesheet" href="./hero-responsive.css?v=3">
-  <link rel="stylesheet" href="./controls.css?v=13">
+  <link rel="stylesheet" href="./controls.css?v=14">
   <link rel="stylesheet" href="./desktop-1440.css?v=7" media="(1025px <= width < 1680px)">
-  <script src="./page.js?v=72" defer></script>
+  <script src="./page.js?v=73" defer></script>
   <script src="./service-menu.js?v=3" defer></script>
   <script src="./script.js?v=2" defer></script>
 </head>
@@ -400,15 +375,13 @@
         <span class="heading-line" style="--row:0"><span>Они изменили свою жизнь —</span></span>
         <span class="heading-line" style="--row:1"><span>сможете и вы</span></span>
       </h2>
-      <div class="reviews__actions">
-        <button type="button" class="cta cta--light" data-action="placeholder"><span class="cta__label">Больше отзывов</span></button>
-        <div class="controls">
-          <button type="button" class="prev" disabled aria-label="Предыдущий отзыв"></button>
-          <button type="button" class="next" aria-label="Следующий отзыв"></button>
-        </div>
-      </div>
+      <button type="button" class="reviews__more" data-action="placeholder">Больше отзывов</button>
     </div>
     <div class="reviews__window">
+      <div class="controls">
+        <button type="button" class="prev" disabled aria-label="Предыдущий отзыв"></button>
+        <button type="button" class="next" aria-label="Следующий отзыв"></button>
+      </div>
       <div class="reviews__track">
         <div class="review">
           <button type="button" aria-label="Смотреть отзыв — Алексей, сумма списанного долга 1,8 млн. руб.">
